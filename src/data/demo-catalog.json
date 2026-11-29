@@ -1,0 +1,1136 @@
+{
+  "meta": {
+    "currency": "BDT",
+    "baseCurrency": "INR",
+    "exchangeRateInrToBdt": 1.3504,
+    "rateDate": "2026-11-28",
+    "totalCategories": 6,
+    "totalProducts": 22,
+    "totalVariants": 69
+  },
+  "categories": [
+    {
+      "id": "cat_streaming",
+      "slug": "streaming-entertainment",
+      "name": "Streaming & Entertainment",
+      "sortOrder": 1
+    },
+    {
+      "id": "cat_ai_productivity",
+      "slug": "ai-design-productivity",
+      "name": "AI, Design & Productivity",
+      "sortOrder": 2
+    },
+    {
+      "id": "cat_video_creative",
+      "slug": "video-editing-creative-tools",
+      "name": "Video Editing & Creative Tools",
+      "sortOrder": 3
+    },
+    {
+      "id": "cat_autodesk",
+      "slug": "autodesk-engineering-software",
+      "name": "Autodesk & Engineering Software",
+      "sortOrder": 4
+    },
+    {
+      "id": "cat_vpn",
+      "slug": "vpn-security",
+      "name": "VPN & Security",
+      "sortOrder": 5
+    },
+    {
+      "id": "cat_ms_office",
+      "slug": "microsoft-office-applications",
+      "name": "Microsoft Office & Applications",
+      "sortOrder": 6
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_youtube",
+      "categoryId": "cat_streaming",
+      "slug": "youtube",
+      "name": "YouTube",
+      "iconUrl": "https://i.ibb.co.com/1Gz4cpNn/youtube.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_yt_1m",
+          "sku": "YT-STD-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 39,
+          "priceBdt": 53,
+          "inStock": true,
+          "description": "YouTube Premium\n1 Month Subscription\nIndividual Access\nAd-Free Videos & Background Play\nYouTube Music Included\n28 Days Warranty\n\nEnjoy uninterrupted videos, offline downloads, and ad-free music across your devices.\n\nDo not change account or family group details."
+        },
+        {
+          "id": "var_yt_fam_1m",
+          "sku": "YT-FAM-1M",
+          "label": "Premium Family (1 Month)",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "family",
+          "edition": "Premium Family",
+          "supplierCostInr": 99,
+          "priceBdt": 134,
+          "inStock": true,
+          "description": "YouTube Premium Family\n1 Month Subscription\nFamily Plan Access (Up to 5 Members)\nAd-Free Videos & Background Play\nYouTube Music Included\n28 Days Warranty\n\nShare ad-free YouTube and YouTube Music with family members on separate accounts.\n\nDo not change account or billing details."
+        },
+        {
+          "id": "var_yt_6m",
+          "sku": "YT-STD-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 549,
+          "priceBdt": 741,
+          "inStock": true,
+          "description": "YouTube Premium\n6 Month Subscription\nIndividual Access\nAd-Free Videos & Background Play\nYouTube Music Included\n172 Days Warranty\n\nEnjoy uninterrupted videos, offline downloads, and ad-free music across your devices.\n\nDo not change account or family group details."
+        },
+        {
+          "id": "var_yt_12m",
+          "sku": "YT-STD-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 999,
+          "priceBdt": 1349,
+          "inStock": true,
+          "description": "YouTube Premium\n12 Month Subscription\nIndividual Access\nAd-Free Videos & Background Play\nYouTube Music Included\n358 Days Warranty\n\nEnjoy uninterrupted videos, offline downloads, and ad-free music across your devices.\n\nDo not change account or family group details."
+        }
+      ]
+    },
+    {
+      "id": "prod_netflix",
+      "categoryId": "cat_streaming",
+      "slug": "netflix",
+      "name": "Netflix",
+      "iconUrl": "https://i.ibb.co.com/NdFCxPKG/netflix.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_nflx_1m",
+          "sku": "NFLX-SHR-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 129,
+          "priceBdt": 174,
+          "inStock": true,
+          "description": "Netflix Premium\n1 Month Subscription\nIndividual PIN-Protected Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n28 Days Warranty\n\nStream movies, series, and Netflix Originals anytime on mobile, TV, or desktop.\n\nDo not change account password, email, or other profiles."
+        },
+        {
+          "id": "var_nflx_3m",
+          "sku": "NFLX-SHR-3M",
+          "label": "3 Months",
+          "billingType": "subscription",
+          "durationMonths": 3,
+          "accessType": "shared_profile",
+          "supplierCostInr": 329,
+          "priceBdt": 444,
+          "inStock": true,
+          "description": "Netflix Premium\n3 Month Subscription\nIndividual PIN-Protected Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n85 Days Warranty\n\nStream movies, series, and Netflix Originals anytime on mobile, TV, or desktop.\n\nDo not change account password, email, or other profiles."
+        },
+        {
+          "id": "var_nflx_6m",
+          "sku": "NFLX-SHR-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 779,
+          "priceBdt": 1052,
+          "inStock": true,
+          "description": "Netflix Premium\n6 Month Subscription\nIndividual PIN-Protected Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n172 Days Warranty\n\nStream movies, series, and Netflix Originals anytime on mobile, TV, or desktop.\n\nDo not change account password, email, or other profiles."
+        },
+        {
+          "id": "var_nflx_12m",
+          "sku": "NFLX-SHR-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 1399,
+          "priceBdt": 1889,
+          "inStock": true,
+          "description": "Netflix Premium\n12 Month Subscription\nIndividual PIN-Protected Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n358 Days Warranty\n\nStream movies, series, and Netflix Originals anytime on mobile, TV, or desktop.\n\nDo not change account password, email, or other profiles."
+        },
+        {
+          "id": "var_nflx_full_1m",
+          "sku": "NFLX-FULL-1M",
+          "label": "Full Account (1 Month)",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "full_account",
+          "supplierCostInr": 549,
+          "priceBdt": 741,
+          "inStock": true,
+          "description": "Netflix Premium Full Account\n1 Month Subscription\nPrivate Full Account (5 Profiles)\n4 Simultaneous Streams\n4K Ultra HD + HDR Quality\n28 Days Warranty\n\nFull private access to all profiles for family or multi-device streaming.\n\nDo not alter billing or subscription settings."
+        },
+        {
+          "id": "var_nflx_full_12m",
+          "sku": "NFLX-FULL-12M",
+          "label": "Full Account (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "full_account",
+          "supplierCostInr": 5999,
+          "priceBdt": 8101,
+          "inStock": true,
+          "description": "Netflix Premium Full Account\n12 Month Subscription\nPrivate Full Account (5 Profiles)\n4 Simultaneous Streams\n4K Ultra HD + HDR Quality\n365 Days Warranty\n\nFull private access to all profiles for family or multi-device streaming.\n\nDo not alter billing or subscription settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_jiohotstar",
+      "categoryId": "cat_streaming",
+      "slug": "jiohotstar",
+      "name": "JioHotstar",
+      "iconUrl": "https://i.ibb.co.com/CptmxYHc/jiohotstar.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_jhs_1m",
+          "sku": "JHS-STD-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 39,
+          "priceBdt": 53,
+          "inStock": true,
+          "description": "JioHotstar Premium\n1 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\nFull HD Quality\n28 Days Warranty\n\nWatch Live Sports, Movies, Specials, and TV Shows anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_jhs_3m",
+          "sku": "JHS-STD-3M",
+          "label": "3 Months",
+          "billingType": "subscription",
+          "durationMonths": 3,
+          "accessType": "shared_profile",
+          "supplierCostInr": 129,
+          "priceBdt": 174,
+          "inStock": true,
+          "description": "JioHotstar Premium\n3 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\nFull HD Quality\n85 Days Warranty\n\nWatch Live Sports, Movies, Specials, and TV Shows anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_jhs_6m",
+          "sku": "JHS-STD-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 239,
+          "priceBdt": 323,
+          "inStock": true,
+          "description": "JioHotstar Premium\n6 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\nFull HD Quality\n172 Days Warranty\n\nWatch Live Sports, Movies, Specials, and TV Shows anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_jhs_4k_12m",
+          "sku": "JHS-4K-12M",
+          "label": "4K (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "edition": "4K",
+          "supplierCostInr": 499,
+          "priceBdt": 674,
+          "inStock": true,
+          "description": "JioHotstar Premium 4K\n12 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\n4K Ultra HD Quality\n358 Days Warranty\n\nWatch Live Sports, Movies, Specials, and TV Shows anytime in 4K.\n\nDo not change account details."
+        }
+      ]
+    },
+    {
+      "id": "prod_spotify",
+      "categoryId": "cat_streaming",
+      "slug": "spotify",
+      "name": "Spotify",
+      "iconUrl": "https://i.ibb.co.com/sdB40VPD/spotify.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_spt_6m",
+          "sku": "SPT-STD-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 589,
+          "priceBdt": 795,
+          "inStock": true,
+          "description": "Spotify Premium\n6 Month Subscription\nIndividual Access\nAd-Free Music & Unlimited Skips\nOffline Downloads & High Audio Quality\n172 Days Warranty\n\nListen to millions of tracks and podcasts without ads.\n\nDo not change account credentials or plan settings."
+        },
+        {
+          "id": "var_spt_12m",
+          "sku": "SPT-STD-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 979,
+          "priceBdt": 1322,
+          "inStock": true,
+          "description": "Spotify Premium\n12 Month Subscription\nIndividual Access\nAd-Free Music & Unlimited Skips\nOffline Downloads & High Audio Quality\n358 Days Warranty\n\nListen to millions of tracks and podcasts without ads.\n\nDo not change account credentials or plan settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_sonyliv",
+      "categoryId": "cat_streaming",
+      "slug": "sonyliv",
+      "name": "SonyLIV",
+      "iconUrl": "https://i.ibb.co.com/Grf1F1K/sony-Liv.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_sliv_1m",
+          "sku": "SLIV-SHR-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 49,
+          "priceBdt": 66,
+          "inStock": true,
+          "description": "Sony LIV Premium\n1 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\n4K Quality\n28 Days Warranty\n\nWatch Movies, Web Series, Live Sports & TV Channels Anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_sliv_6m",
+          "sku": "SLIV-SHR-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 249,
+          "priceBdt": 336,
+          "inStock": true,
+          "description": "Sony LIV Premium\n6 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\n4K Quality\n172 Days Warranty\n\nWatch Movies, Web Series, Live Sports & TV Channels Anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_sliv_12m",
+          "sku": "SLIV-SHR-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 349,
+          "priceBdt": 471,
+          "inStock": true,
+          "description": "Sony LIV Premium\n12 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\n4K Quality\n358 Days Warranty\n\nWatch Movies, Web Series, Live Sports & TV Channels Anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_sliv_pers_12m",
+          "sku": "SLIV-PERS-12M",
+          "label": "Personal (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "supplierCostInr": 649,
+          "priceBdt": 876,
+          "inStock": true,
+          "description": "Sony LIV Premium\n12 Month Subscription\nOn Your Personal Account\n5 Device Login\nOTP Login Supported\n4K Quality\n365 Days Warranty\n\nWatch Movies, Web Series, Live Sports & TV Channels Anytime.\n\nDo not change account details."
+        }
+      ]
+    },
+    {
+      "id": "prod_hoichoi",
+      "categoryId": "cat_streaming",
+      "slug": "hoichoi",
+      "name": "Hoichoi",
+      "iconUrl": "https://i.ibb.co.com/v6TYHhVj/hoichoi.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_hoi_1m",
+          "sku": "HOI-SHR-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 49,
+          "priceBdt": 66,
+          "inStock": true,
+          "description": "Hoichoi Premium\n1 Month Subscription\nIndividual Access\n1 Device Login\nFull HD Quality\n28 Days Warranty\n\nWatch Bengali Movies, Original Web Series, and Classics anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_hoi_6m",
+          "sku": "HOI-SHR-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 189,
+          "priceBdt": 255,
+          "inStock": true,
+          "description": "Hoichoi Premium\n6 Month Subscription\nIndividual Access\n1 Device Login\nFull HD Quality\n172 Days Warranty\n\nWatch Bengali Movies, Original Web Series, and Classics anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_hoi_12m",
+          "sku": "HOI-SHR-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 289,
+          "priceBdt": 390,
+          "inStock": true,
+          "description": "Hoichoi Premium\n12 Month Subscription\nIndividual Access\n1 Device Login\nFull HD Quality\n358 Days Warranty\n\nWatch Bengali Movies, Original Web Series, and Classics anytime.\n\nDo not change account details."
+        }
+      ]
+    },
+    {
+      "id": "prod_zee5",
+      "categoryId": "cat_streaming",
+      "slug": "zee5",
+      "name": "ZEE5",
+      "iconUrl": "https://i.ibb.co.com/rnXS5qF/zee5.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_zee5_1m",
+          "sku": "ZEE5-SHR-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 49,
+          "priceBdt": 66,
+          "inStock": true,
+          "description": "ZEE5 Premium\n1 Month Subscription\nIndividual Profile\n1 Device Login\n4K Quality\n28 Days Warranty\n\nWatch Movies, Web Series, Before-TV Shows & Live TV Channels anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_zee5_6m",
+          "sku": "ZEE5-SHR-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 249,
+          "priceBdt": 336,
+          "inStock": true,
+          "description": "ZEE5 Premium\n6 Month Subscription\nIndividual Profile\n1 Device Login\n4K Quality\n172 Days Warranty\n\nWatch Movies, Web Series, Before-TV Shows & Live TV Channels anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_zee5_12m",
+          "sku": "ZEE5-SHR-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 299,
+          "priceBdt": 404,
+          "inStock": true,
+          "description": "ZEE5 Premium\n12 Month Subscription\nIndividual Profile\n1 Device Login\n4K Quality\n358 Days Warranty\n\nWatch Movies, Web Series, Before-TV Shows & Live TV Channels anytime.\n\nDo not change account details."
+        },
+        {
+          "id": "var_zee5_pers_12m",
+          "sku": "ZEE5-PERS-12M",
+          "label": "Personal (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "supplierCostInr": 549,
+          "priceBdt": 741,
+          "inStock": true,
+          "description": "ZEE5 Premium\n12 Month Subscription\nOn Your Personal Account\nMulti-Device Login Supported\n4K Quality\n365 Days Warranty\n\nWatch Movies, Web Series, Before-TV Shows & Live TV Channels anytime.\n\nDo not change account details."
+        }
+      ]
+    },
+    {
+      "id": "prod_prime_video",
+      "categoryId": "cat_streaming",
+      "slug": "prime-video",
+      "name": "Prime Video",
+      "iconUrl": "https://i.ibb.co.com/RkJKkcBC/prive-Video.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_pv_6m",
+          "sku": "PV-SHR-6M",
+          "label": "6 Months",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "supplierCostInr": 239,
+          "priceBdt": 323,
+          "inStock": true,
+          "description": "Amazon Prime Video\n6 Month Subscription\nIndividual Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n172 Days Warranty\n\nStream Amazon Originals, Movies, and Web Series anytime.\n\nDo not change account password or other profiles."
+        },
+        {
+          "id": "var_pv_12m",
+          "sku": "PV-SHR-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 399,
+          "priceBdt": 539,
+          "inStock": true,
+          "description": "Amazon Prime Video\n12 Month Subscription\nIndividual Profile\n1 Device Login\n4K Ultra HD + HDR Quality\n358 Days Warranty\n\nStream Amazon Originals, Movies, and Web Series anytime.\n\nDo not change account password or other profiles."
+        },
+        {
+          "id": "var_pv_pers_6m",
+          "sku": "PV-PERS-6M",
+          "label": "Personal (6 Months)",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "personal",
+          "supplierCostInr": 349,
+          "priceBdt": 471,
+          "inStock": true,
+          "description": "Amazon Prime Video\n6 Month Subscription\nOn Your Personal Account\nMulti-Device Login Supported\n4K Ultra HD + HDR Quality\n180 Days Warranty\n\nStream Amazon Originals, Movies, and Web Series on your own account.\n\nDo not alter billing or subscription settings."
+        },
+        {
+          "id": "var_pv_pers_12m",
+          "sku": "PV-PERS-12M",
+          "label": "Personal (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "supplierCostInr": 549,
+          "priceBdt": 741,
+          "inStock": true,
+          "description": "Amazon Prime Video\n12 Month Subscription\nOn Your Personal Account\nMulti-Device Login Supported\n4K Ultra HD + HDR Quality\n365 Days Warranty\n\nStream Amazon Originals, Movies, and Web Series on your own account.\n\nDo not alter billing or subscription settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_chatgpt",
+      "categoryId": "cat_ai_productivity",
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "iconUrl": "https://i.ibb.co.com/rRGK0PK4/chatgpt.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_cgpt_1m",
+          "sku": "CGPT-STD-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 749,
+          "priceBdt": 1011,
+          "inStock": true,
+          "description": "ChatGPT Plus\n1 Month Subscription\nShared Access\nPriority Access to Advanced Models\nWeb Browsing, File Analysis & Image Generation\n28 Days Warranty\n\nBoost coding, writing, and research productivity with full Plus features.\n\nDo not change account password or security settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_adobe_cc",
+      "categoryId": "cat_ai_productivity",
+      "slug": "adobe-creative-cloud",
+      "name": "Adobe Creative Cloud",
+      "iconUrl": "https://i.ibb.co.com/S7Wy2Tzk/adobe-CC.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_acc_1m",
+          "sku": "ACC-ALL-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "all_apps",
+          "supplierCostInr": 699,
+          "priceBdt": 944,
+          "inStock": true,
+          "description": "Adobe Creative Cloud All Apps\n1 Month Subscription\n20+ Adobe Desktop & Mobile Apps Included\nWindows & macOS Supported\nCloud Storage & Firefly AI Credits Included\n28 Days Warranty\n\nOfficial access to Photoshop, Premiere Pro, After Effects, Illustrator, and more.\n\nDo not alter organization or billing settings."
+        },
+        {
+          "id": "var_acc_4m",
+          "sku": "ACC-ALL-4M",
+          "label": "4 Months",
+          "billingType": "subscription",
+          "durationMonths": 4,
+          "accessType": "all_apps",
+          "supplierCostInr": 1749,
+          "priceBdt": 2362,
+          "inStock": true,
+          "description": "Adobe Creative Cloud All Apps\n4 Month Subscription\n20+ Adobe Desktop & Mobile Apps Included\nWindows & macOS Supported\nCloud Storage & Firefly AI Credits Included\n115 Days Warranty\n\nOfficial access to Photoshop, Premiere Pro, After Effects, Illustrator, and more.\n\nDo not alter organization or billing settings."
+        },
+        {
+          "id": "var_acc_12m_t1",
+          "sku": "ACC-ALL-12M-T1",
+          "label": "12 Months (Tier 1)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "all_apps",
+          "supplierCostInr": 4199,
+          "priceBdt": 5670,
+          "inStock": true,
+          "notes": "Duplicate supplier listing — clarify account type vs Tier 2",
+          "description": "Adobe Creative Cloud All Apps (Tier 1)\n12 Month Subscription\n20+ Adobe Desktop & Mobile Apps Included\nWindows & macOS Supported\nCloud Storage & Firefly AI Credits Included\n358 Days Warranty\n\nOfficial access to Photoshop, Premiere Pro, After Effects, Illustrator, and more.\n\nDo not alter organization or billing settings."
+        },
+        {
+          "id": "var_acc_12m_t2",
+          "sku": "ACC-ALL-12M-T2",
+          "label": "12 Months (Tier 2)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "all_apps",
+          "supplierCostInr": 4249,
+          "priceBdt": 5738,
+          "inStock": true,
+          "notes": "Duplicate supplier listing — clarify account type vs Tier 1",
+          "description": "Adobe Creative Cloud All Apps (Tier 2)\n12 Month Subscription\n20+ Adobe Desktop & Mobile Apps Included\nWindows & macOS Supported\nCloud Storage & Firefly AI Credits Included\n365 Days Warranty\n\nOfficial access to Photoshop, Premiere Pro, After Effects, Illustrator, and more.\n\nDo not alter organization or billing settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_canva",
+      "categoryId": "cat_ai_productivity",
+      "slug": "canva",
+      "name": "Canva",
+      "iconUrl": "https://i.ibb.co.com/vCgXdsB5/canva.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_canva_edu_1m",
+          "sku": "CNV-EDU-1M",
+          "label": "Edu Pro (1 Month)",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "edu_pro",
+          "edition": "Edu Pro",
+          "supplierCostInr": 89,
+          "priceBdt": 120,
+          "inStock": true,
+          "description": "Canva Edu Pro\n1 Month Subscription\nActivated on Your Personal Email\nPremium Templates, Fonts & Background Remover\n28 Days Warranty\n\nDesign social posts, presentations, and marketing assets with Pro tools.\n\nKeep your designs organized in your personal workspace."
+        },
+        {
+          "id": "var_canva_edu_12m",
+          "sku": "CNV-EDU-12M",
+          "label": "Edu Pro (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "edu_pro",
+          "edition": "Edu Pro",
+          "supplierCostInr": 299,
+          "priceBdt": 404,
+          "inStock": true,
+          "description": "Canva Edu Pro\n12 Month Subscription\nActivated on Your Personal Email\nPremium Templates, Fonts & Background Remover\n365 Days Warranty\n\nDesign social posts, presentations, and marketing assets with Pro tools.\n\nKeep your designs organized in your personal workspace."
+        }
+      ]
+    },
+    {
+      "id": "prod_adobe_acrobat",
+      "categoryId": "cat_ai_productivity",
+      "slug": "adobe-acrobat-pro-dc",
+      "name": "Adobe Acrobat Pro DC",
+      "iconUrl": "https://i.ibb.co.com/BK5Y1YwN/adobe-APDC.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_acrobat_2019",
+          "sku": "ACRO-DC-2019",
+          "label": "Pro DC 2019",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "2019",
+          "supplierCostInr": 1499,
+          "priceBdt": 2024,
+          "inStock": true,
+          "description": "Adobe Acrobat Pro DC 2019\nPerpetual License\n1 Device Activation\nCreate, Edit, Convert & Sign PDFs Offline\nLifetime Activation Warranty\n\nComplete desktop PDF editing suite with no recurring monthly fees.\n\nValid for single device installation."
+        },
+        {
+          "id": "var_acrobat_2020",
+          "sku": "ACRO-DC-2020",
+          "label": "Pro DC 2020",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "2020",
+          "supplierCostInr": 1499,
+          "priceBdt": 2024,
+          "inStock": true,
+          "description": "Adobe Acrobat Pro DC 2020\nPerpetual License\n1 Device Activation\nCreate, Edit, Convert & Sign PDFs Offline\nLifetime Activation Warranty\n\nComplete desktop PDF editing suite with no recurring monthly fees.\n\nValid for single device installation."
+        }
+      ]
+    },
+    {
+      "id": "prod_power_bi",
+      "categoryId": "cat_ai_productivity",
+      "slug": "power-bi",
+      "name": "Power BI",
+      "iconUrl": "https://i.ibb.co.com/mCq7RbRk/power-Bl.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_pbi_24m",
+          "sku": "PBI-PREM-24M",
+          "label": "Premium (24 Months)",
+          "billingType": "subscription",
+          "durationMonths": 24,
+          "accessType": "personal",
+          "edition": "Premium",
+          "supplierCostInr": 2199,
+          "priceBdt": 2970,
+          "inStock": true,
+          "description": "Microsoft Power BI Premium\n24 Month Subscription\nPersonal Account Access\nAdvanced Analytics, Dashboards & Report Sharing\n720 Days Warranty\n\nBuild interactive business intelligence reports and enterprise data models.\n\nDo not change account recovery or admin settings."
+        }
+      ]
+    },
+    {
+      "id": "prod_filmora",
+      "categoryId": "cat_video_creative",
+      "slug": "filmora",
+      "name": "Filmora",
+      "iconUrl": "https://i.ibb.co.com/39bJhdSd/filmora.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_flm14_t1",
+          "sku": "FLM14-T1",
+          "label": "Filmora 14 Plan (Option 1)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v14",
+          "supplierCostInr": 599,
+          "priceBdt": 809,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 14 (Option 1)\nNo Watermark 4K Video Export\nFull Access to Filmora 14 Editing Tools & Effects\nStandard Plan Warranty\n\nFast, intuitive video editing for YouTube, reels, and commercial projects.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm14_t2",
+          "sku": "FLM14-T2",
+          "label": "Filmora 14 Plan (Option 2)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v14",
+          "supplierCostInr": 699,
+          "priceBdt": 944,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 14 (Option 2)\nNo Watermark 4K Video Export\nFull Access to Filmora 14 Editing Tools & Effects\nStandard Plan Warranty\n\nFast, intuitive video editing for YouTube, reels, and commercial projects.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm14_t3",
+          "sku": "FLM14-T3",
+          "label": "Filmora 14 Plan (Option 3)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v14",
+          "supplierCostInr": 799,
+          "priceBdt": 1079,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 14 (Option 3)\nNo Watermark 4K Video Export\nFull Access to Filmora 14 Editing Tools & Effects\nStandard Plan Warranty\n\nFast, intuitive video editing for YouTube, reels, and commercial projects.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm14_t4",
+          "sku": "FLM14-T4",
+          "label": "Filmora 14 Plan (Option 4)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v14",
+          "supplierCostInr": 899,
+          "priceBdt": 1214,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 14 (Option 4)\nNo Watermark 4K Video Export\nFull Access to Filmora 14 Editing Tools & Effects\nStandard Plan Warranty\n\nFast, intuitive video editing for YouTube, reels, and commercial projects.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm15_t1",
+          "sku": "FLM15-T1",
+          "label": "Filmora 15 Plan (Option 1)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v15",
+          "supplierCostInr": 1149,
+          "priceBdt": 1552,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 15 (Option 1)\nNo Watermark 4K Video Export\nLatest Filmora 15 Editing Suite & Templates\nStandard Plan Warranty\n\nCreate polished videos with upgraded timeline and effects tools.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm15_t2",
+          "sku": "FLM15-T2",
+          "label": "Filmora 15 Plan (Option 2)",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "v15",
+          "supplierCostInr": 1299,
+          "priceBdt": 1754,
+          "inStock": true,
+          "notes": "Confirm duration/OS tier",
+          "description": "Wondershare Filmora 15 (Option 2)\nNo Watermark 4K Video Export\nLatest Filmora 15 Editing Suite & Templates\nStandard Plan Warranty\n\nCreate polished videos with upgraded timeline and effects tools.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm15_ai_12m",
+          "sku": "FLM15-AI-12M",
+          "label": "Filmora 15 AI Advance Plan (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "edition": "v15 AI Advance",
+          "supplierCostInr": 2249,
+          "priceBdt": 3037,
+          "inStock": true,
+          "description": "Wondershare Filmora 15 AI Advance Plan\n12 Month Subscription\nAI Video Editing Tools, Auto Captions & AI Credits\nNo Watermark 4K Export\n365 Days Warranty\n\nFull access to Filmora 15 with advanced generative AI video workflows.\n\nDo not share or modify account credentials."
+        },
+        {
+          "id": "var_flm_perp",
+          "sku": "FLM-PERP",
+          "label": "Perpetual Plan",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "Perpetual",
+          "supplierCostInr": 999,
+          "priceBdt": 1349,
+          "inStock": true,
+          "description": "Wondershare Filmora Perpetual Plan\nOne-Time Perpetual License\nNo Watermark 4K Video Export\n1 Device Activation\nLifetime Activation Warranty\n\nPermanent access to Filmora video editing without recurring fees.\n\nValid for the activated major version only."
+        }
+      ]
+    },
+    {
+      "id": "prod_invideo",
+      "categoryId": "cat_video_creative",
+      "slug": "invideo-studio",
+      "name": "InVideo Studio",
+      "iconUrl": "https://i.ibb.co.com/8nYmRdnY/invideo.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_inv_12m",
+          "sku": "INV-PREM-12M",
+          "label": "Premium (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "edition": "Premium",
+          "supplierCostInr": 2599,
+          "priceBdt": 3510,
+          "inStock": true,
+          "description": "InVideo Studio Premium\n12 Month Subscription\n5,000+ Video Templates & Stock Media Library\nNo Watermark HD Exports\n365 Days Warranty\n\nBrowser-based video creation for ads, promos, and social media content.\n\nDo not change account email or password."
+        }
+      ]
+    },
+    {
+      "id": "prod_capcut",
+      "categoryId": "cat_video_creative",
+      "slug": "capcut",
+      "name": "CapCut",
+      "iconUrl": "https://i.ibb.co.com/Fk2qnt16/capcut.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_cc_1m",
+          "sku": "CC-PRO-1M",
+          "label": "Pro (1 Month)",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "edition": "Pro",
+          "supplierCostInr": 599,
+          "priceBdt": 809,
+          "inStock": true,
+          "description": "CapCut Pro\n1 Month Subscription\n1 Device Login\nAll Pro Effects, Auto Captions, Transitions & AI Tools\nNo Watermark 4K Export\n28 Days Warranty\n\nEdit short-form and long-form videos with all CapCut Pro features unlocked.\n\nDo not change account details."
+        },
+        {
+          "id": "var_cc_6m",
+          "sku": "CC-PRO-6M",
+          "label": "Pro (6 Months)",
+          "billingType": "subscription",
+          "durationMonths": 6,
+          "accessType": "shared_profile",
+          "edition": "Pro",
+          "supplierCostInr": 2649,
+          "priceBdt": 3577,
+          "inStock": true,
+          "description": "CapCut Pro\n6 Month Subscription\n1 Device Login\nAll Pro Effects, Auto Captions, Transitions & AI Tools\nNo Watermark 4K Export\n172 Days Warranty\n\nEdit short-form and long-form videos with all CapCut Pro features unlocked.\n\nDo not change account details."
+        }
+      ]
+    },
+    {
+      "id": "prod_envato",
+      "categoryId": "cat_video_creative",
+      "slug": "envato-elements",
+      "name": "Envato Elements",
+      "iconUrl": "https://i.ibb.co.com/20s4QD3B/evanto.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_env_1m",
+          "sku": "ENV-STD-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 599,
+          "priceBdt": 809,
+          "inStock": true,
+          "description": "Envato Elements\n1 Month Subscription\nAccess to Templates, Stock Video, Audio, Fonts & Graphics\n1 Device Login\n28 Days Warranty\n\nDownload creative assets for video editing, web design, and branding.\n\nDo not change account credentials or abuse automated downloads."
+        },
+        {
+          "id": "var_env_dl_12m",
+          "sku": "ENV-DL-12M",
+          "label": "Downloader (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "personal",
+          "edition": "Downloader",
+          "supplierCostInr": 5499,
+          "priceBdt": 7426,
+          "inStock": true,
+          "description": "Envato Elements Downloader\n12 Month Subscription\nDedicated Panel Access for Direct Asset Downloads\nStock Video, Graphics, Templates, Music & Fonts\n365 Days Warranty\n\nFast, convenient asset downloading for high-volume creators and agencies.\n\nDo not share panel login credentials."
+        }
+      ]
+    },
+    {
+      "id": "prod_autodesk",
+      "categoryId": "cat_autodesk",
+      "slug": "autodesk",
+      "name": "Autodesk",
+      "iconUrl": "https://i.ibb.co.com/DfqQQLyr/autodesk.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_adsk_sgl_12m",
+          "sku": "ADSK-SGL-12M",
+          "label": "Single Apps (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "single_app",
+          "supplierCostInr": 599,
+          "priceBdt": 809,
+          "inStock": true,
+          "description": "Autodesk Single App License\n12 Month Subscription\nActivated on Your Personal Email\nChoose Any 1 App (AutoCAD, Revit, Maya, 3ds Max, etc.)\nOfficial Autodesk Download & Updates\n365 Days Warranty\n\nFull official access to your selected Autodesk engineering or 3D application.\n\nValid for single user."
+        },
+        {
+          "id": "var_adsk_sgl_36m",
+          "sku": "ADSK-SGL-36M",
+          "label": "Single Apps (36 Months)",
+          "billingType": "subscription",
+          "durationMonths": 36,
+          "accessType": "single_app",
+          "supplierCostInr": 1299,
+          "priceBdt": 1754,
+          "inStock": true,
+          "description": "Autodesk Single App License\n36 Month Subscription\nActivated on Your Personal Email\nChoose Any 1 App (AutoCAD, Revit, Maya, 3ds Max, etc.)\nOfficial Autodesk Download & Updates\n1080 Days Warranty\n\nLong-term official access to your selected Autodesk engineering or 3D application.\n\nValid for single user."
+        },
+        {
+          "id": "var_adsk_all_12m",
+          "sku": "ADSK-ALL-12M",
+          "label": "All Apps (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "all_apps",
+          "supplierCostInr": 1199,
+          "priceBdt": 1619,
+          "inStock": true,
+          "description": "Autodesk All Apps Suite\n12 Month Subscription\nActivated on Your Personal Email\nIncludes AutoCAD, Revit, Civil 3D, 3ds Max, Maya & More\nOfficial Autodesk Download & Updates\n365 Days Warranty\n\nComplete Autodesk collection for architects, engineers, and 3D artists.\n\nValid for single user."
+        },
+        {
+          "id": "var_adsk_all_36m",
+          "sku": "ADSK-ALL-36M",
+          "label": "All Apps (36 Months)",
+          "billingType": "subscription",
+          "durationMonths": 36,
+          "accessType": "all_apps",
+          "supplierCostInr": 2299,
+          "priceBdt": 3105,
+          "inStock": true,
+          "description": "Autodesk All Apps Suite\n36 Month Subscription\nActivated on Your Personal Email\nIncludes AutoCAD, Revit, Civil 3D, 3ds Max, Maya & More\nOfficial Autodesk Download & Updates\n1080 Days Warranty\n\n3-year complete Autodesk collection for architects, engineers, and 3D artists.\n\nValid for single user."
+        },
+        {
+          "id": "var_adsk_p250_12m_t1",
+          "sku": "ADSK-P250-12M-T1",
+          "label": "250 Users Panel (12 Months — Tier 1)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "admin_panel",
+          "seatLimit": 250,
+          "supplierCostInr": 4999,
+          "priceBdt": 6751,
+          "inStock": true,
+          "notes": "Duplicate supplier listing — verify difference vs Tier 2",
+          "description": "Autodesk Admin Panel — 250 Users (Tier 1)\n12 Month Subscription\nAssign Licenses to Up to 250 User Emails\nFull Admin Dashboard Control\nAll Autodesk Apps Supported\n365 Days Warranty\n\nDesigned for teams, training institutes, and resellers managing multiple seats.\n\nFollow Autodesk admin usage guidelines."
+        },
+        {
+          "id": "var_adsk_p250_12m_t2",
+          "sku": "ADSK-P250-12M-T2",
+          "label": "250 Users Panel (12 Months — Tier 2)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "admin_panel",
+          "seatLimit": 250,
+          "supplierCostInr": 7999,
+          "priceBdt": 10802,
+          "inStock": true,
+          "notes": "Duplicate supplier listing — verify difference vs Tier 1",
+          "description": "Autodesk Admin Panel — 250 Users (Tier 2)\n12 Month Subscription\nAssign Licenses to Up to 250 User Emails\nFull Admin Dashboard Control\nAll Autodesk Apps Supported\n365 Days Warranty\n\nDesigned for teams, training institutes, and resellers managing multiple seats.\n\nFollow Autodesk admin usage guidelines."
+        },
+        {
+          "id": "var_adsk_p3000_36m",
+          "sku": "ADSK-P3000-36M",
+          "label": "3000 Users Panel (36 Months)",
+          "billingType": "subscription",
+          "durationMonths": 36,
+          "accessType": "admin_panel",
+          "seatLimit": 3000,
+          "supplierCostInr": 7999,
+          "priceBdt": 10802,
+          "inStock": true,
+          "description": "Autodesk Admin Panel — 3000 Users\n36 Month Subscription\nAssign Licenses to Up to 3,000 User Emails\nFull Admin Dashboard Control\nAll Autodesk Apps Supported\n1080 Days Warranty\n\nHigh-capacity multi-year admin panel for large organizations and resellers.\n\nFollow Autodesk admin usage guidelines."
+        }
+      ]
+    },
+    {
+      "id": "prod_lumion",
+      "categoryId": "cat_autodesk",
+      "slug": "lumion",
+      "name": "Lumion",
+      "iconUrl": "https://i.ibb.co.com/nqC3Zths/lumion.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_lum_edu_12m",
+          "sku": "LUM-EDU-12M",
+          "label": "Edu Pro (12 Months)",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "edu_pro",
+          "edition": "Edu Pro",
+          "supplierCostInr": 3499,
+          "priceBdt": 4725,
+          "inStock": true,
+          "description": "Lumion Edu Pro\n12 Month Subscription\nOfficial Educational Pro License\nFull 3D Rendering, Materials & Lighting Library\nWindows Compatible\n365 Days Warranty\n\nCreate photorealistic architectural visualizations and walkthroughs.\n\nDo not share license credentials."
+        }
+      ]
+    },
+    {
+      "id": "prod_nordvpn",
+      "categoryId": "cat_vpn",
+      "slug": "nordvpn",
+      "name": "NordVPN",
+      "iconUrl": "https://i.ibb.co.com/8Lx5ycFJ/nordvpn.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_nvpn_1m",
+          "sku": "NVPN-STD-1M",
+          "label": "1 Month",
+          "billingType": "subscription",
+          "durationMonths": 1,
+          "accessType": "shared_profile",
+          "supplierCostInr": 149,
+          "priceBdt": 201,
+          "inStock": true,
+          "description": "NordVPN Premium\n1 Month Subscription\n1 Device Login\nGlobal High-Speed Encrypted Servers\nWindows, macOS, Android & iOS Supported\n28 Days Warranty\n\nSecure your internet connection and access global content privately.\n\nDo not change account email or password."
+        },
+        {
+          "id": "var_nvpn_12m",
+          "sku": "NVPN-STD-12M",
+          "label": "12 Months",
+          "billingType": "subscription",
+          "durationMonths": 12,
+          "accessType": "shared_profile",
+          "supplierCostInr": 899,
+          "priceBdt": 1214,
+          "inStock": true,
+          "description": "NordVPN Premium\n12 Month Subscription\n1 Device Login\nGlobal High-Speed Encrypted Servers\nWindows, macOS, Android & iOS Supported\n358 Days Warranty\n\nSecure your internet connection and access global content privately.\n\nDo not change account email or password."
+        }
+      ]
+    },
+    {
+      "id": "prod_ms_office",
+      "categoryId": "cat_ms_office",
+      "slug": "microsoft-office",
+      "name": "Microsoft Office",
+      "iconUrl": "https://i.ibb.co.com/gLf5myLc/msoffice.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_mso_365",
+          "sku": "MSO-365-PP",
+          "label": "Office 365 Pro Plus",
+          "billingType": "subscription",
+          "durationMonths": null,
+          "accessType": "personal",
+          "edition": "365 Pro Plus",
+          "supplierCostInr": 699,
+          "priceBdt": 944,
+          "inStock": true,
+          "description": "Microsoft Office 365 Pro Plus\nUp to 5 Devices (Windows, macOS, Android & iOS)\nIncludes Word, Excel, PowerPoint, Outlook & OneDrive\nCloud Storage & Automatic Updates Included\nStandard Account Warranty\n\nComplete productivity suite synced across desktop and mobile devices.\n\nChange password on first login if provided as a private account."
+        },
+        {
+          "id": "var_mso_2024_ltsc",
+          "sku": "MSO-2024-LTSC",
+          "label": "Office 2024 Pro Plus LTSC",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "2024 Pro Plus LTSC",
+          "supplierCostInr": 799,
+          "priceBdt": 1079,
+          "inStock": true,
+          "description": "Microsoft Office 2024 Pro Plus LTSC\nPerpetual License Key\n1 PC Activation (Windows 10/11)\nIncludes Word, Excel, PowerPoint, Outlook, Access & OneNote\nLifetime Activation Warranty\n\nOne-time purchase with offline desktop apps and no subscription fees.\n\nValid for single PC installation."
+        },
+        {
+          "id": "var_mso_2021",
+          "sku": "MSO-2021-PP",
+          "label": "MS Office 2021 Pro Plus",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "2021 Pro Plus",
+          "supplierCostInr": 699,
+          "priceBdt": 944,
+          "inStock": true,
+          "description": "Microsoft Office 2021 Pro Plus\nPerpetual License Key\n1 PC Activation (Windows 10/11)\nIncludes Word, Excel, PowerPoint, Outlook, Publisher & Access\nLifetime Activation Warranty\n\nOne-time activation for full offline Microsoft Office desktop apps.\n\nValid for single PC installation."
+        },
+        {
+          "id": "var_mso_2007_2019",
+          "sku": "MSO-0719-PP",
+          "label": "MS Office 2007-2019 Pro Plus",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "edition": "2007-2019 Pro Plus",
+          "supplierCostInr": 599,
+          "priceBdt": 809,
+          "inStock": true,
+          "description": "Microsoft Office 2007-2019 Pro Plus\nPerpetual License Key\n1 PC Activation (Windows)\nSupports Legacy & Classic Office Suites\nLifetime Activation Warranty\n\nReliable offline Office activation for older systems and legacy workflows.\n\nValid for single PC installation."
+        }
+      ]
+    },
+    {
+      "id": "prod_ms_visio",
+      "categoryId": "cat_ms_office",
+      "slug": "microsoft-visio",
+      "name": "MS Visio",
+      "iconUrl": "https://i.ibb.co.com/b5NdC26C/msvisio.jpg",
+      "isActive": true,
+      "variants": [
+        {
+          "id": "var_ms_visio",
+          "sku": "MS-VISIO-KEY",
+          "label": "MS Visio",
+          "billingType": "perpetual",
+          "durationMonths": null,
+          "accessType": "license_key",
+          "supplierCostInr": 2199,
+          "priceBdt": 2970,
+          "inStock": true,
+          "description": "Microsoft Visio Professional\nPerpetual License Key\n1 PC Activation (Windows)\nFlowcharts, Network Diagrams, Floor Plans & Org Charts\nLifetime Activation Warranty\n\nProfessional diagramming tool with built-in engineering and business templates.\n\nValid for single PC installation."
+        }
+      ]
+    }
+  ]
+}

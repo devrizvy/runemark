@@ -1,0 +1,48 @@
+/** Strict TypeScript interfaces for the demo catalog JSON payload. */
+
+export interface CatalogMeta {
+  currency: string;
+  baseCurrency: string;
+  exchangeRateInrToBdt: number;
+  rateDate: string;
+  totalCategories: number;
+  totalProducts: number;
+  totalVariants: number;
+}
+
+export interface Category {
+  id: string;
+  slug: string;
+  name: string;
+  sortOrder: number;
+}
+
+export interface ProductVariant {
+  id: string;
+  sku: string;
+  label: string;
+  billingType: 'subscription' | 'one_time';
+  durationMonths: number;
+  accessType: string;
+  edition?: string;
+  supplierCostInr: number;
+  priceBdt: number;
+  inStock: boolean;
+  description: string;
+}
+
+export interface Product {
+  id: string;
+  categoryId: string;
+  slug: string;
+  name: string;
+  iconUrl: string;
+  isActive: boolean;
+  variants: ProductVariant[];
+}
+
+export interface CatalogResponse {
+  meta: CatalogMeta;
+  categories: Category[];
+  products: Product[];
+}
