@@ -1,6 +1,8 @@
 'use client';
 
-import FlexCarousel from '@/components/effects/flex-carousel';
+import FlexCarousel, {
+  type CarouselItem,
+} from '@/components/effects/flex-carousel';
 
 /** CORS-safe Unsplash showcase images representing Runemark's 6 categories. */
 const SHOWCASE_ITEMS = [
@@ -34,14 +36,14 @@ const SHOWCASE_ITEMS = [
     title: 'Microsoft Office',
     subtitle: 'Office 365 · Visio · Power BI',
   },
-] as const;
+] satisfies CarouselItem[];
 
 /** 01/Featured Showcase section wrapping FlexCarousel. */
 export default function ShowcaseCarouselSection() {
   return (
     <section id="showcase" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* Section header */}
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-20 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-20 md:px-6 xl:pl-48">
         <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#94A3B8]">
           <span className="text-[#FF5722]">01/</span> FEATURED SHOWCASE
         </p>
@@ -51,9 +53,9 @@ export default function ShowcaseCarouselSection() {
       </div>
 
       {/* Carousel container */}
-      <div className="relative h-[460px] w-full border-y border-[#24242C] md:h-[540px]">
+      <div className="relative h-[460px] w-full border-y border-[#24242C] md:h-[540px] xl:pl-48">
         <FlexCarousel
-          items={SHOWCASE_ITEMS as unknown as { url: string; title?: string; subtitle?: string }[]}
+          items={SHOWCASE_ITEMS}
           autoplay
           captions
           captureWheel={false}
@@ -63,6 +65,7 @@ export default function ShowcaseCarouselSection() {
           gap={14}
           interval={2.5}
           intro="rise"
+          preset="liquid"
           radius={0}
           squeeze={0.2}
         />

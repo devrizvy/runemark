@@ -20,7 +20,7 @@ const FONT_WEIGHTS = new Set([
   'extralight',
   'light',
   'normal',
-  'medium',
+  'medium', 
   'semibold',
   'bold',
   'extrabold',

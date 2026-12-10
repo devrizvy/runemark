@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import MobileNav from "@/components/layout/mobile-nav";
-import LanguageToggle from "@/components/layout/language-toggle";
 import TrackOrderDialog from "@/components/layout/track-order-dialog";
 import { NAV_ITEMS } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -39,7 +38,7 @@ export default function Navbar() {
         {/* Nav rail */}
         <nav
           aria-label="Primary navigation"
-          className="hidden h-full items-center gap-7 lg:flex"
+          className="hidden h-full items-center gap-7 whitespace-nowrap xl:flex"
         >
           {NAV_ITEMS.map(({ label, href, badge }) => {
             const isActive = pathname === href;
@@ -81,10 +80,6 @@ export default function Navbar() {
         {/* Utilities */}
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
-            <LanguageToggle />
-          </div>
-
-          <div className="hidden lg:block">
             <TrackOrderDialog>
               <button
                 type="button"
@@ -97,7 +92,7 @@ export default function Navbar() {
 
           <Link
             href="/ott"
-            className="hidden h-10 items-center border border-[#FF5722] bg-[#FF5722] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
+            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
           >
             Order now
           </Link>

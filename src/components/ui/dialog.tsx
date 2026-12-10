@@ -62,6 +62,7 @@ function DialogContent({
         className={cn(
           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5",
           "border border-[#24242C] bg-[#141419] p-6 text-[#F8FAFC]",
+          "max-h-[calc(100dvh-2rem)] overflow-y-auto",
           "duration-200 ease-out",
           "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
           "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",

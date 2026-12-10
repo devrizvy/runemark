@@ -9,14 +9,22 @@ const FOOTER_LINKS = [
   { href: '/track', label: 'TRACK ORDER' },
 ] as const;
 
+/** Cached so the prerendered page has a stable copyright year. */
+async function getYear(): Promise<number> {
+  'use cache';
+  return new Date().getFullYear();
+}
+
 /** Flat ArtCraft-style footer with hairline borders. */
-export default function Footer() {
+export default async function Footer() {
+  const year = await getYear();
+
   return (
     <footer
       id="footer"
       className="border-t border-[#24242C] bg-[#0A0A0D]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 xl:pl-48">
         {/* Top: brand + nav links */}
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           {/* Brand */}
@@ -50,7 +58,7 @@ export default function Footer() {
         {/* Bottom rule */}
         <div className="mt-12 border-t border-[#24242C] pt-6">
           <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
-            © {new Date().getFullYear()} Runemark · Dhaka · All rights
+            © {year} Runemark · Dhaka · All rights
             reserved
           </p>
         </div>

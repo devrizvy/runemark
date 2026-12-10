@@ -1,11 +1,28 @@
-import HeroSection from "@/components/sections/hero-section";
-// import OttCatalogSection from "@/components/sections/ott-catalog-section";
+import ExchangePreviewSection from '@/components/sections/exchange-preview-section';
+import Footer from '@/components/layout/footer';
+import HeroSection from '@/components/sections/hero-section';
+import OttCatalogSection from '@/components/sections/ott-catalog-section';
+import PageScrollSidebar from '@/components/layout/page-scroll-sidebar';
+import ShowcaseCarouselSection from '@/components/sections/showcase-carousel-section';
+import TechPreviewSection from '@/components/sections/tech-preview-section';
+import { getCatalog } from '@/data/catalog';
 
+/**
+ * Home — Server Component. The catalog is loaded on the server and passed
+ * down as serializable props; all interactivity lives in Client Components.
+ */
 export default function Home() {
+  const catalog = getCatalog();
+
   return (
     <>
+      <PageScrollSidebar />
       <HeroSection />
-      {/* <OttCatalogSection /> */}
+      <ShowcaseCarouselSection />
+      <OttCatalogSection catalogData={catalog} />
+      <ExchangePreviewSection meta={catalog.meta} />
+      <TechPreviewSection />
+      <Footer />
     </>
   );
 }

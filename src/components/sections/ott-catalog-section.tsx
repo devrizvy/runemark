@@ -6,8 +6,6 @@ import Link from "next/link";
 import PlatformCard from '@/components/ott/platform-card';
 import type { CatalogResponse } from '@/types/catalog';
 
-type Currency = "bdt" | "inr";
-
 /* ─── Props ─── */
 
 interface OttCatalogSectionProps {
@@ -29,7 +27,6 @@ export default function OttCatalogSection({
   const [activeCategoryId, setActiveCategoryId] = useState<string | "all">(
     "all",
   );
-  const [currency, setCurrency] = useState<Currency>("bdt");
 
   const filtered = useMemo(
     () =>
@@ -61,6 +58,17 @@ export default function OttCatalogSection({
     return m;
   }, [categories, products]);
 
+  /** Stable two-digit index per product — its position in the full catalogue. */
+  const globalIndexMap = useMemo(() => {
+    const m: Record<string, string> = {};
+    products
+      .filter((p) => p.isActive)
+      .forEach((p, i) => {
+        m[p.id] = String(i + 1).padStart(2, "0");
+      });
+    return m;
+  }, [products]);
+
   /** Grid filler for flush rectangle */
   const remainder = filtered.length % 3;
   const needsFiller = remainder !== 0;
@@ -68,19 +76,27 @@ export default function OttCatalogSection({
   return (
     <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6 xl:pl-48">
         <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#94A3B8]">
           <span className="text-[#FF5722]">02/</span> DIGITAL CATALOG
         </p>
-        <h2 className="mt-4 font-archivo text-3xl font-semibold tracking-[-0.03em] text-[#F8FAFC] md:text-4xl">
+        <h2 className="mt-3 font-archivo text-4xl font-semibold tracking-[-0.03em] text-[#F8FAFC] md:text-5xl">
           Twenty-two platforms. Instant access.
         </h2>
+        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+          {products.filter((p) => p.isActive).length} platforms ·{" "}
+          {products.reduce(
+            (n, p) => n + (p.isActive ? p.variants.length : 0),
+            0,
+          )}{" "}
+          plans · prices in BDT ৳
+        </p>
 
         {/* Controls Row */}
         <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Category Filter Tabs */}
           <div
-            className="flex flex-wrap border border-[#24242C] divide-x divide-[#24242C]"
+            className="flex flex-wrap gap-1.5"
             role="tablist"
             aria-label="Filter by category"
           >
@@ -90,10 +106,10 @@ export default function OttCatalogSection({
               role="tab"
               aria-selected={activeCategoryId === "all"}
               onClick={() => setActiveCategoryId("all")}
-              className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 activeCategoryId === "all"
-                  ? "bg-[#F8FAFC] font-bold text-[#0A0A0D]"
-                  : "bg-[#0A0A0D] text-[#94A3B8] hover:text-[#F8FAFC]"
+                  ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+                  : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
               }`}
             >
               ALL ({catCounts["all"]})
@@ -108,44 +124,13 @@ export default function OttCatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
-                  className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+                  className={`border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                     isActive
-                      ? "bg-[#F8FAFC] font-bold text-[#0A0A0D]"
-                      : "bg-[#0A0A0D] text-[#94A3B8] hover:text-[#F8FAFC]"
+                      ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+                      : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
                   }`}
                 >
                   {cat.name} ({catCounts[cat.id] ?? 0})
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Currency Toggle */}
-          <div
-            className="flex items-center self-start border border-[#24242C]"
-            role="group"
-            aria-label="Currency"
-          >
-            {(
-              [
-                { code: "bdt", label: "BDT ৳" },
-                { code: "inr", label: "INR ₹" },
-              ] as const
-            ).map(({ code, label }) => {
-              const isActive = currency === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setCurrency(code)}
-                  aria-pressed={isActive}
-                  className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
-                    isActive
-                      ? "bg-[#141419] font-bold text-[#F8FAFC]"
-                      : "text-[#94A3B8] hover:text-[#F8FAFC]"
-                  }`}
-                >
-                  {label}
                 </button>
               );
             })}
@@ -154,15 +139,14 @@ export default function OttCatalogSection({
       </div>
 
       {/* ─── Zero-Gap Hairline Grid ─── */}
-      <div className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 pb-20 md:px-6 xl:pl-48">
         <div className="grid grid-cols-1 gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((product, i) => (
+          {filtered.map((product) => (
             <PlatformCard
               key={product.id}
               product={product}
-              displayIndex={String(i + 1).padStart(2, "0")}
+              displayIndex={globalIndexMap[product.id] ?? "00"}
               categoryLabel={catNameMap[product.categoryId] ?? ""}
-              currency={currency}
             />
           ))}
 

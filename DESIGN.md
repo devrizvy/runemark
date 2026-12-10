@@ -46,11 +46,13 @@ Rules:
 | --- | --- | --- |
 | Display / wordmark / dialog headings | Archivo | `font-semibold tracking-[-0.03em]` |
 | Body / inputs | Inter | default |
-| Nav links, buttons, badges, toggles | Geist Mono | `text-[11px] font-medium uppercase tracking-[0.15em]` |
+| Nav links, buttons, badges, toggles | OpenMono | `text-[11px] font-medium uppercase tracking-[0.15em]` |
 
 Rules:
 
 - Mono is for **interface chrome** (nav, buttons, badges, meta), never body copy.
+- OpenMono is self-hosted from `public/fonts/openmono/` (OFL 1.1), subset to Latin,
+  currency, and arrows; `--font-mono` in `globals.css` is the only family source.
 - Uppercase + wide tracking applies only to chrome, never to headings.
 - Wordmark is the only Archivo element in the navbar; it sets the scale for
   dialog headings.
@@ -61,7 +63,7 @@ Rules:
 
 - Sticky navbar: `h-16`, hairline bottom border, blurred canvas fill.
 - Container: `max-w-7xl`, `px-4 md:px-6`.
-- Three-zone navbar — brand (left), links (center, `lg`+), utilities (right).
+- Three-zone navbar — brand (left), links (center, `xl`+), utilities (right).
 - Active nav item is marked by a 2px accent bar flush to the navbar's bottom
   edge, not by a filled pill.
 - Mobile: links collapse into a right-side Sheet; the same link set, a language

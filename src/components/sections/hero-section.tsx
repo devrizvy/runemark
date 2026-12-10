@@ -16,7 +16,11 @@ const SPECS = [
 /** Animated hero with GradientBlinds background and Shuffle brand title. */
 export default function HeroSection() {
   return (
-    <section className="relative flex w-full min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]">
+    <section
+      id="hero"
+      aria-label="Runemark"
+      className="relative flex w-full min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]"
+    >
       {/* ─── Background: GradientBlinds ─── */}
       <div className="absolute inset-0 z-0">
         <GradientBlinds

@@ -1,0 +1,13 @@
+import catalogJson from '@/data/demo-catalog.json';
+import type { CatalogResponse } from '@/types/catalog';
+
+/**
+ * Typed accessor for the demo catalog dataset.
+ *
+ * The JSON module is widened to `string` for its literal unions (e.g.
+ * `billingType`), so it is cast once here rather than at every call site.
+ * `GET /api/catalog` serves the same payload for client-side consumers.
+ */
+export function getCatalog(): CatalogResponse {
+  return catalogJson as unknown as CatalogResponse;
+}

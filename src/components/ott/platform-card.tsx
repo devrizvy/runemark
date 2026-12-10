@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
-import type { Product, ProductVariant } from '@/types/catalog';
+import type { Product } from '@/types/catalog';
 import { PRODUCT_BRAND_COLORS } from '@/data/brand-colors';
 import {
   Dialog,
@@ -13,9 +14,6 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 
-/** WhatsApp number for order CTAs. */
-const WHATSAPP_NUMBER = '8801XXXXXXXXX';
-
 /* ─── Props ─── */
 
 interface PlatformCardProps {
@@ -24,38 +22,12 @@ interface PlatformCardProps {
   displayIndex: string;
   /** Category display label */
   categoryLabel: string;
-  /** Which currency is primary */
-  currency: 'bdt' | 'inr';
 }
 
 /* ─── Helpers ─── */
 
 function formatBdt(amount: number): string {
   return `৳${amount.toLocaleString('en-IN')}`;
-}
-
-function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`;
-}
-
-function buildOrderUrl(
-  product: Product,
-  variant: ProductVariant,
-  currency: 'bdt' | 'inr'
-): string {
-  const price =
-    currency === 'bdt'
-      ? formatBdt(variant.priceBdt)
-      : formatInr(variant.supplierCostInr);
-  const text = encodeURIComponent(
-    `Hi, I'd like to order:\n\n` +
-      `Platform: ${product.name}\n` +
-      `Plan: ${variant.label}\n` +
-      `SKU: ${variant.sku}\n` +
-      `Price: ${price}\n\n` +
-      `Please confirm availability.`
-  );
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
 
 /* ─── Component ─── */
@@ -65,23 +37,26 @@ export default function PlatformCard({
   product,
   displayIndex,
   categoryLabel,
-  currency,
 }: PlatformCardProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [iconFailed, setIconFailed] = useState(false);
   const variant = product.variants[selectedIndex];
   const brandColor = PRODUCT_BRAND_COLORS[product.id] ?? '#FF5722';
 
-  const primaryPrice =
-    currency === 'bdt'
-      ? formatBdt(variant.priceBdt)
-      : formatInr(variant.supplierCostInr);
-  const secondaryPrice =
-    currency === 'bdt'
-      ? formatInr(variant.supplierCostInr)
-      : formatBdt(variant.priceBdt);
+  const primaryPrice = formatBdt(variant.priceBdt);
 
   const stockLabel = variant.inStock ? 'IN STOCK' : 'OUT OF STOCK';
   const accessLabel = variant.accessType.replace(/_/g, ' ').toUpperCase();
+  const billingLabel = variant.billingType === 'subscription' ? 'SUBSCRIPTION' : 'ONE-TIME';
+  const durationLabel = `${variant.durationMonths} MONTH${variant.durationMonths === 1 ? '' : 'S'}`;
+
+  // Descriptions repeat product + plan on the first two lines, then one feature per line.
+  // shortcut: data-shape assumption; move features into structured JSON fields if the shape changes.
+  const [featureBlock, ...prose] = variant.description.split(/\n{2,}/);
+  const features = featureBlock
+    .split('\n')
+    .slice(2)
+    .filter((line) => line.trim());
 
   return (
     <div className="group relative flex min-h-[300px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419]">
@@ -105,26 +80,60 @@ export default function PlatformCard({
 
         {/* Title row with icon */}
         <div className="mt-4 flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={product.iconUrl}
-            alt={product.name}
-            loading="lazy"
-            className="h-7 w-7 shrink-0 border border-[#24242C] object-cover"
-          />
+          {iconFailed ? (
+            // Icon host unreachable — fall back to the brand initial on a canvas tile.
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#24242C] bg-[#141419] font-mono text-[11px] font-bold"
+              style={{ color: brandColor }}
+            >
+              {product.name.charAt(0)}
+            </span>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={product.iconUrl}
+              alt={product.name}
+              loading="lazy"
+              onError={() => setIconFailed(true)}
+              className="h-7 w-7 shrink-0 border border-[#24242C] object-cover"
+            />
+          )}
           <h3 className="font-archivo text-xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
             {product.name}
           </h3>
         </div>
 
-        {/* Spec line */}
-        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
-          SKU: {variant.sku} · {accessLabel} · {stockLabel}
-        </p>
+        {/* Spec sheet */}
+        <dl className="mt-4 border-t border-[#24242C] font-mono text-[10px]">
+          {[
+            ['SKU', variant.sku],
+            ['ACCESS', accessLabel],
+            ['STOCK', stockLabel],
+          ].map(([term, value]) => (
+            <div
+              key={term}
+              className="flex items-baseline justify-between gap-3 border-b border-[#24242C] py-1.5 last:border-b-0"
+            >
+              <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
+                {term}
+              </dt>
+              <dd
+                className={`text-right ${
+                  term === 'STOCK' && !variant.inStock
+                    ? 'text-[#FF5722]'
+                    : 'text-[#F8FAFC]'
+                }`}
+              >
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-        {/* Variant Selector */}
+        {/* Plan selector */}
         <div
-          className="mt-4 flex flex-wrap gap-1.5"
+          className="mt-4 grid grid-cols-2 gap-px border border-[#24242C] bg-[#24242C]"
           role="group"
           aria-label={`${product.name} plan options`}
         >
@@ -134,21 +143,24 @@ export default function PlatformCard({
               type="button"
               onClick={() => setSelectedIndex(i)}
               aria-pressed={i === selectedIndex}
-              className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`flex min-h-9 items-center px-2.5 py-1.5 text-left font-mono text-[10px] leading-tight tracking-[0.08em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 i === selectedIndex
-                  ? 'border border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]'
-                  : 'border border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]'
+                  ? 'bg-[#FF5722] font-bold text-[#0A0A0D]'
+                  : 'bg-[#0A0A0D] text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
               {v.label}
             </button>
           ))}
+          {product.variants.length % 2 === 1 && (
+            <div aria-hidden="true" className="bg-[#0A0A0D]" />
+          )}
         </div>
       </div>
 
       {/* Price & Order Footer */}
       <div className="mt-6 flex items-end justify-between gap-3 border-t border-[#24242C] pt-4">
-        <div className="min-w-0 flex-1">
+        <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
             ESTIMATED PRICE
           </p>
@@ -156,7 +168,7 @@ export default function PlatformCard({
             {primaryPrice}
           </p>
           <p className="font-mono text-xs tabular-nums text-[#94A3B8]">
-            {secondaryPrice} · {variant.label}
+            {variant.label}
           </p>
         </div>
 
@@ -173,44 +185,82 @@ export default function PlatformCard({
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>
-                  {product.name} — {variant.label}
-                </DialogTitle>
+                <DialogTitle>{product.name}</DialogTitle>
                 <DialogDescription>
-                  SKU: {variant.sku} · {accessLabel}
+                  {variant.label} · {accessLabel}
                 </DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-4">
-                <pre className="whitespace-pre-wrap font-inter text-sm leading-relaxed text-[#94A3B8]">
-                  {variant.description}
-                </pre>
+                {/* Spec sheet */}
+                <dl className="grid grid-cols-2 gap-px border border-[#24242C] bg-[#24242C] font-mono text-[10px]">
+                  {[
+                    ['SKU', variant.sku],
+                    ['DURATION', durationLabel],
+                    ['BILLING', billingLabel],
+                    ['STOCK', stockLabel],
+                  ].map(([term, value]) => (
+                    <div key={term} className="bg-[#0A0A0D] px-3 py-2">
+                      <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
+                        {term}
+                      </dt>
+                      <dd
+                        className={`mt-1 ${
+                          term === 'STOCK' && !variant.inStock
+                            ? 'text-[#FF5722]'
+                            : 'text-[#F8FAFC]'
+                        }`}
+                      >
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {/* Feature list */}
+                {features.length > 0 && (
+                  <ul className="border border-[#24242C] font-mono text-xs text-[#94A3B8]">
+                    {features.map((feature, i) => (
+                      <li
+                        key={`${feature}-${i}`}
+                        className="border-b border-[#24242C] px-3 py-1.5 last:border-b-0"
+                      >
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {prose.map((paragraph, i) => (
+                  <p
+                    key={i}
+                    className="font-inter text-sm leading-relaxed text-[#94A3B8]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
                 <div className="border-t border-[#24242C] pt-4">
                   <p className="font-mono text-xs tabular-nums text-[#F8FAFC]">
-                    {formatBdt(variant.priceBdt)} /{' '}
-                    {formatInr(variant.supplierCostInr)}
+                    {formatBdt(variant.priceBdt)} · {variant.label}
                   </p>
                 </div>
-                <a
-                  href={buildOrderUrl(product, variant, currency)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/checkout?product=${product.slug}&variant=${variant.id}`}
                   className="inline-flex h-10 w-full items-center justify-center bg-[#FF5722] font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
-                  ORDER VIA WHATSAPP →
-                </a>
+                  PLACE ORDER →
+                </Link>
               </div>
             </DialogContent>
           </Dialog>
 
           {/* Order button */}
-          <a
-            href={buildOrderUrl(product, variant, currency)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center border border-[#3A3A46] bg-transparent px-4 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          <Link
+            href={`/checkout?product=${product.slug}&variant=${variant.id}`}
+            className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-transparent px-4 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             ORDER →
-          </a>
+          </Link>
         </div>
       </div>
     </div>

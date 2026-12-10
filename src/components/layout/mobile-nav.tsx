@@ -11,7 +11,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import LanguageToggle from "@/components/layout/language-toggle";
 import TrackOrderDialog from "@/components/layout/track-order-dialog";
 import { NAV_ITEMS } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -26,7 +25,7 @@ export default function MobileNav() {
         <button
           type="button"
           aria-label="Open navigation menu"
-          className="flex size-10 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#24242C] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:hidden"
+          className="flex size-10 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#24242C] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] xl:hidden"
         >
           <span aria-hidden="true" className="flex flex-col gap-[5px]">
             <span className="block h-px w-5 bg-current" />
@@ -76,8 +75,6 @@ export default function MobileNav() {
           </ul>
 
           <div className="flex flex-col gap-4 px-6 py-6">
-            <LanguageToggle className="self-start" />
-
             <TrackOrderDialog>
               <button
                 type="button"

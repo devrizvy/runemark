@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono, Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 
 import Navbar from "@/components/layout/navbar";
 
@@ -20,13 +20,6 @@ const inter = Inter({
   display: "swap",
 });
 
-/** Nav links, buttons, badges, toggles */
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "Runemark — OTT Subscriptions, Exchange & Tech",
   description:
@@ -37,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#0A0A0D] text-[#F8FAFC]">
         <Navbar />
