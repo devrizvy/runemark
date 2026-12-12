@@ -1,16 +1,15 @@
-'use client';
+"use client";
 
-import OrbitImages from '@/components/OrbitImages';
+import OrbitImages from "@/components/OrbitImages";
 
-/** Orbit ring images — grayscale stills standing in for the 6 categories. */
-// shortcut: remote picsum placeholders per user config; swap for owned assets when available.
+/** Orbit ring images — the client's own stills from public/orbit/. */
 const ORBIT_IMAGES = [
-  'https://picsum.photos/300/300?grayscale&random=1',
-  'https://picsum.photos/300/300?grayscale&random=2',
-  'https://picsum.photos/300/300?grayscale&random=3',
-  'https://picsum.photos/300/300?grayscale&random=4',
-  'https://picsum.photos/300/300?grayscale&random=5',
-  'https://picsum.photos/300/300?grayscale&random=6',
+  "/orbit/619d85004ab0dd878bb1f2064e8c6332.jpg",
+  "/orbit/6d6692dcd3a0b5f04bd67f4e67748db9.jpg",
+  "/orbit/b75efab1ffc7fa867edac88d0870f406.jpg",
+  "/orbit/c94b99a54b23ed63cf4f17cadca4f13a.jpg",
+  "/orbit/ea3f0678f20b26c1335ba38cb2d6313d.jpg",
+  "/orbit/ea51b7b61b93ef49c45ff7e731c5b3b6.jpg",
 ];
 
 /** 01/Featured Showcase section: an elliptical orbit of images around MOMENTS. */
@@ -41,8 +40,8 @@ export default function ShowcaseCarouselSection() {
             depth={0.6}
             showPath
             centerContent={
-              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
-                MOMENTS
+              <p className="font-display text-[20px] uppercase text-[#94A3B8]">
+                Click what you want ! 
               </p>
             }
             itemRadius={22}

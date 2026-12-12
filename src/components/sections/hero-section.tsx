@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 
-import GradientBlinds from '@/components/effects/gradient-blinds';
-import ParticleText from '@/components/ParticleText';
+import AcidSquares from '@/components/AcidSquares';
 
 /** Bottom spec-bar cells. */
 const SPECS = [
@@ -21,32 +20,31 @@ export default function HeroSection() {
       aria-label="Runemark"
       className="relative flex w-full min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]"
     >
-      {/* ─── Background: GradientBlinds ─── */}
+      {/* ─── Background: AcidSquares ─── */}
       <div className="absolute inset-0 z-0">
-        <GradientBlinds
-          gradientColors={['#141419', '#0A0A0D', '#A82F08', '#FF5722']}
-          angle={16}
-          blindCount={18}
-          blindMinWidth={64}
-          clickEffect="ripple"
-          glow={0.35}
-          hoverTilt={0.55}
-          idle="drift"
-          lightColor="#FF8A65"
-          lightMode={false}
-          mixBlendMode="screen"
-          mouseDampening={0.15}
-          noise={0.55}
-          relief={0.6}
-          shine={0.35}
-          speed={0.95}
-          spotlightOpacity={0.95}
-          spotlightRadius={0.75}
-          spotlightSoftness={1.1}
-          sway={0.25}
+        <AcidSquares
+          color="#120f17"
+          accentColor="#ff7a1a"
+          secondaryColor="#d61f45"
+          tileSize={1}
+          gap={0.08}
+          roundness={0.25}
+          rotation={-34}
+          waves={0.85}
+          pulse={1}
+          lighting="split"
+          tilt={0.8}
+          grain={0.2}
+          intro={true}
+          mouseInteraction={true}
+          bulge={0.4}
+          gloss={0.55}
+          waveScale={0.8}
+          speed={1}
+          mouseRadius={0.44}
         />
-        {/* Dark vignette overlay — pointer events pass through to GradientBlinds */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,13,0.45)_0%,rgba(10,10,13,0.88)_100%)]" />
+        {/* Light vignette — keeps the title readable during the pulse, lets the squares live */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,13,0.32)_0%,rgba(10,10,13,0.78)_100%)]" />
       </div>
 
       {/* ─── Foreground Content ─── */}
@@ -58,46 +56,23 @@ export default function HeroSection() {
         </div>*/}
 
         {/* Particle brand title */}
-        <h1 className="pointer-events-auto w-full max-w-xl font-display text-[#F8FAFC]">
-          <ParticleText
-            text="Runemark"
-            particleSize={2}
-            density={4}
-            color="currentColor"
-            highlightColor="#ff5a36"
-            highlightMode="motion"
-            shape="circle"
-            intro="scan"
-            scatter={180}
-            gatherDuration={1600}
-            stagger={420}
-            clickBurst
-            burstStrength={1}
-            pointerRepel={40}
-            repelRadius={120}
-            idleDrift={0.7}
-            trigger="mount"
-            fontSize="clamp(3rem, 12vw, 8rem)"
-            fontWeight={400}
-            fontFamily="inherit"
-            glow
-            className="h-[240px] sm:h-[300px] lg:h-[360px]"
-          />
+        <h1 className="pointer-events-auto w-full max-w-xl text-5xl mb-4 font-bold font-display text-[#F8FAFC]">
+          Runemark
         </h1>
 
-        {/* Subtitle */}
-        <p className=" max-w-xl text-base font-mono leading-[1.6] text-white md:text-lg">
+        {/* Subtitle — quiet, so the particle title leads */}
+        <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
           Instant OTT subscriptions, transparent money exchange, and upcoming
           hardware essentials—built for speed, zero fluff.
         </p>
 
-        {/* CTA row */}
+        {/* CTA row — the hero's actions at full scale, arrows like the catalog */}
         <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/ott"
             className="inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
           >
-            Explore OTT Vault
+            Explore OTT Vault →
           </Link>
           <Link
             href="/exchange"
@@ -106,16 +81,17 @@ export default function HeroSection() {
             Money Exchange
           </Link>
         </div>
-      </div>
 
-      {/* ─── Bottom Spec Bar ─── */}
-      <div className="relative z-10 w-full border-t border-[#24242C] bg-[#0A0A0D]/90 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#24242C] font-mono text-[14px] uppercase text-[#94A3B8] md:grid-cols-4">
-          {SPECS.map((spec) => (
-            <div key={spec} className="px-4 py-3.5 text-center">
-              {spec}
-            </div>
-          ))}
+        {/* Spec tags — moved up from the old bottom bar */}
+        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[10px] uppercase text-[#94A3B8]">
+          {SPECS.map((spec) => {
+            const [, label] = spec.split(' / ');
+            return (
+              <span key={spec}>
+                {label}
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>
