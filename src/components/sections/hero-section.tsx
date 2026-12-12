@@ -66,14 +66,14 @@ export default function HeroSection() {
           aria-label="Runemark — Home"
           className="group flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
-          <span className="flex h-14 w-36 items-center overflow-hidden">
+          <span className="flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/rm2.gif"
               alt="Runemark"
               width={144}
               height={144}
-              className="w-40 max-w-4xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
+              className="w-56 max-w-4xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen md:w-72"
               draggable={false}
             />
           </span>
@@ -101,10 +101,10 @@ export default function HeroSection() {
         </div>
 
         {/* Spec tags — moved up from the old bottom bar */}
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[10px] uppercase text-[#94A3B8]">
+        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[10px] underline uppercase text-[#94A3B8]">
           {SPECS.map((spec) => {
             const [, label] = spec.split(" / ");
-            return <span key={spec}>{label}</span>;
+            return <span key={spec}># {label}</span>;
           })}
         </div>
       </div>

@@ -11,7 +11,7 @@ const TECH_TEASERS = [
 export default function TechPreviewSection() {
   return (
     <section id="tech" className="border-b border-[#24242C] bg-[#0A0A0D]">
-      <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
+      <div data-reveal className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
         {/* ─── Section Header ─── */}
         <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">04/</span> TECH SOON

@@ -2,6 +2,7 @@ import ExchangePreviewSection from '@/components/sections/exchange-preview-secti
 import Footer from '@/components/layout/footer';
 import HeroSection from '@/components/sections/hero-section';
 import OttCatalogSection from '@/components/sections/ott-catalog-section';
+import ScrollFx from '@/components/effects/scroll-fx';
 import ShowcaseCarouselSection from '@/components/sections/showcase-carousel-section';
 import TechPreviewSection from '@/components/sections/tech-preview-section';
 import { getCatalog } from '@/data/catalog';
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <>
+      <ScrollFx />
       <HeroSection />
       <ShowcaseCarouselSection />
       <OttCatalogSection catalogData={catalog} />

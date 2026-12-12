@@ -64,7 +64,7 @@ export default function OttCatalogSection({
   return (
     <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
+      <div data-reveal className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
         <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">02/</span> DIGITAL CATALOG
         </p>
