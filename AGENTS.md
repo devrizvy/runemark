@@ -32,6 +32,7 @@ Dark editorial storefront selling OTT subscriptions, INR→BDT exchange, and upc
 
 - `src/app/page.tsx` is a Server Component; it loads the catalog and passes serializable props to client sections. Keep this boundary.
 - Live catalog: `src/data/demo-catalog.json` → `src/data/catalog.ts` (`getCatalog`) → `src/types/catalog.ts`. `GET /api/catalog` serves the same JSON.
+- Platform logos are local files in `public/prod_logos/`; each product's `iconUrl` points to `/prod_logos/<file>`. Do not reintroduce remote icon hosts.
 - `src/data/catalog-products.ts` is an older 17-platform list that no component imports. Editing it will not change the UI; the live catalog is 22 products / 69 variants.
 - Product cards are driven by `Product.variants` (`priceBdt`, `supplierCostInr`, `inStock`, `description`) in `src/components/ott/platform-card.tsx`. Display is BDT-only; `supplierCostInr` stays in the data but is not shown.
 - Order CTAs link to `/checkout?product=<slug>&variant=<id>` (`src/app/checkout/page.tsx`). Checkout is a demo: it validates contact fields and shows an order reference; no payment, no order storage.
@@ -41,9 +42,7 @@ Dark editorial storefront selling OTT subscriptions, INR→BDT exchange, and upc
 ## UI rules that are easy to break
 
 - Follow `DESIGN.md`: square corners, no shadows, no gradients on surfaces, 1px `#24242C` hairlines, sparse `#FF5722` accent, and only color/background transitions (GSAP effects are the exception).
-- Homepage sections use `xl:pl-48` to clear the fixed left scroll rail. New homepage sections need the same offset.
-- `PageScrollSidebar` scroll-spy depends on exact section IDs: `hero`, `showcase`, `catalog`, `exchange`, `tech`, `footer`. Keep them in sync when reordering sections.
-- Use the font utilities from `globals.css`: `font-archivo` (display), `font-inter` (body), `font-mono` (OpenMono chrome, self-hosted subset in `public/fonts/openmono/`).
+- Use the font utilities from `globals.css`: `font-display` (Clash Display), `font-inter` (body), `font-mono` (OpenMono chrome, self-hosted subset in `public/fonts/openmono/`).
 - Platform icons use a plain `<img>` with an `onError` brand-color fallback, not `next/image`.
 
 <!-- BEGIN:nextjs-agent-feedback -->

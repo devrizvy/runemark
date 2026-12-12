@@ -38,13 +38,6 @@ export default function OttCatalogSection({
     [activeCategoryId, products],
   );
 
-  /** Category name lookup */
-  const catNameMap = useMemo(() => {
-    const m: Record<string, string> = {};
-    for (const c of categories) m[c.id] = c.name;
-    return m;
-  }, [categories]);
-
   /** Product counts per category */
   const catCounts = useMemo(() => {
     const m: Record<string, number> = {
@@ -58,17 +51,6 @@ export default function OttCatalogSection({
     return m;
   }, [categories, products]);
 
-  /** Stable two-digit index per product — its position in the full catalogue. */
-  const globalIndexMap = useMemo(() => {
-    const m: Record<string, string> = {};
-    products
-      .filter((p) => p.isActive)
-      .forEach((p, i) => {
-        m[p.id] = String(i + 1).padStart(2, "0");
-      });
-    return m;
-  }, [products]);
-
   /** Grid filler for flush rectangle */
   const remainder = filtered.length % 3;
   const needsFiller = remainder !== 0;
@@ -76,14 +58,14 @@ export default function OttCatalogSection({
   return (
     <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6 xl:pl-48">
-        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#94A3B8]">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
+        <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">02/</span> DIGITAL CATALOG
         </p>
-        <h2 className="mt-3 font-archivo text-4xl font-semibold tracking-[-0.03em] text-[#F8FAFC] md:text-5xl">
+        <h2 className="mt-3 font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
           Twenty-two platforms. Instant access.
         </h2>
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+        <p className="mt-4 font-mono text-[14px] uppercase text-[#94A3B8]">
           {products.filter((p) => p.isActive).length} platforms ·{" "}
           {products.reduce(
             (n, p) => n + (p.isActive ? p.variants.length : 0),
@@ -106,7 +88,7 @@ export default function OttCatalogSection({
               role="tab"
               aria-selected={activeCategoryId === "all"}
               onClick={() => setActiveCategoryId("all")}
-              className={`border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`border px-3 py-2 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 activeCategoryId === "all"
                   ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -124,7 +106,7 @@ export default function OttCatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
-                  className={`border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+                  className={`border px-3 py-2 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                     isActive
                       ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                       : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -139,37 +121,32 @@ export default function OttCatalogSection({
       </div>
 
       {/* ─── Zero-Gap Hairline Grid ─── */}
-      <div className="mx-auto max-w-7xl px-4 pb-20 md:px-6 xl:pl-48">
+      <div className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
         <div className="grid grid-cols-1 gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
-            <PlatformCard
-              key={product.id}
-              product={product}
-              displayIndex={globalIndexMap[product.id] ?? "00"}
-              categoryLabel={catNameMap[product.categoryId] ?? ""}
-            />
+            <PlatformCard key={product.id} product={product} />
           ))}
 
-          {/* Filler cells for flush grid */}
-          {needsFiller &&
-            Array.from({ length: 3 - remainder }).map((_, i) => (
-              <div
-                key={`filler-${i}`}
-                className="flex min-h-[300px] flex-col items-center justify-center bg-[#0A0A0D] p-6 text-center"
+          {/* One filler cell per row — spans whatever columns are left */}
+          {needsFiller && (
+            <div
+              className={`flex flex-col items-center justify-center bg-[#0A0A0D] p-6 text-center ${
+                3 - remainder === 2 ? 'lg:col-span-2' : ''
+              }`}
+            >
+              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+                Need a custom combo
+                <br />
+                or bulk order?
+              </p>
+              <Link
+                href="/combo"
+                className="mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#94A3B8]">
-                  Need a custom combo
-                  <br />
-                  or bulk order?
-                </p>
-                <Link
-                  href="/combo"
-                  className="mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
-                >
-                  BUILD COMBO →
-                </Link>
-              </div>
-            ))}
+                BUILD COMBO →
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -52,7 +52,7 @@
       "categoryId": "cat_streaming",
       "slug": "youtube",
       "name": "YouTube",
-      "iconUrl": "https://i.ibb.co.com/1Gz4cpNn/youtube.jpg",
+      "iconUrl": "/prod_logos/youtube.png",
       "isActive": true,
       "variants": [
         {
@@ -111,7 +111,7 @@
       "categoryId": "cat_streaming",
       "slug": "netflix",
       "name": "Netflix",
-      "iconUrl": "https://i.ibb.co.com/NdFCxPKG/netflix.jpg",
+      "iconUrl": "/prod_logos/netflix.png",
       "isActive": true,
       "variants": [
         {
@@ -193,7 +193,7 @@
       "categoryId": "cat_streaming",
       "slug": "jiohotstar",
       "name": "JioHotstar",
-      "iconUrl": "https://i.ibb.co.com/CptmxYHc/jiohotstar.jpg",
+      "iconUrl": "/prod_logos/jiohotstar.jpg",
       "isActive": true,
       "variants": [
         {
@@ -252,7 +252,7 @@
       "categoryId": "cat_streaming",
       "slug": "spotify",
       "name": "Spotify",
-      "iconUrl": "https://i.ibb.co.com/sdB40VPD/spotify.jpg",
+      "iconUrl": "/prod_logos/spotify.png",
       "isActive": true,
       "variants": [
         {
@@ -286,7 +286,7 @@
       "categoryId": "cat_streaming",
       "slug": "sonyliv",
       "name": "SonyLIV",
-      "iconUrl": "https://i.ibb.co.com/Grf1F1K/sony-Liv.jpg",
+      "iconUrl": "/prod_logos/sonyLiv.jpg",
       "isActive": true,
       "variants": [
         {
@@ -344,7 +344,7 @@
       "categoryId": "cat_streaming",
       "slug": "hoichoi",
       "name": "Hoichoi",
-      "iconUrl": "https://i.ibb.co.com/v6TYHhVj/hoichoi.jpg",
+      "iconUrl": "/prod_logos/hoichoi.jpg",
       "isActive": true,
       "variants": [
         {
@@ -390,7 +390,7 @@
       "categoryId": "cat_streaming",
       "slug": "zee5",
       "name": "ZEE5",
-      "iconUrl": "https://i.ibb.co.com/rnXS5qF/zee5.jpg",
+      "iconUrl": "/prod_logos/zee5.jpg",
       "isActive": true,
       "variants": [
         {
@@ -448,7 +448,7 @@
       "categoryId": "cat_streaming",
       "slug": "prime-video",
       "name": "Prime Video",
-      "iconUrl": "https://i.ibb.co.com/RkJKkcBC/prive-Video.jpg",
+      "iconUrl": "/prod_logos/priveVideo.jpg",
       "isActive": true,
       "variants": [
         {
@@ -506,7 +506,7 @@
       "categoryId": "cat_ai_productivity",
       "slug": "chatgpt",
       "name": "ChatGPT",
-      "iconUrl": "https://i.ibb.co.com/rRGK0PK4/chatgpt.jpg",
+      "iconUrl": "/prod_logos/chatgpt.jpg",
       "isActive": true,
       "variants": [
         {
@@ -528,7 +528,7 @@
       "categoryId": "cat_ai_productivity",
       "slug": "adobe-creative-cloud",
       "name": "Adobe Creative Cloud",
-      "iconUrl": "https://i.ibb.co.com/S7Wy2Tzk/adobe-CC.jpg",
+      "iconUrl": "/prod_logos/adobeCC.jpg",
       "isActive": true,
       "variants": [
         {
@@ -588,7 +588,7 @@
       "categoryId": "cat_ai_productivity",
       "slug": "canva",
       "name": "Canva",
-      "iconUrl": "https://i.ibb.co.com/vCgXdsB5/canva.jpg",
+      "iconUrl": "/prod_logos/canva.jpg",
       "isActive": true,
       "variants": [
         {
@@ -624,7 +624,7 @@
       "categoryId": "cat_ai_productivity",
       "slug": "adobe-acrobat-pro-dc",
       "name": "Adobe Acrobat Pro DC",
-      "iconUrl": "https://i.ibb.co.com/BK5Y1YwN/adobe-APDC.jpg",
+      "iconUrl": "/prod_logos/adobeAPDC.jpg",
       "isActive": true,
       "variants": [
         {
@@ -660,7 +660,7 @@
       "categoryId": "cat_ai_productivity",
       "slug": "power-bi",
       "name": "Power BI",
-      "iconUrl": "https://i.ibb.co.com/mCq7RbRk/power-Bl.jpg",
+      "iconUrl": "/prod_logos/powerBl.jpg",
       "isActive": true,
       "variants": [
         {
@@ -683,7 +683,7 @@
       "categoryId": "cat_video_creative",
       "slug": "filmora",
       "name": "Filmora",
-      "iconUrl": "https://i.ibb.co.com/39bJhdSd/filmora.jpg",
+      "iconUrl": "/prod_logos/filmora.jpg",
       "isActive": true,
       "variants": [
         {
@@ -803,7 +803,7 @@
       "categoryId": "cat_video_creative",
       "slug": "invideo-studio",
       "name": "InVideo Studio",
-      "iconUrl": "https://i.ibb.co.com/8nYmRdnY/invideo.jpg",
+      "iconUrl": "/prod_logos/invideo.jpg",
       "isActive": true,
       "variants": [
         {
@@ -826,7 +826,7 @@
       "categoryId": "cat_video_creative",
       "slug": "capcut",
       "name": "CapCut",
-      "iconUrl": "https://i.ibb.co.com/Fk2qnt16/capcut.jpg",
+      "iconUrl": "/prod_logos/capcut.jpg",
       "isActive": true,
       "variants": [
         {
@@ -862,7 +862,7 @@
       "categoryId": "cat_video_creative",
       "slug": "envato-elements",
       "name": "Envato Elements",
-      "iconUrl": "https://i.ibb.co.com/20s4QD3B/evanto.jpg",
+      "iconUrl": "/prod_logos/evanto.jpg",
       "isActive": true,
       "variants": [
         {
@@ -897,7 +897,7 @@
       "categoryId": "cat_autodesk",
       "slug": "autodesk",
       "name": "Autodesk",
-      "iconUrl": "https://i.ibb.co.com/DfqQQLyr/autodesk.jpg",
+      "iconUrl": "/prod_logos/autodesk.jpg",
       "isActive": true,
       "variants": [
         {
@@ -996,7 +996,7 @@
       "categoryId": "cat_autodesk",
       "slug": "lumion",
       "name": "Lumion",
-      "iconUrl": "https://i.ibb.co.com/nqC3Zths/lumion.jpg",
+      "iconUrl": "/prod_logos/lumion.jpg",
       "isActive": true,
       "variants": [
         {
@@ -1019,7 +1019,7 @@
       "categoryId": "cat_vpn",
       "slug": "nordvpn",
       "name": "NordVPN",
-      "iconUrl": "https://i.ibb.co.com/8Lx5ycFJ/nordvpn.jpg",
+      "iconUrl": "/prod_logos/nordvpn.jpg",
       "isActive": true,
       "variants": [
         {
@@ -1053,7 +1053,7 @@
       "categoryId": "cat_ms_office",
       "slug": "microsoft-office",
       "name": "Microsoft Office",
-      "iconUrl": "https://i.ibb.co.com/gLf5myLc/msoffice.jpg",
+      "iconUrl": "/prod_logos/msoffice.jpg",
       "isActive": true,
       "variants": [
         {
@@ -1115,7 +1115,7 @@
       "categoryId": "cat_ms_office",
       "slug": "microsoft-visio",
       "name": "MS Visio",
-      "iconUrl": "https://i.ibb.co.com/b5NdC26C/msvisio.jpg",
+      "iconUrl": "/prod_logos/msvisio.jpg",
       "isActive": true,
       "variants": [
         {

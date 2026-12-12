@@ -44,18 +44,19 @@ Rules:
 
 | Role | Family | Treatment |
 | --- | --- | --- |
-| Display / wordmark / dialog headings | Archivo | `font-semibold tracking-[-0.03em]` |
+| Display / wordmark / dialog headings | Clash Display | `font-semibold` |
 | Body / inputs | Inter | default |
-| Nav links, buttons, badges, toggles | OpenMono | `text-[11px] font-medium uppercase tracking-[0.15em]` |
+| Nav links, buttons, badges, toggles | OpenMono | `text-xs font-medium uppercase` |
 
 Rules:
 
 - Mono is for **interface chrome** (nav, buttons, badges, meta), never body copy.
 - OpenMono is self-hosted from `public/fonts/openmono/` (OFL 1.1), subset to Latin,
   currency, and arrows; `--font-mono` in `globals.css` is the only family source.
-- Uppercase + wide tracking applies only to chrome, never to headings.
-- Wordmark is the only Archivo element in the navbar; it sets the scale for
-  dialog headings.
+- Uppercase + mono applies only to chrome, never to headings. Letter-spacing
+  stays at the font's default; no `tracking-*` utilities.
+- Wordmark is the only Clash Display element in the navbar; it sets the scale for
+  dialog headings. Clash Display is self-hosted from `public/fonts/clash-display/`.
 
 ---
 
@@ -66,8 +67,8 @@ Rules:
 - Three-zone navbar — brand (left), links (center, `xl`+), utilities (right).
 - Active nav item is marked by a 2px accent bar flush to the navbar's bottom
   edge, not by a filled pill.
-- Mobile: links collapse into a right-side Sheet; the same link set, a language
-  toggle, a Track Order trigger, and a full-width CTA.
+- Mobile: links collapse into a right-side Sheet; the same link set, a Track
+  Order trigger, and a full-width CTA.
 
 ---
 
@@ -84,10 +85,10 @@ Rules:
 
 ## 6. Component Rules
 
-- Buttons: `rounded-none`, `text-[11px] font-medium uppercase tracking-[0.15em]`.
+- Buttons: `rounded-none`, `text-[11px] font-medium uppercase`.
   - Primary: `bg-[#FF5722] text-[#0A0A0D]`, hover `bg-[#F8FAFC]`.
   - Outline: `border border-[#24242C]`, hover `border-[#3A3A46]`.
-- Badges: `text-[9px] uppercase tracking-[0.05em]`, 1px hairline border.
+- Badges: `text-[9px] uppercase`, 1px hairline border.
 - Inputs: `bg-[#0A0A0D] border border-[#24242C]`, focus `border-[#3A3A46]`.
 - Overlays (Sheet/Dialog): `bg-[#141419] border border-[#24242C] rounded-none
   shadow-none`.

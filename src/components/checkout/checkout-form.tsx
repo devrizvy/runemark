@@ -63,10 +63,10 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
     return (
       <section className="border-b border-[#24242C]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-[#94A3B8]">
+          <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
             CHECKOUT
           </p>
-          <h1 className="mt-6 max-w-2xl font-heading text-3xl font-semibold tracking-[-0.03em] text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+          <h1 className="mt-6 max-w-2xl font-heading text-3xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
             Pick a plan first.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
@@ -75,7 +75,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
           </p>
           <Link
             href="/#catalog"
-            className="mt-10 inline-flex h-12 items-center border border-[#3A3A46] px-7 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="mt-10 inline-flex h-12 items-center border border-[#3A3A46] px-7 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             BROWSE CATALOG →
           </Link>
@@ -101,10 +101,10 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
     <section className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
         {/* Section Header */}
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-[#94A3B8]">
+        <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
           CHECKOUT
         </p>
-        <h1 className="mt-6 max-w-2xl font-heading text-3xl font-semibold tracking-[-0.03em] text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+        <h1 className="mt-6 max-w-2xl font-heading text-3xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
           Confirm your order.
         </h1>
 
@@ -112,14 +112,14 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
           /* ─── Confirmation ─── */
           <div className="mt-12 max-w-xl border border-[#24242C]">
             <div className="border-b border-[#24242C] px-6 py-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
                 ORDER RECORDED
               </p>
               <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-[#FF5722]">
                 {reference}
               </p>
             </div>
-            <dl className="font-mono text-[10px]">
+            <dl className="font-mono text-[14px]">
               {[
                 ["PLATFORM", product.name],
                 ["PLAN", variant.label],
@@ -130,7 +130,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                   key={term}
                   className="flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5 last:border-b-0"
                 >
-                  <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
+                  <dt className="uppercase text-[#94A3B8]">
                     {term}
                   </dt>
                   <dd className="text-right text-[#F8FAFC]">{value}</dd>
@@ -144,7 +144,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
               </p>
               <Link
                 href="/#catalog"
-                className="mt-5 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="mt-5 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BACK TO CATALOG →
               </Link>
@@ -156,11 +156,11 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
             {/* Order summary */}
             <div className="flex flex-col bg-[#0A0A0D]">
               <div className="border-b border-[#24242C] px-6 py-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+                <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
                   ORDER SUMMARY
                 </p>
               </div>
-              <dl className="font-mono text-[10px]">
+              <dl className="font-mono text-[14px]">
                 {[
                   ["PLATFORM", product.name],
                   ["PLAN", variant.label],
@@ -171,7 +171,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                     key={term}
                     className="flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5"
                   >
-                    <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
+                    <dt className="uppercase text-[#94A3B8]">
                       {term}
                     </dt>
                     <dd className="text-right text-[#F8FAFC]">{value}</dd>
@@ -179,7 +179,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                 ))}
               </dl>
               <div className="mt-auto px-6 py-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+                <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
                   TOTAL · BDT
                 </p>
                 <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-[#F8FAFC]">
@@ -199,7 +199,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                   <div key={id}>
                     <label
                       htmlFor={id}
-                      className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8]"
+                      className="font-mono text-[14px] uppercase text-[#94A3B8]"
                     >
                       {label}
                     </label>
@@ -226,7 +226,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                     {errors[id] ? (
                       <p
                         id={`${id}-error`}
-                        className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FF5722]"
+                        className="mt-1.5 font-mono text-[14px] uppercase text-[#FF5722]"
                       >
                         {errors[id]}
                       </p>
@@ -237,7 +237,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                 <div>
                   <label
                     htmlFor="notes"
-                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8]"
+                    className="font-mono text-[14px] uppercase text-[#94A3B8]"
                   >
                     Notes (optional)
                   </label>
@@ -256,7 +256,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
 
                 <button
                   type="submit"
-                  className="mt-1 inline-flex h-12 w-full items-center justify-center bg-[#FF5722] font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  className="mt-1 inline-flex h-12 w-full items-center justify-center bg-[#FF5722] font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
                   PLACE ORDER →
                 </button>

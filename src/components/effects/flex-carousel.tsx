@@ -629,12 +629,12 @@ export default function FlexCarousel({
               {captions && (item.title || item.subtitle) && (
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-[#24242C] bg-[#0A0A0D]/85 px-4 py-3 text-left">
                   {item.title && (
-                    <p className="font-archivo text-sm font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+                    <p className="font-display text-sm font-semibold text-[#F8FAFC]">
                       {item.title}
                     </p>
                   )}
                   {item.subtitle && (
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+                    <p className="mt-0.5 font-mono text-[14px] uppercase text-[#94A3B8]">
                       {item.subtitle}
                     </p>
                   )}

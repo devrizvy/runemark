@@ -16,22 +16,22 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-[#24242C] bg-[#0A0A0DF2] backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
         {/* Brand */}
+        {/* Brand */}
         <Link
           href="/"
           aria-label="Runemark — Home"
-          className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+          className="group flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.gif"
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 select-none object-contain mix-blend-screen"
-            draggable={false}
-          />
-          <span className="font-heading text-lg font-semibold tracking-[-0.03em] text-[#F8FAFC] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:text-[#FF5722]">
-            RUNEMARK
+          <span className="flex h-14 w-36 items-center overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/rm2.gif"
+              alt="Runemark"
+              width={144}
+              height={144}
+              className="w-40 max-w-none shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
+              draggable={false}
+            />
           </span>
         </Link>
 
@@ -50,7 +50,7 @@ export default function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "relative flex h-full items-center gap-1.5",
-                  "font-mono text-[11px] font-medium uppercase tracking-[0.15em]",
+                  "font-mono text-[14px] font-medium uppercase",
                   "transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]",
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                   isActive
@@ -68,7 +68,7 @@ export default function Navbar() {
                   ) : null}
                 </span>
                 {badge ? (
-                  <span className="self-center border border-[#24242C] px-1.5 py-0.5 text-[9px] tracking-[0.05em] text-[#94A3B8]">
+                  <span className="self-center border border-[#24242C] px-1.5 py-0.5 text-[9px] text-[#94A3B8]">
                     {badge}
                   </span>
                 ) : null}
@@ -83,7 +83,7 @@ export default function Navbar() {
             <TrackOrderDialog>
               <button
                 type="button"
-                className="border border-[#24242C] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="border border-[#24242C] px-5 py-2.5 font-mono text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 Track order
               </button>
@@ -92,7 +92,7 @@ export default function Navbar() {
 
           <Link
             href="/ott"
-            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
+            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
           >
             Order now
           </Link>

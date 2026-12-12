@@ -78,8 +78,6 @@ The frontend follows a strict **ArtCraft Editorial Grid × Matte Dark** design s
 
 | Component | File | Status |
 |---|---|---|
-| LineSidebar (proximity effect) | `src/components/effects/line-sidebar.tsx` | ✅ Done |
-| PageScrollSidebar (scroll-spy + progress HUD) | `src/components/layout/page-scroll-sidebar.tsx` | ✅ Done |
 
 ### ✅ UI Primitives (shadcn/ui)
 
@@ -130,7 +128,6 @@ The frontend follows a strict **ArtCraft Editorial Grid × Matte Dark** design s
 The main `src/app/page.tsx` (Server Component) now renders the full page:
 
 ```
-✅ PageScrollSidebar          (fixed scroll rail, xl+)
 ✅ HeroSection                (#hero)
 ✅ ShowcaseCarouselSection    (#showcase)
 ✅ OttCatalogSection          (#catalog — server-loaded catalog data)

@@ -93,14 +93,14 @@ export default function LineSidebar({
         if (!el) continue;
         const target = Math.max(
           targetsRef.current[i] || 0,
-          activeRef.current === i ? 1 : 0
+          activeRef.current === i ? 1 : 0,
         );
         const cur = currentRef.current[i] || 0;
         const next = cur + (target - cur) * k;
         const settled = Math.abs(target - next) < 0.0015;
         const value = settled ? target : next;
         currentRef.current[i] = value;
-        el.style.setProperty('--effect', value.toFixed(4));
+        el.style.setProperty("--effect", value.toFixed(4));
         if (!settled) moving = true;
       }
 

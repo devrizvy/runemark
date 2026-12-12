@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import Navbar from "@/components/layout/navbar";
 
 import "./globals.css";
-
-/** Display / wordmark / dialog headings */
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
 
 /** Body / inputs */
 const inter = Inter({
@@ -30,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${inter.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#0A0A0D] text-[#F8FAFC]">
         <Navbar />

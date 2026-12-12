@@ -18,10 +18,6 @@ import {
 
 interface PlatformCardProps {
   product: Product;
-  /** Display index (01, 02, ...) */
-  displayIndex: string;
-  /** Category display label */
-  categoryLabel: string;
 }
 
 /* ─── Helpers ─── */
@@ -32,11 +28,9 @@ function formatBdt(amount: number): string {
 
 /* ─── Component ─── */
 
-/** Upgraded platform card with brand icon, top hover line, variant selector, and details dialog. */
+/** Platform card: brand, access, plan selector, price, and order action. */
 export default function PlatformCard({
   product,
-  displayIndex,
-  categoryLabel,
 }: PlatformCardProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [iconFailed, setIconFailed] = useState(false);
@@ -59,7 +53,7 @@ export default function PlatformCard({
     .filter((line) => line.trim());
 
   return (
-    <div className="group relative flex min-h-[300px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419]">
+    <div className="group relative flex flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419]">
       {/* Top-edge brand hover line */}
       <span
         aria-hidden="true"
@@ -68,23 +62,13 @@ export default function PlatformCard({
       />
 
       <div>
-        {/* Top Row: Index + Category */}
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-[#FF5722]">
-            {displayIndex}
-          </span>
-          <span className="border border-[#24242C] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
-            {categoryLabel}
-          </span>
-        </div>
-
         {/* Title row with icon */}
-        <div className="mt-4 flex items-center gap-3">
+        <div className="flex items-center gap-3">
           {iconFailed ? (
             // Icon host unreachable — fall back to the brand initial on a canvas tile.
             <span
               aria-hidden="true"
-              className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#24242C] bg-[#141419] font-mono text-[11px] font-bold"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#24242C] bg-[#141419] font-mono text-[14px] font-bold"
               style={{ color: brandColor }}
             >
               {product.name.charAt(0)}
@@ -99,37 +83,18 @@ export default function PlatformCard({
               className="h-7 w-7 shrink-0 border border-[#24242C] object-cover"
             />
           )}
-          <h3 className="font-archivo text-xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+          <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
             {product.name}
           </h3>
         </div>
 
-        {/* Spec sheet */}
-        <dl className="mt-4 border-t border-[#24242C] font-mono text-[10px]">
-          {[
-            ['SKU', variant.sku],
-            ['ACCESS', accessLabel],
-            ['STOCK', stockLabel],
-          ].map(([term, value]) => (
-            <div
-              key={term}
-              className="flex items-baseline justify-between gap-3 border-b border-[#24242C] py-1.5 last:border-b-0"
-            >
-              <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
-                {term}
-              </dt>
-              <dd
-                className={`text-right ${
-                  term === 'STOCK' && !variant.inStock
-                    ? 'text-[#FF5722]'
-                    : 'text-[#F8FAFC]'
-                }`}
-              >
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* Access — the one spec a buyer needs before choosing a plan */}
+        <p className="mt-3 font-mono text-[14px] uppercase text-[#94A3B8]">
+          {accessLabel}
+          {!variant.inStock && (
+            <span className="text-[#FF5722]"> · OUT OF STOCK</span>
+          )}
+        </p>
 
         {/* Plan selector */}
         <div
@@ -143,7 +108,7 @@ export default function PlatformCard({
               type="button"
               onClick={() => setSelectedIndex(i)}
               aria-pressed={i === selectedIndex}
-              className={`flex min-h-9 items-center px-2.5 py-1.5 text-left font-mono text-[10px] leading-tight tracking-[0.08em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`flex min-h-9 items-center px-2.5 py-1.5 text-left font-mono text-[14px] leading-tight transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 i === selectedIndex
                   ? 'bg-[#FF5722] font-bold text-[#0A0A0D]'
                   : 'bg-[#0A0A0D] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -161,15 +126,14 @@ export default function PlatformCard({
       {/* Price & Order Footer */}
       <div className="mt-6 flex items-end justify-between gap-3 border-t border-[#24242C] pt-4">
         <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+          <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
             ESTIMATED PRICE
           </p>
           <p className="font-mono text-2xl font-semibold tabular-nums text-[#F8FAFC]">
             {primaryPrice}
           </p>
-          <p className="font-mono text-xs tabular-nums text-[#94A3B8]">
-            {variant.label}
-          </p>
+          {/* Selection is visible on the plan buttons; keep it announced. */}
+          <p className="sr-only">{variant.label}</p>
         </div>
 
         <div className="flex shrink-0 flex-col gap-1.5">
@@ -178,7 +142,7 @@ export default function PlatformCard({
             <DialogTrigger asChild>
               <button
                 type="button"
-                className="h-8 border border-[#24242C] px-3 font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8] transition-colors duration-150 hover:border-[#3A3A46] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="h-8 border border-[#24242C] px-3 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#3A3A46] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 VIEW DETAILS
               </button>
@@ -192,7 +156,7 @@ export default function PlatformCard({
               </DialogHeader>
               <div className="flex flex-col gap-4">
                 {/* Spec sheet */}
-                <dl className="grid grid-cols-2 gap-px border border-[#24242C] bg-[#24242C] font-mono text-[10px]">
+                <dl className="grid grid-cols-2 gap-px border border-[#24242C] bg-[#24242C] font-mono text-[14px]">
                   {[
                     ['SKU', variant.sku],
                     ['DURATION', durationLabel],
@@ -200,7 +164,7 @@ export default function PlatformCard({
                     ['STOCK', stockLabel],
                   ].map(([term, value]) => (
                     <div key={term} className="bg-[#0A0A0D] px-3 py-2">
-                      <dt className="uppercase tracking-[0.12em] text-[#94A3B8]">
+                      <dt className="uppercase text-[#94A3B8]">
                         {term}
                       </dt>
                       <dd
@@ -218,7 +182,7 @@ export default function PlatformCard({
 
                 {/* Feature list */}
                 {features.length > 0 && (
-                  <ul className="border border-[#24242C] font-mono text-xs text-[#94A3B8]">
+                  <ul className="border border-[#24242C] font-mono text-[14px] text-[#94A3B8]">
                     {features.map((feature, i) => (
                       <li
                         key={`${feature}-${i}`}
@@ -240,13 +204,13 @@ export default function PlatformCard({
                 ))}
 
                 <div className="border-t border-[#24242C] pt-4">
-                  <p className="font-mono text-xs tabular-nums text-[#F8FAFC]">
+                  <p className="font-mono text-[14px] tabular-nums text-[#F8FAFC]">
                     {formatBdt(variant.priceBdt)} · {variant.label}
                   </p>
                 </div>
                 <Link
                   href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-                  className="inline-flex h-10 w-full items-center justify-center bg-[#FF5722] font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  className="inline-flex h-10 w-full items-center justify-center bg-[#FF5722] font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
                   PLACE ORDER →
                 </Link>
@@ -257,7 +221,7 @@ export default function PlatformCard({
           {/* Order button */}
           <Link
             href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-            className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-transparent px-4 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-transparent px-4 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             ORDER →
           </Link>
