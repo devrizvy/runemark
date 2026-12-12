@@ -25,11 +25,11 @@ export default function Navbar() {
           <span className="flex h-14 w-36 items-center overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/rm2.gif"
+              src="/logo-main.jpeg"
               alt="Runemark"
-              width={144}
-              height={144}
-              className="w-40 max-w-none shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
+              width={44}
+              height={44}
+              className="w-20 max-w-none shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
               draggable={false}
             />
           </span>

@@ -43,12 +43,14 @@ export default function HeroSection() {
           speed={1}
           mouseRadius={0.44}
         />
-        {/* Light vignette — keeps the title readable during the pulse, lets the squares live */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,13,0.32)_0%,rgba(10,10,13,0.78)_100%)]" />
+        {/* Content-shaped scrim — dark core behind the text, squares live at the edges */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_center,rgba(10,10,13,0.88)_0%,rgba(10,10,13,0.5)_55%,rgba(10,10,13,0)_100%)]" />
       </div>
 
       {/* ─── Foreground Content ─── */}
-      <div className="pointer-events-none relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-20 text-center md:px-6">
+      {/* No z-index here: a stacking context would isolate the logo's mix-blend-screen
+          from the canvas beneath it and turn its black background into a solid box. */}
+      <div className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-4 py-20 text-center md:px-6">
         {/* Editorial kicker */}
         {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">00/</span> OTT VAULT · FX EXCHANGE
@@ -56,10 +58,26 @@ export default function HeroSection() {
         </div>*/}
 
         {/* Particle brand title */}
-        <h1 className="pointer-events-auto w-full max-w-xl text-5xl mb-4 font-bold font-display text-[#F8FAFC]">
+        {/* <h1 className="pointer-events-auto w-full max-w-xl text-8xl mb-4 font-semibold font-display text-[#F8FAFC]">
           Runemark
-        </h1>
-
+        </h1> */}
+        <Link
+          href="/"
+          aria-label="Runemark — Home"
+          className="group flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+        >
+          <span className="flex h-14 w-36 items-center overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/rm2.gif"
+              alt="Runemark"
+              width={144}
+              height={144}
+              className="w-40 max-w-4xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
+              draggable={false}
+            />
+          </span>
+        </Link>
         {/* Subtitle — quiet, so the particle title leads */}
         <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
           Instant OTT subscriptions, transparent money exchange, and upcoming
@@ -85,12 +103,8 @@ export default function HeroSection() {
         {/* Spec tags — moved up from the old bottom bar */}
         <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[10px] uppercase text-[#94A3B8]">
           {SPECS.map((spec) => {
-            const [, label] = spec.split(' / ');
-            return (
-              <span key={spec}>
-                {label}
-              </span>
-            );
+            const [, label] = spec.split(" / ");
+            return <span key={spec}>{label}</span>;
           })}
         </div>
       </div>
