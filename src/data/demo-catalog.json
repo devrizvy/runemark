@@ -104,7 +104,8 @@
           "inStock": true,
           "description": "YouTube Premium\n12 Month Subscription\nIndividual Access\nAd-Free Videos & Background Play\nYouTube Music Included\n358 Days Warranty\n\nEnjoy uninterrupted videos, offline downloads, and ad-free music across your devices.\n\nDo not change account or family group details."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_netflix",
@@ -186,7 +187,8 @@
           "inStock": true,
           "description": "Netflix Premium Full Account\n12 Month Subscription\nPrivate Full Account (5 Profiles)\n4 Simultaneous Streams\n4K Ultra HD + HDR Quality\n365 Days Warranty\n\nFull private access to all profiles for family or multi-device streaming.\n\nDo not alter billing or subscription settings."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_jiohotstar",
@@ -245,7 +247,8 @@
           "inStock": true,
           "description": "JioHotstar Premium 4K\n12 Month Subscription\nIndividual Profile\n1 Device Login\nOTP Login Supported\n4K Ultra HD Quality\n358 Days Warranty\n\nWatch Live Sports, Movies, Specials, and TV Shows anytime in 4K.\n\nDo not change account details."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_spotify",
@@ -279,7 +282,8 @@
           "inStock": true,
           "description": "Spotify Premium\n12 Month Subscription\nIndividual Access\nAd-Free Music & Unlimited Skips\nOffline Downloads & High Audio Quality\n358 Days Warranty\n\nListen to millions of tracks and podcasts without ads.\n\nDo not change account credentials or plan settings."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_sonyliv",
@@ -337,7 +341,8 @@
           "inStock": true,
           "description": "Sony LIV Premium\n12 Month Subscription\nOn Your Personal Account\n5 Device Login\nOTP Login Supported\n4K Quality\n365 Days Warranty\n\nWatch Movies, Web Series, Live Sports & TV Channels Anytime.\n\nDo not change account details."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_hoichoi",
@@ -383,7 +388,8 @@
           "inStock": true,
           "description": "Hoichoi Premium\n12 Month Subscription\nIndividual Access\n1 Device Login\nFull HD Quality\n358 Days Warranty\n\nWatch Bengali Movies, Original Web Series, and Classics anytime.\n\nDo not change account details."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_zee5",
@@ -441,7 +447,8 @@
           "inStock": true,
           "description": "ZEE5 Premium\n12 Month Subscription\nOn Your Personal Account\nMulti-Device Login Supported\n4K Quality\n365 Days Warranty\n\nWatch Movies, Web Series, Before-TV Shows & Live TV Channels anytime.\n\nDo not change account details."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_prime_video",
@@ -499,7 +506,8 @@
           "inStock": true,
           "description": "Amazon Prime Video\n12 Month Subscription\nOn Your Personal Account\nMulti-Device Login Supported\n4K Ultra HD + HDR Quality\n365 Days Warranty\n\nStream Amazon Originals, Movies, and Web Series on your own account.\n\nDo not alter billing or subscription settings."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_chatgpt",
@@ -521,7 +529,8 @@
           "inStock": true,
           "description": "ChatGPT Plus\n1 Month Subscription\nShared Access\nPriority Access to Advanced Models\nWeb Browsing, File Analysis & Image Generation\n28 Days Warranty\n\nBoost coding, writing, and research productivity with full Plus features.\n\nDo not change account password or security settings."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_adobe_cc",
@@ -581,7 +590,8 @@
           "notes": "Duplicate supplier listing — clarify account type vs Tier 1",
           "description": "Adobe Creative Cloud All Apps (Tier 2)\n12 Month Subscription\n20+ Adobe Desktop & Mobile Apps Included\nWindows & macOS Supported\nCloud Storage & Firefly AI Credits Included\n365 Days Warranty\n\nOfficial access to Photoshop, Premiere Pro, After Effects, Illustrator, and more.\n\nDo not alter organization or billing settings."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_canva",
@@ -617,7 +627,8 @@
           "inStock": true,
           "description": "Canva Edu Pro\n12 Month Subscription\nActivated on Your Personal Email\nPremium Templates, Fonts & Background Remover\n365 Days Warranty\n\nDesign social posts, presentations, and marketing assets with Pro tools.\n\nKeep your designs organized in your personal workspace."
         }
-      ]
+      ],
+      "bestSelling": true
     },
     {
       "id": "prod_adobe_acrobat",
@@ -653,7 +664,8 @@
           "inStock": true,
           "description": "Adobe Acrobat Pro DC 2020\nPerpetual License\n1 Device Activation\nCreate, Edit, Convert & Sign PDFs Offline\nLifetime Activation Warranty\n\nComplete desktop PDF editing suite with no recurring monthly fees.\n\nValid for single device installation."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_power_bi",
@@ -676,7 +688,8 @@
           "inStock": true,
           "description": "Microsoft Power BI Premium\n24 Month Subscription\nPersonal Account Access\nAdvanced Analytics, Dashboards & Report Sharing\n720 Days Warranty\n\nBuild interactive business intelligence reports and enterprise data models.\n\nDo not change account recovery or admin settings."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_filmora",
@@ -796,7 +809,8 @@
           "inStock": true,
           "description": "Wondershare Filmora Perpetual Plan\nOne-Time Perpetual License\nNo Watermark 4K Video Export\n1 Device Activation\nLifetime Activation Warranty\n\nPermanent access to Filmora video editing without recurring fees.\n\nValid for the activated major version only."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_invideo",
@@ -819,7 +833,8 @@
           "inStock": true,
           "description": "InVideo Studio Premium\n12 Month Subscription\n5,000+ Video Templates & Stock Media Library\nNo Watermark HD Exports\n365 Days Warranty\n\nBrowser-based video creation for ads, promos, and social media content.\n\nDo not change account email or password."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_capcut",
@@ -855,7 +870,8 @@
           "inStock": true,
           "description": "CapCut Pro\n6 Month Subscription\n1 Device Login\nAll Pro Effects, Auto Captions, Transitions & AI Tools\nNo Watermark 4K Export\n172 Days Warranty\n\nEdit short-form and long-form videos with all CapCut Pro features unlocked.\n\nDo not change account details."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_envato",
@@ -890,7 +906,8 @@
           "inStock": true,
           "description": "Envato Elements Downloader\n12 Month Subscription\nDedicated Panel Access for Direct Asset Downloads\nStock Video, Graphics, Templates, Music & Fonts\n365 Days Warranty\n\nFast, convenient asset downloading for high-volume creators and agencies.\n\nDo not share panel login credentials."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_autodesk",
@@ -989,7 +1006,8 @@
           "inStock": true,
           "description": "Autodesk Admin Panel — 3000 Users\n36 Month Subscription\nAssign Licenses to Up to 3,000 User Emails\nFull Admin Dashboard Control\nAll Autodesk Apps Supported\n1080 Days Warranty\n\nHigh-capacity multi-year admin panel for large organizations and resellers.\n\nFollow Autodesk admin usage guidelines."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_lumion",
@@ -1012,7 +1030,8 @@
           "inStock": true,
           "description": "Lumion Edu Pro\n12 Month Subscription\nOfficial Educational Pro License\nFull 3D Rendering, Materials & Lighting Library\nWindows Compatible\n365 Days Warranty\n\nCreate photorealistic architectural visualizations and walkthroughs.\n\nDo not share license credentials."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_nordvpn",
@@ -1046,7 +1065,8 @@
           "inStock": true,
           "description": "NordVPN Premium\n12 Month Subscription\n1 Device Login\nGlobal High-Speed Encrypted Servers\nWindows, macOS, Android & iOS Supported\n358 Days Warranty\n\nSecure your internet connection and access global content privately.\n\nDo not change account email or password."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_ms_office",
@@ -1108,7 +1128,8 @@
           "inStock": true,
           "description": "Microsoft Office 2007-2019 Pro Plus\nPerpetual License Key\n1 PC Activation (Windows)\nSupports Legacy & Classic Office Suites\nLifetime Activation Warranty\n\nReliable offline Office activation for older systems and legacy workflows.\n\nValid for single PC installation."
         }
-      ]
+      ],
+      "bestSelling": false
     },
     {
       "id": "prod_ms_visio",
@@ -1130,7 +1151,8 @@
           "inStock": true,
           "description": "Microsoft Visio Professional\nPerpetual License Key\n1 PC Activation (Windows)\nFlowcharts, Network Diagrams, Floor Plans & Org Charts\nLifetime Activation Warranty\n\nProfessional diagramming tool with built-in engineering and business templates.\n\nValid for single PC installation."
         }
-      ]
+      ],
+      "bestSelling": false
     }
   ]
 }

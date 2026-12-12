@@ -27,15 +27,21 @@ export default function OttCatalogSection({
   const [activeCategoryId, setActiveCategoryId] = useState<string | "all">(
     "all",
   );
+  const [query, setQuery] = useState("");
+  const [bestOnly, setBestOnly] = useState(false);
 
   const filtered = useMemo(
     () =>
-      activeCategoryId === "all"
-        ? products.filter((p) => p.isActive)
-        : products.filter(
-            (p) => p.isActive && p.categoryId === activeCategoryId,
-          ),
-    [activeCategoryId, products],
+      products
+        .filter(
+          (p) =>
+            p.isActive &&
+            (activeCategoryId === "all" || p.categoryId === activeCategoryId) &&
+            (!bestOnly || p.bestSelling) &&
+            p.name.toLowerCase().includes(query.trim().toLowerCase()),
+        )
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [activeCategoryId, products, query, bestOnly],
   );
 
   /** Product counts per category */
@@ -75,7 +81,33 @@ export default function OttCatalogSection({
         </p>
 
         {/* Controls Row */}
-        <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 flex flex-col gap-4">
+          {/* Search + Best-selling bar */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="SEARCH PLATFORM…"
+                aria-label="Search platforms"
+                className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-mono text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              aria-pressed={bestOnly}
+              onClick={() => setBestOnly((v) => !v)}
+              className={`h-11 shrink-0 border px-4 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+                bestOnly
+                  ? "border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]"
+                  : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
+              }`}
+            >
+              ★ BEST SELLING
+            </button>
+          </div>
+
           {/* Category Filter Tabs */}
           <div
             className="flex flex-wrap gap-1.5"
@@ -126,6 +158,25 @@ export default function OttCatalogSection({
           {filtered.map((product) => (
             <PlatformCard key={product.id} product={product} />
           ))}
+
+          {filtered.length === 0 && (
+            <div className="flex flex-col items-center justify-center bg-[#0A0A0D] p-10 text-center lg:col-span-3">
+              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+                No platforms match “{query}”.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setBestOnly(false);
+                  setActiveCategoryId("all");
+                }}
+                className="mt-4 h-10 border border-[#3A3A46] px-5 font-mono text-[14px] uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              >
+                CLEAR FILTERS
+              </button>
+            </div>
+          )}
 
           {/* One filler cell per row — spans whatever columns are left */}
           {needsFiller && (

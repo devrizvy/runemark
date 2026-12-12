@@ -38,6 +38,8 @@ export interface Product {
   name: string;
   iconUrl: string;
   isActive: boolean;
+  /** Editorially marked in the demo catalog; powers the BEST SELLING tag. */
+  bestSelling?: boolean;
   variants: ProductVariant[];
 }
 
