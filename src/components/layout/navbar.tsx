@@ -8,34 +8,31 @@ import TrackOrderDialog from "@/components/layout/track-order-dialog";
 import { NAV_ITEMS } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
-/** Sticky ArtCraft navbar: brand, nav rail, utilities. */
+/** Sticky ArtCraft navbar: brand, numbered nav rail, utilities. */
 export default function Navbar() {
   const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#24242C] bg-[#0A0A0DF2] backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
-        {/* Brand */}
-        {/* Brand */}
+        {/* Brand — cropped mark, black canvas blends away on the navbar */}
         <Link
           href="/"
           aria-label="Runemark — Home"
-          className="group flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+          className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
-          <span className="flex h-14 w-36 items-center overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-main.jpeg"
-              alt="Runemark"
-              width={44}
-              height={44}
-              className="w-20 max-w-none shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen"
-              draggable={false}
-            />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-mark.jpg"
+            alt="Runemark"
+            width={88}
+            height={57}
+            className="h-8 w-auto select-none brightness-110 contrast-[1.2] mix-blend-screen transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+            draggable={false}
+          />
         </Link>
 
-        {/* Nav rail */}
+        {/* Nav rail — numbered, underlines draw on hover */}
         <nav
           aria-label="Primary navigation"
           className="hidden h-full items-center gap-7 whitespace-nowrap xl:flex"
@@ -49,7 +46,7 @@ export default function Navbar() {
                 href={href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative flex h-full items-center gap-1.5",
+                  "group relative flex h-full items-center gap-1.5",
                   "font-mono text-[14px] font-medium uppercase",
                   "transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]",
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
@@ -58,20 +55,24 @@ export default function Navbar() {
                     : "text-[#94A3B8] hover:text-[#F8FAFC]",
                 )}
               >
-                <span className="relative flex h-full items-center">
-                  {label}
-                  {isActive ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-0.5 bg-[#FF5722]"
-                    />
-                  ) : null}
-                </span>
+                <span>{label}</span>
                 {badge ? (
                   <span className="self-center border border-[#24242C] px-1.5 py-0.5 text-[9px] text-[#94A3B8]">
                     {badge}
                   </span>
                 ) : null}
+                {/* Underline: draws on hover (white), sits full on active (vermilion) */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-0.5 origin-left",
+                    "transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                    "scale-x-0 group-hover:scale-x-100",
+                    isActive
+                      ? "scale-x-100 bg-[#FF5722]"
+                      : "bg-[#F8FAFC]",
+                  )}
+                />
               </Link>
             );
           })}

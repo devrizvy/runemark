@@ -1,8 +1,6 @@
 import Link from "next/link";
 
 type SectionPlaceholderProps = {
-  /** Mono label above the heading. */
-  label: string;
   /** Page heading. */
   title: string;
   /** One-line description of what lands here. */
@@ -11,17 +9,13 @@ type SectionPlaceholderProps = {
 
 /** Shared shell for the storefront routes that are still being built. */
 export default function SectionPlaceholder({
-  label,
   title,
   body,
 }: SectionPlaceholderProps) {
   return (
     <section className="border-b border-[#24242C]">
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-        <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
-          {label}
-        </p>
-        <h1 className="mt-6 max-w-2xl font-heading text-3xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+        <h1 className="max-w-2xl font-heading text-3xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
           {title}
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">

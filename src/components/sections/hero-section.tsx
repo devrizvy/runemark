@@ -80,8 +80,8 @@ export default function HeroSection() {
         </Link>
         {/* Subtitle — quiet, so the particle title leads */}
         <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
-          Instant OTT subscriptions, transparent money exchange, and upcoming
-          hardware essentials—built for speed, zero fluff.
+          Digital products, AI subscriptions, and global money exchange. Your
+          single stop for the digital world .
         </p>
 
         {/* CTA row — the hero's actions at full scale, arrows like the catalog */}

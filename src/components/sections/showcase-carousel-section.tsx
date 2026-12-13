@@ -26,7 +26,7 @@ export default function ShowcaseCarouselSection() {
     <section id="showcase" className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[3fr_2fr]">
         {/* Orbit — left, widened past its column so the ellipse reads large */}
-        <div className="order-2 lg:order-1 lg:-mx-16">
+        <div className="order-2 lg:order-1 lg:-mx-10">
           <OrbitImages
             images={ORBIT_IMAGES}
             shape="ellipse"
@@ -34,7 +34,7 @@ export default function ShowcaseCarouselSection() {
             radiusY={80}
             rotation={-8}
             duration={30}
-            itemSize={90}
+            itemSize={80}
             depth={0.6}
             showPath
           />
@@ -42,27 +42,13 @@ export default function ShowcaseCarouselSection() {
         {/* 
 
 
-<OrbitImages
-  images={images}
-  shape="ellipse"
-  radiusX={340}
-  radiusY={80}
-  rotation={-8}
-  duration={30}
-  itemSize={90}
-  depth={0.6}
-  showPath
-  centerContent={<h2>Moments</h2>}
-/>
+
 
 */}
 
         {/* Copy + actions — right */}
         <div className="order-1 lg:order-2" data-reveal>
-          <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
-            <span className="text-[#FF5722]">01/</span> FEATURED SHOWCASE
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
+          <h2 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
             Built for creators, streamers &amp; teams.
           </h2>
           <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">

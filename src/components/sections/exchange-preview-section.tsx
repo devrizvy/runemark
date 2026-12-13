@@ -29,10 +29,7 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
     <section id="exchange" className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
         {/* ─── Section Header ─── */}
-        <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
-          <span className="text-[#FF5722]">03/</span> MONEY EXCHANGE
-        </p>
-        <h2 className="mt-4 font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
+        <h2 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
           Live INR → BDT rates. No hidden spread.
         </h2>
 

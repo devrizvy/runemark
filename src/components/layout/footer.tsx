@@ -1,5 +1,4 @@
 import Link from 'next/link';
-
 const FOOTER_LINKS = [
   { href: '/ott', label: 'OTT VAULT' },
   { href: '/exchange', label: 'EXCHANGE' },
@@ -25,7 +24,7 @@ export default async function Footer() {
       className="border-t border-[#24242C] bg-[#0A0A0D]"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-        {/* Top: brand + nav links */}
+        {/* Top: brand + nav links + feature wheel */}
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           {/* Brand */}
           <div>

@@ -13,10 +13,7 @@ export default function TechPreviewSection() {
     <section id="tech" className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
         {/* ─── Section Header ─── */}
-        <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
-          <span className="text-[#FF5722]">04/</span> TECH SOON
-        </p>
-        <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
             Hardware essentials, dropping soon.
           </h2>
@@ -35,8 +32,7 @@ export default function TechPreviewSection() {
               key={index}
               className="group flex min-h-[200px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419]"
             >
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-mono text-[14px] text-[#FF5722]">{index}</span>
+              <div className="flex items-start justify-end gap-4">
                 <span className="border border-[#24242C] px-2 py-0.5 font-mono text-[14px] uppercase text-[#94A3B8]">
                   COMING SOON
                 </span>

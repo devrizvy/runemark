@@ -7,6 +7,8 @@ type Side = 'left' | 'right';
 export interface OptionWheelProps {
   items?: string[];
   defaultSelected?: number;
+  /** External scroll-spy sync: moves the wheel to this index when it changes. */
+  activeIndex?: number | null;
   onChange?: (index: number, item: string) => void;
   textColor?: string;
   activeColor?: string;
@@ -62,6 +64,7 @@ const DEFAULT_ITEMS = [
 const OptionWheel = ({
   items = DEFAULT_ITEMS,
   defaultSelected = 3,
+  activeIndex = null,
   onChange,
   textColor = '#a6a6a6',
   activeColor = '#ffffff',
@@ -221,6 +224,14 @@ const OptionWheel = ({
     },
     [startLoop, playTick]
   );
+
+  // Scroll-spy sync: when the host moves the active index, the wheel follows.
+  const lastExternalRef = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (activeIndex === lastExternalRef.current) return;
+    lastExternalRef.current = activeIndex;
+    if (activeIndex != null) applyTarget(activeIndex, true);
+  }, [activeIndex, applyTarget]);
 
   // Wheel / touchpad scrolling, registered manually so it can be non-passive.
   useEffect(() => {
