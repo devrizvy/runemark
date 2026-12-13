@@ -1,10 +1,21 @@
-import SectionPlaceholder from "@/components/layout/section-placeholder";
+import type { Metadata } from "next";
 
+import OttCatalogSection from "@/components/sections/ott-catalog-section";
+import RelatedLinksSection from "@/components/sections/related-links-section";
+import { getCatalog } from "@/data/catalog";
+
+export const metadata: Metadata = {
+  title: "OTT Vault — Runemark",
+};
+
+/** OTT Vault — the full catalog, then the rest of Runemark. */
 export default function OttPage() {
+  const catalog = getCatalog();
+
   return (
-    <SectionPlaceholder
-      title="Every plan in one place"
-      body="Netflix, Prime Video, YouTube Premium, Spotify, JioHotstar, SonyLIV and ChatGPT Plus — priced monthly, delivered to your account the same evening."
-    />
+    <>
+      <OttCatalogSection catalogData={catalog} />
+      <RelatedLinksSection />
+    </>
   );
 }

@@ -78,7 +78,7 @@ export default function PlatformCard({
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#24242C] pt-4">
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
           <p className="font-mono text-[10px] uppercase text-[#94A3B8]">START FROM</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-[#F8FAFC]">
+          <p className="font-mono underline text-2xl font-semibold tabular-nums text-[#F8FAFC]">
             {fromVariant.priceBdt.toLocaleString('en-IN')}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>

@@ -1,5 +1,4 @@
 import ExchangePreviewSection from '@/components/sections/exchange-preview-section';
-import Footer from '@/components/layout/footer';
 import HeroSection from '@/components/sections/hero-section';
 import OttCatalogSection from '@/components/sections/ott-catalog-section';
 import ScrollFx from '@/components/effects/scroll-fx';
@@ -24,7 +23,6 @@ export default function Home() {
       <OttCatalogSection catalogData={catalog} />
       <ExchangePreviewSection meta={catalog.meta} />
       <TechPreviewSection />
-      <Footer />
     </>
   );
 }
