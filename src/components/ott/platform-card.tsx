@@ -76,7 +76,7 @@ export default function PlatformCard({
             alt=""
             loading="lazy"
             onError={() => setIconFailed(true)}
-            className="h-12 w-12 shrink-0 rounded-xl object-contain"
+            className="h-12 w-12 shrink-0 rounded-4xl object-contain"
           />
         )}
         <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
@@ -102,90 +102,14 @@ export default function PlatformCard({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Dialog>
-            <DialogTrigger asChild>
-              <button
-                type="button"
-                className="h-9 shrink-0 border border-[#24242C] px-3 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#3A3A46] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
-              >
-                DETAILS
-              </button>
-            </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{product.name}</DialogTitle>
-              <DialogDescription>
-                {accessLabel} · {product.variants.length} PLANS
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex flex-col gap-4">
-              {/* Every plan, with its own price and order action */}
-              <ul
-                className="border border-[#24242C]"
-                aria-label={`${product.name} plans`}
-              >
-                {product.variants.map((variant: ProductVariant) => (
-                  <li
-                    key={variant.id}
-                    className="flex items-center justify-between gap-3 border-b border-[#24242C] px-4 py-3 last:border-b-0"
-                  >
-                    <p className="min-w-0 font-mono text-[14px] text-[#F8FAFC]">
-                      {variant.label}
-                      {!variant.inStock && (
-                        <span className="ml-2 uppercase text-[#FF5722]">
-                          OUT OF STOCK
-                        </span>
-                      )}
-                    </p>
-                    <div className="flex shrink-0 items-center gap-3">
-                      <p className="font-mono text-[14px] tabular-nums text-[#F8FAFC]">
-                        {formatBdt(variant.priceBdt)}
-                      </p>
-                      {variant.inStock && (
-                        <Link
-                          href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-                          className="inline-flex h-9 items-center whitespace-nowrap border border-[#3A3A46] px-3 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
-                        >
-                          ORDER →
-                        </Link>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Feature list */}
-              {features.length > 0 && (
-                <ul className="border border-[#24242C] font-mono text-[14px] text-[#94A3B8]">
-                  {features.map((feature, i) => (
-                    <li
-                      key={`${feature}-${i}`}
-                      className="border-b border-[#24242C] px-4 py-2.5 last:border-b-0"
-                    >
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {prose.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="font-inter text-sm leading-relaxed text-[#94A3B8]"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </DialogContent>
-          </Dialog>
+         
 
           {/* Direct order — cheapest plan; other plans from the dialog */}
           <Link
             href={`/checkout?product=${product.slug}&variant=${fromVariant.id}`}
             className="inline-flex h-9 shrink-0 items-center whitespace-nowrap border border-[#3A3A46] px-3 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
-            ORDER →
+            DETAILS →
           </Link>
         </div>
       </div>
