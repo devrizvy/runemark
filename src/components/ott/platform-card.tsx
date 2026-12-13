@@ -40,7 +40,7 @@ export default function PlatformCard({
         style={{ backgroundColor: brandColor }}
       />
 
-      {/* Square logo + name */}
+      {/* Square logo + name + tagline */}
       <div className="flex items-center gap-4">
         {iconFailed ? (
           // Icon missing — fall back to the brand initial in a hairline frame.
@@ -65,6 +65,9 @@ export default function PlatformCard({
           {product.name}
         </h3>
       </div>
+      <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+        {product.tagline}
+      </p>
 
       {/* Access — the one spec a buyer needs before opening plans */}
       <p className="mt-3 font-mono text-[14px] uppercase text-[#94A3B8]">
@@ -78,7 +81,7 @@ export default function PlatformCard({
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#24242C] pt-4">
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
           <p className="font-mono text-[10px] uppercase text-[#94A3B8]">START FROM</p>
-          <p className="font-mono underline text-2xl font-semibold tabular-nums text-[#F8FAFC]">
+          <p className="inline-block w-max border-b border-[#24242C] pb-2 font-mono text-2xl font-semibold tabular-nums text-[#F8FAFC]">
             {fromVariant.priceBdt.toLocaleString('en-IN')}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>

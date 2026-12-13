@@ -37,6 +37,8 @@ export interface Product {
   slug: string;
   name: string;
   iconUrl: string;
+  /** One-line description shown under the logo on catalog cards. */
+  tagline?: string;
   isActive: boolean;
   /** Editorially marked in the demo catalog; powers the BEST SELLING tag. */
   bestSelling?: boolean;
