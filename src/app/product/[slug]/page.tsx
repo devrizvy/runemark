@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import PlatformCard from "@/components/ott/platform-card";
+import RelatedLinksSection from "@/components/sections/related-links-section";
 import { getCatalog } from "@/data/catalog";
 
 /** Pre-render one details page per active catalog product. */
@@ -41,8 +43,20 @@ export default async function ProductDetailsPage({
     .slice(2)
     .filter((line) => line.trim());
 
+  // Sibling products: same category first, padded with the rest of the catalog.
+  const catalog = getCatalog();
+  const activeProducts = catalog.products.filter((p) => p.isActive);
+  const sameCategory = activeProducts.filter(
+    (p) => p.id !== product.id && p.categoryId === product.categoryId,
+  );
+  const others = activeProducts.filter(
+    (p) => p.id !== product.id && !sameCategory.includes(p),
+  );
+  const siblings = [...sameCategory, ...others].slice(0, 3);
+
   return (
-    <section className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <>
+      <section className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6">
         <Link
           href="/#catalog"
@@ -62,7 +76,7 @@ export default async function ProductDetailsPage({
             className="h-14 w-14 shrink-0 object-contain"
             draggable={false}
           />
-          <h1 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-6xl">
             {product.name}
           </h1>
         </div>
@@ -149,5 +163,25 @@ export default async function ProductDetailsPage({
         </div>
       </div>
     </section>
+
+    {/* You might also want — same category first */}
+    {siblings.length > 0 && (
+      <section className="border-b border-[#24242C] bg-[#0A0A0D]">
+        <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
+          <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+            You might{" "}
+            <span className="text-[#FF5722]">also want.</span>
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-3">
+            {siblings.map((sibling) => (
+              <PlatformCard key={sibling.id} product={sibling} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <RelatedLinksSection />
+  </>
   );
 }

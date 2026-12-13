@@ -48,8 +48,9 @@ export default function ShowcaseCarouselSection() {
 
         {/* Copy + actions — right */}
         <div className="order-1 lg:order-2" data-reveal>
-          <h2 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
-            Built for creators, streamers &amp; teams.
+          <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+            Built for <span className="text-[#FF5722]">creators</span>, streamers
+            &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>
           <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
             Premium OTT subscriptions, creative software and upcoming gadgets —

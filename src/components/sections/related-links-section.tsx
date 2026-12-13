@@ -5,8 +5,8 @@ export default function RelatedLinksSection() {
   return (
     <section id="related" className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
-        <h2 className="font-display text-3xl font-semibold text-[#F8FAFC] md:text-4xl">
-          Beyond subscriptions.
+        <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+          Beyond <span className="text-[#FF5722]">subscriptions.</span>
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-3">

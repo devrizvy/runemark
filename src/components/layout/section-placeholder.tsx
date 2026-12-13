@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
+
 import Link from "next/link";
 
 type SectionPlaceholderProps = {
-  /** Page heading. */
-  title: string;
+  /** Page heading (supports inline accent spans). */
+  title: ReactNode;
   /** One-line description of what lands here. */
   body: string;
 };
@@ -15,7 +17,7 @@ export default function SectionPlaceholder({
   return (
     <section className="border-b border-[#24242C]">
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-        <h1 className="max-w-2xl font-heading text-3xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+        <h1 className="max-w-2xl font-heading text-4xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
           {title}
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
