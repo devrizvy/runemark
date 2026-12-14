@@ -66,7 +66,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
           <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
             CHECKOUT
           </p>
-          <h1 className="mt-6 max-w-2xl font-heading text-4xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+          <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
             Pick a plan <span className="text-[#FF5722]">first.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
@@ -104,7 +104,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
         <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
           CHECKOUT
         </p>
-        <h1 className="mt-6 max-w-2xl font-heading text-4xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+        <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
           Confirm <span className="text-[#FF5722]">your order.</span>
         </h1>
 

@@ -48,7 +48,7 @@ export default function ShowcaseCarouselSection() {
 
         {/* Copy + actions — right */}
         <div className="order-1 lg:order-2" data-reveal>
-          <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
             Built for <span className="text-[#FF5722]">creators</span>, streamers
             &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>

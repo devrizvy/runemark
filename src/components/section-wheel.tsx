@@ -22,6 +22,17 @@ const SECTIONS = [
  */
 export default function SectionWheel() {
   const [active, setActive] = useState(0);
+  const [isPhone, setIsPhone] = useState(false);
+
+  // Phones get a smaller wheel so the fixed widget stops covering the
+  // bottom-right of a 390px screen (it sat on the catalog's VIEW DETAILS buttons).
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsPhone(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Scroll-spy: pick the last section whose top has passed the viewport middle.
   useEffect(() => {
@@ -50,9 +61,9 @@ export default function SectionWheel() {
   };
 
   return (
-    <div className="fixed bottom-3 right-3 z-40 w-60 md:bottom-5 md:right-5 md:w-80">
+    <div className="fixed bottom-3 right-3 z-40 w-44 md:bottom-5 md:right-5 md:w-80">
       <div
-        className="h-48 md:h-60"
+        className="h-36 md:h-60"
         onClick={(e) => {
           const option = (e.target as HTMLElement).closest('[role="option"]');
           if (!option) return;
@@ -67,14 +78,14 @@ export default function SectionWheel() {
             textColor="#F8FAFC"
             activeColor="#FFFFFF"
             side="right"
-            fontSize={1.4}
+            fontSize={isPhone ? 1 : 1.4}
             spacing={1.35}
             curve={1}
             tilt={6}
             blur={2}
             fade={0.25}
             smoothing={200}
-            inset={48}
+            inset={isPhone ? 24 : 48}
             loop={false}
             draggable
             className="[&_[role=option]]:font-bold"

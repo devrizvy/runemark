@@ -18,7 +18,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Runemark"
-      className="relative flex w-full min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]"
+      className="relative flex w-full min-h-[calc(100dvh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]"
     >
       {/* ─── Background: AcidSquares ─── */}
       <div className="absolute inset-0 z-0">

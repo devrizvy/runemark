@@ -99,6 +99,9 @@ Rules:
 
 ## 7. Assets
 
-- `public/logo.gif` — animated white-on-black star mark, 30 frames, pure black
-  background so `mix-blend-screen` composites invisibly against `#0A0A0D`.
-  Displayed at `h-8 w-8 object-contain`.
+- `public/logo-mark.jpg` — white-on-black `r✦` mark (cropped from
+  `public/logo-main.jpeg`), pure black background so `mix-blend-screen`
+  composites invisibly against `#0A0A0D`. Displayed at `h-8 w-auto` in the
+  navbar; also the favicon source (`src/app/icon.png`).
+- `public/rm2.gif` — animated hero wordmark (640×360, pure black canvas),
+  `mix-blend-screen` over the AcidSquares ground in the hero.

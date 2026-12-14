@@ -58,14 +58,11 @@ export default function OttCatalogSection({
   }, [categories, products]);
 
   /** Grid filler for flush rectangle */
-  const remainder = filtered.length % 3;
-  const needsFiller = remainder !== 0;
-
   return (
     <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
-        <h2 className="font-display text-5xl font-semibold text-[#F8FAFC] md:text-6xl">
+        <h2 className="font-display text-[clamp(3rem,2rem+2.8vw,3.75rem)] font-semibold text-[#F8FAFC]">
           Twenty-two platforms.{" "}
           <span className="text-[#FF5722]">Instant access.</span>
         </h2>
@@ -106,9 +103,9 @@ export default function OttCatalogSection({
             </button>
           </div>
 
-          {/* Category Filter Tabs */}
+          {/* Category Filter Tabs — one scrollable row on phones, wrapped from md */}
           <div
-            className="flex flex-wrap gap-1.5"
+            className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
             role="tablist"
             aria-label="Filter by category"
           >
@@ -118,7 +115,7 @@ export default function OttCatalogSection({
               role="tab"
               aria-selected={activeCategoryId === "all"}
               onClick={() => setActiveCategoryId("all")}
-              className={`border px-3 py-2 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                 activeCategoryId === "all"
                   ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -136,7 +133,7 @@ export default function OttCatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
-                  className={`border px-3 py-2 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+                  className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                     isActive
                       ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                       : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -152,7 +149,7 @@ export default function OttCatalogSection({
 
       {/* ─── Zero-Gap Hairline Grid ─── */}
       <div className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
-        <div className="grid grid-cols-1 gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-px border border-[#24242C] bg-[#24242C] lg:grid-cols-3">
           {filtered.map((product) => (
             <PlatformCard key={product.id} product={product} />
           ))}
@@ -176,13 +173,9 @@ export default function OttCatalogSection({
             </div>
           )}
 
-          {/* One filler cell per row — spans whatever columns are left */}
-          {needsFiller && (
-            <div
-              className={`flex flex-col items-center justify-center bg-[#0A0A0D] p-6 text-center ${
-                3 - remainder === 2 ? 'lg:col-span-2' : ''
-              }`}
-            >
+          {/* Full-width closing band — clean at 1, 2 and 3 columns alike */}
+          {filtered.length > 0 && (
+            <div className="col-span-full flex flex-col items-center justify-center gap-1 bg-[#0A0A0D] px-6 py-12 text-center">
               <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
                 Need a custom combo
                 <br />

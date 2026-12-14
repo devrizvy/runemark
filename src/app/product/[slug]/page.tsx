@@ -60,7 +60,7 @@ export default async function ProductDetailsPage({
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6">
         <Link
           href="/#catalog"
-          className="font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="inline-block py-2 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           ← Back to catalog
         </Link>
@@ -76,7 +76,7 @@ export default async function ProductDetailsPage({
             className="h-14 w-14 shrink-0 object-contain"
             draggable={false}
           />
-          <h1 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-6xl">
+          <h1 className="font-display text-[clamp(2.25rem,1.6rem+3.4vw,3.75rem)] font-semibold text-[#F8FAFC]">
             {product.name}
           </h1>
         </div>
@@ -168,7 +168,7 @@ export default async function ProductDetailsPage({
     {siblings.length > 0 && (
       <section className="border-b border-[#24242C] bg-[#0A0A0D]">
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
-          <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
             You might{" "}
             <span className="text-[#FF5722]">also want.</span>
           </h2>

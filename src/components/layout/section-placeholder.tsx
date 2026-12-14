@@ -17,7 +17,7 @@ export default function SectionPlaceholder({
   return (
     <section className="border-b border-[#24242C]">
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-        <h1 className="max-w-2xl font-heading text-4xl font-semibold text-[#F8FAFC] md:text-5xl md:leading-[1.05]">
+        <h1 className="max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
           {title}
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">

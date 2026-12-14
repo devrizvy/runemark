@@ -30,8 +30,8 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
         {/* ─── Split: money cat on the left, pitch on the right ─── */}
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Cat — left, transparent art on the canvas */}
-          <div className="order-2 flex justify-center lg:order-1" data-reveal>
+          {/* Cat — left on desktop, stacks first on mobile */}
+          <div className="flex justify-center lg:order-1" data-reveal>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/money_cat.png"
@@ -45,8 +45,8 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
           </div>
 
           {/* Copy + action — right */}
-          <div className="order-1 lg:order-2" data-reveal>
-            <h2 className="font-display text-4xl font-semibold text-[#F8FAFC] md:text-5xl">
+          <div data-reveal>
+            <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
               Wanna <span className="text-[#FF5722]">swap cash?</span>
             </h2>
             <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
@@ -76,7 +76,7 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
               <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
                 CURRENT RATE · {rateDate}
               </p>
-              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums text-[#F8FAFC] md:text-5xl">
+              <p className="mt-3 font-mono text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tabular-nums text-[#F8FAFC] md:text-5xl">
                 ₹1 <span className="text-[#FF5722]">=</span> ৳{rate.toFixed(4)}
               </p>
             </div>
