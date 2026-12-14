@@ -73,7 +73,7 @@ export default function HeroSection() {
               alt="Runemark"
               width={144}
               height={144}
-              className="w-56 max-w-4xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen md:w-72"
+              className="w-76 max-w-2xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen md:w-2xl"
               draggable={false}
             />
           </span>

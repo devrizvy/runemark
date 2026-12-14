@@ -12,12 +12,6 @@ const ORBIT_IMAGES = [
   "/orbit/c94b99a54b23ed63cf4f17cadca4f13a.jpg",
   "/orbit/ea3f0678f20b26c1335ba38cb2d6313d.jpg",
   "/orbit/ea51b7b61b93ef49c45ff7e731c5b3b6.jpg",
-  "/orbit/619d85004ab0dd878bb1f2064e8c6332.jpg",
-  "/orbit/6d6692dcd3a0b5f04bd67f4e67748db9.jpg",
-  "/orbit/b75efab1ffc7fa867edac88d0870f406.jpg",
-  "/orbit/c94b99a54b23ed63cf4f17cadca4f13a.jpg",
-  "/orbit/ea3f0678f20b26c1335ba38cb2d6313d.jpg",
-  "/orbit/ea51b7b61b93ef49c45ff7e731c5b3b6.jpg",
 ];
 
 /** 01/Featured Showcase: orbit on the left, pitch + actions on the right. */
