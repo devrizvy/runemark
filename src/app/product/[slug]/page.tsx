@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 
 import PlatformCard from "@/components/ott/platform-card";
 import RelatedLinksSection from "@/components/sections/related-links-section";
-import { getCatalog } from "@/data/catalog";
+import { getCatalogForClient } from "@/data/catalog";
 
 /** Pre-render one details page per active catalog product. */
 export function generateStaticParams() {
-  return getCatalog()
+  return getCatalogForClient()
     .products.filter((p) => p.isActive)
     .map((p) => ({ slug: p.slug }));
 }
@@ -17,7 +17,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = getCatalog().products.find((p) => p.isActive && p.slug === slug);
+  const product = getCatalogForClient().products.find((p) => p.isActive && p.slug === slug);
   return { title: product ? `${product.name} — Runemark` : "Runemark" };
 }
 
@@ -26,7 +26,7 @@ export default async function ProductDetailsPage({
   params,
 }: PageProps<"/product/[slug]">) {
   const { slug } = await params;
-  const product = getCatalog().products.find(
+  const product = getCatalogForClient().products.find(
     (p) => p.isActive && p.slug === slug,
   );
   if (!product) notFound();
@@ -44,7 +44,7 @@ export default async function ProductDetailsPage({
     .filter((line) => line.trim());
 
   // Sibling products: same category first, padded with the rest of the catalog.
-  const catalog = getCatalog();
+  const catalog = getCatalogForClient();
   const activeProducts = catalog.products.filter((p) => p.isActive);
   const sameCategory = activeProducts.filter(
     (p) => p.id !== product.id && p.categoryId === product.categoryId,

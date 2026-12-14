@@ -3,13 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-import type { Product } from '@/types/catalog';
+import type { PublicProduct } from '@/types/catalog';
 import { PRODUCT_BRAND_COLORS } from '@/data/brand-colors';
 
 /* ─── Props ─── */
 
 interface PlatformCardProps {
-  product: Product;
+  product: PublicProduct;
 }
 
 /* ─── Component ─── */

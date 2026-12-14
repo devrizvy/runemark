@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import CheckoutForm from "@/components/checkout/checkout-form";
-import { getCatalog } from "@/data/catalog";
+import { getCatalogForClient } from "@/data/catalog";
+import {
+  calculateComboPricing,
+  resolveComboSkus,
+  type ComboPricing,
+} from "@/data/combo-rules";
 
 export const metadata: Metadata = {
   title: "Checkout — Runemark",
@@ -26,13 +31,30 @@ async function Checkout({
   searchParams,
 }: Pick<PageProps<"/checkout">, "searchParams">) {
   const params = await searchParams;
-  const catalog = getCatalog();
+  const catalog = getCatalogForClient();
+
+  // ─── Combo handoff: /checkout?combo=SKU1,SKU2 ───
+  const comboSkus = (first(params.combo) ?? "").split(",").filter(Boolean);
+  const comboItems = resolveComboSkus(catalog.products, comboSkus);
+  const comboPricing: ComboPricing | null = comboItems.length
+    ? calculateComboPricing(comboItems)
+    : null;
+
+  // ─── Single-product path: /checkout?product=…&variant=… ───
   const product = catalog.products.find(
     (p) => p.isActive && p.slug === first(params.product),
   );
   const variant =
     product?.variants.find((v) => v.id === first(params.variant)) ??
     product?.variants[0];
+
+  if (comboPricing) {
+    return (
+      <CheckoutForm
+        combo={{ items: comboItems, pricing: comboPricing }}
+      />
+    );
+  }
 
   return <CheckoutForm product={product} variant={variant} />;
 }

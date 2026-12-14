@@ -1,5 +1,8 @@
 import catalogJson from '@/data/demo-catalog.json';
-import type { CatalogResponse } from '@/types/catalog';
+import type {
+  CatalogResponse,
+  PublicCatalogResponse,
+} from '@/types/catalog';
 
 /**
  * Typed accessor for the demo catalog dataset.
@@ -10,4 +13,23 @@ import type { CatalogResponse } from '@/types/catalog';
  */
 export function getCatalog(): CatalogResponse {
   return catalogJson as unknown as CatalogResponse;
+}
+
+/** Client-safe catalog: strips supplierCostInr so internal INR costs never
+ *  reach any "use client" component payload. */
+export function getCatalogForClient(): PublicCatalogResponse {
+  const catalog = getCatalog();
+  return {
+    ...catalog,
+    products: catalog.products.map((product) => ({
+      ...product,
+      variants: product.variants.map((variant) => {
+        // Strip supplierCostInr: internal INR costs never reach client payloads.
+        const { supplierCostInr: _supplierCostInr, ...publicVariant } =
+          variant;
+        void _supplierCostInr;
+        return publicVariant;
+      }),
+    })),
+  };
 }

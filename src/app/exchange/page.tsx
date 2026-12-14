@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import ExchangeConverter from "@/components/exchange/exchange-converter";
-import { getCatalog } from "@/data/catalog";
+import { getCatalogForClient } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "Money Exchange — Runemark",
@@ -26,7 +26,7 @@ const STEPS = [
 
 /** Money exchange — live rate, converter, how it works. */
 export default function ExchangePage() {
-  const { meta } = getCatalog();
+  const { meta } = getCatalogForClient();
   const rate = meta.exchangeRateInrToBdt;
 
   return (

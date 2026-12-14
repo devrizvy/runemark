@@ -5,14 +5,14 @@ import ScrollFx from '@/components/effects/scroll-fx';
 import SectionWheel from '@/components/section-wheel';
 import ShowcaseCarouselSection from '@/components/sections/showcase-carousel-section';
 import TechPreviewSection from '@/components/sections/tech-preview-section';
-import { getCatalog } from '@/data/catalog';
+import { getCatalogForClient } from '@/data/catalog';
 
 /**
  * Home — Server Component. The catalog is loaded on the server and passed
  * down as serializable props; all interactivity lives in Client Components.
  */
 export default function Home() {
-  const catalog = getCatalog();
+  const catalog = getCatalogForClient();
 
   return (
     <>

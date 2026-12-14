@@ -4,12 +4,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 import PlatformCard from '@/components/ott/platform-card';
-import type { CatalogResponse } from '@/types/catalog';
+import type { PublicCatalogResponse } from '@/types/catalog';
 
 /* ─── Props ─── */
 
 interface OttCatalogSectionProps {
-  catalogData: CatalogResponse;
+  catalogData: PublicCatalogResponse;
 }
 
 /* ─── Component ─── */

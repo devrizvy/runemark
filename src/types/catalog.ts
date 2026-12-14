@@ -50,3 +50,12 @@ export interface CatalogResponse {
   categories: Category[];
   products: Product[];
 }
+
+/** Client-safe shapes: supplierCostInr is stripped before any "use client" component. */
+export type PublicProductVariant = Omit<ProductVariant, "supplierCostInr">;
+export type PublicProduct = Omit<Product, "variants"> & {
+  variants: PublicProductVariant[];
+};
+export type PublicCatalogResponse = Omit<CatalogResponse, "products"> & {
+  products: PublicProduct[];
+};

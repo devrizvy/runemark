@@ -3,13 +3,23 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import type { Product, ProductVariant } from "@/types/catalog";
+import { cn } from "@/lib/utils";
+import type { PublicProduct, PublicProductVariant } from "@/types/catalog";
+import type {
+  ComboPricing,
+  ComboSelection,
+} from "@/data/combo-rules";
 
 /* ─── Props ─── */
 
 interface CheckoutFormProps {
-  product?: Product;
-  variant?: ProductVariant;
+  product?: PublicProduct;
+  variant?: PublicProductVariant;
+  /** Combo handoff from /combo — itemized order with tiered discount. */
+  combo?: {
+    items: ComboSelection[];
+    pricing: ComboPricing;
+  };
 }
 
 /* ─── Form fields ─── */
@@ -49,7 +59,11 @@ function validate(values: Record<string, string>): Record<string, string> {
 /* ─── Component ─── */
 
 /** Demo on-site checkout: order summary plus contact capture; payment ships next. */
-export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
+export default function CheckoutForm({
+  product,
+  variant,
+  combo,
+}: CheckoutFormProps) {
   const [values, setValues] = useState<Record<string, string>>({
     name: "",
     email: "",
@@ -59,7 +73,9 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [reference, setReference] = useState<string | null>(null);
 
-  if (!product || !variant) {
+  const comboMode = Boolean(combo && combo.items.length > 0);
+
+  if (!comboMode && (!product || !variant)) {
     return (
       <section className="border-b border-[#24242C]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
@@ -84,7 +100,9 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
     );
   }
 
-  const accessLabel = variant.accessType.replace(/_/g, " ").toUpperCase();
+  const accessLabel = comboMode
+    ? ""
+    : variant!.accessType.replace(/_/g, " ").toUpperCase();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -96,6 +114,37 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
       `RM-${Date.now().toString(36).toUpperCase()}`,
     );
   };
+
+  /* ─── Order rows: single product or itemized combo ─── */
+  const confirmationRows: [string, string][] = comboMode
+    ? [
+        ...combo!.items.map(
+          ({ product, variant }) =>
+            [product.name.toUpperCase(), `${variant.label} · ${variant.sku}`] as [
+              string,
+              string,
+            ],
+        ),
+        ["TOTAL", `${combo!.pricing.totalBdt.toLocaleString("en-IN")} BDT`],
+      ]
+    : [
+        ["PLATFORM", product!.name],
+        ["PLAN", variant!.label],
+        ["SKU", variant!.sku],
+        ["TOTAL", `${variant!.priceBdt.toLocaleString("en-IN")} BDT`],
+      ];
+
+  const summaryRows: [string, string][] = comboMode
+    ? [
+        ["ITEMS", `${combo!.pricing.itemCount}`],
+        ["ACCESS", "MIXED · SEE ITEMS"],
+      ]
+    : [
+        ["PLATFORM", product!.name],
+        ["PLAN", variant!.label],
+        ["SKU", variant!.sku],
+        ["ACCESS", accessLabel],
+      ];
 
   return (
     <section className="border-b border-[#24242C] bg-[#0A0A0D]">
@@ -120,20 +169,25 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
               </p>
             </div>
             <dl className="font-mono text-[14px]">
-              {[
-                ["PLATFORM", product.name],
-                ["PLAN", variant.label],
-                ["SKU", variant.sku],
-                ["TOTAL", formatBdt(variant.priceBdt)],
-              ].map(([term, value]) => (
+              {confirmationRows.map(([term, value]) => (
                 <div
                   key={term}
-                  className="flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5 last:border-b-0"
+                  className={cn(
+                    "flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5",
+                    term === "TOTAL" && "border-b-0",
+                  )}
                 >
-                  <dt className="uppercase text-[#94A3B8]">
+                  <dt className={cn("uppercase", term === "TOTAL" ? "text-[#F8FAFC]" : "text-[#94A3B8]")}>
                     {term}
                   </dt>
-                  <dd className="text-right text-[#F8FAFC]">{value}</dd>
+                  <dd
+                    className={cn(
+                      "text-right text-[#F8FAFC]",
+                      term === "TOTAL" && "font-semibold",
+                    )}
+                  >
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -161,12 +215,7 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                 </p>
               </div>
               <dl className="font-mono text-[14px]">
-                {[
-                  ["PLATFORM", product.name],
-                  ["PLAN", variant.label],
-                  ["SKU", variant.sku],
-                  ["ACCESS", accessLabel],
-                ].map(([term, value]) => (
+                {summaryRows.map(([term, value]) => (
                   <div
                     key={term}
                     className="flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5"
@@ -178,14 +227,79 @@ export default function CheckoutForm({ product, variant }: CheckoutFormProps) {
                   </div>
                 ))}
               </dl>
-              <div className="mt-auto px-6 py-5">
-                <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
-                  TOTAL · BDT
-                </p>
-                <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-[#F8FAFC]">
-                  {formatBdt(variant.priceBdt)}
-                </p>
-              </div>
+              {comboMode ? (
+                /* ─── Itemized combo order ─── */
+                <div className="px-6 py-5">
+                  <ul className="flex flex-col gap-3">
+                    {combo!.items.map(({ product, variant }, i) => (
+                      <li
+                        key={variant.sku}
+                        className="flex items-baseline justify-between gap-3 font-mono text-[14px]"
+                      >
+                        <span className="min-w-0">
+                          <span className="text-[#FF5722]">
+                            {String(i + 1).padStart(2, "0")}{" "}
+                          </span>
+                          <span className="text-[#F8FAFC]">
+                            {product.name}
+                          </span>
+                          <span className="block text-xs text-[#94A3B8]">
+                            {variant.label}
+                          </span>
+                        </span>
+                        <span className="shrink-0 tabular-nums text-[#F8FAFC]">
+                          {variant.priceBdt.toLocaleString("en-IN")}{" "}
+                          <span className="text-[10px] text-[#94A3B8]">BDT</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5 flex flex-col gap-2 border-t border-[#24242C] pt-4 font-mono text-[14px]">
+                    <div className="flex justify-between">
+                      <span className="uppercase text-[#94A3B8]">Subtotal</span>
+                      <span
+                        className={cn(
+                          "tabular-nums",
+                          combo!.pricing.discountPercent > 0
+                            ? "text-[#94A3B8] line-through"
+                            : "text-[#F8FAFC]",
+                        )}
+                      >
+                        {combo!.pricing.subtotalBdt.toLocaleString("en-IN")} BDT
+                      </span>
+                    </div>
+                    {combo!.pricing.discountPercent > 0 ? (
+                      <div className="flex justify-between">
+                        <span className="uppercase text-[#FF5722]">
+                          COMBO · −{combo!.pricing.discountPercent}%
+                        </span>
+                        <span className="tabular-nums text-[#FF5722]">
+                          −{combo!.pricing.discountBdt.toLocaleString("en-IN")}{" "}
+                          BDT
+                        </span>
+                      </div>
+                    ) : null}
+                    <div className="mt-1 flex justify-between border-t border-[#24242C] pt-3">
+                      <span className="uppercase text-[#F8FAFC]">TOTAL</span>
+                      <span className="text-xl font-semibold tabular-nums text-[#F8FAFC]">
+                        {combo!.pricing.totalBdt.toLocaleString("en-IN")}{" "}
+                        <span className="text-xs font-medium text-[#94A3B8]">
+                          BDT
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-auto px-6 py-5">
+                  <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+                    TOTAL · BDT
+                  </p>
+                  <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-[#F8FAFC]">
+                    {formatBdt(variant!.priceBdt)}
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Contact form */}
