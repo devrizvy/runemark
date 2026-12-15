@@ -23,6 +23,7 @@ export default function Navbar() {
           className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
           {/* Alpha-transparent logo — no blend modes, renders clean on iOS */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-mark.png"
             alt="Runemark"
