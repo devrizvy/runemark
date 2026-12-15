@@ -22,17 +22,15 @@ export default function Navbar() {
           aria-label="Runemark — Home"
           className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-      {/* Alpha-transparent logo — no blend modes, renders clean on iOS */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/logo-mark.png"
-        alt="Runemark"
-        width={88}
-        height={57}
-        className="h-8 w-auto select-none transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
-        draggable={false}
-      />
+          {/* Alpha-transparent logo — no blend modes, renders clean on iOS */}
+          <img
+            src="/logo-mark.png"
+            alt="Runemark"
+            width={88}
+            height={57}
+            className="h-8 w-auto select-none transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+            draggable={false}
+          />
         </Link>
 
         {/* Nav rail — numbered, underlines draw on hover */}
