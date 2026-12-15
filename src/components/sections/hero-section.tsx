@@ -48,8 +48,7 @@ export default function HeroSection() {
       </div>
 
       {/* ─── Foreground Content ─── */}
-      {/* No z-index here: a stacking context would isolate the logo's mix-blend-screen
-          from the canvas beneath it and turn its black background into a solid box. */}
+      {/* The alpha-transparent logos carry no blend modes — z-index is safe here. */}
       <div className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-4 py-20 text-center md:px-6">
         {/* Editorial kicker */}
         {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
@@ -69,11 +68,11 @@ export default function HeroSection() {
           <span className="flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/rm2.gif"
+              src="/rm2.webp"
               alt="Runemark"
-              width={144}
-              height={144}
-              className="w-76 max-w-2xl shrink-0 select-none brightness-95 contrast-[1.35] mix-blend-screen md:w-2xl"
+              width={512}
+              height={288}
+              className="w-76 max-w-2xl shrink-0 select-none md:w-2xl"
               draggable={false}
             />
           </span>

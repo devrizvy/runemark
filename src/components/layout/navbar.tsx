@@ -16,20 +16,23 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-[#24242C] bg-[#0A0A0DF2] backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
         {/* Brand — cropped mark, black canvas blends away on the navbar */}
+        {/* Brand — alpha-transparent mark, renders clean on every engine */}
         <Link
           href="/"
           aria-label="Runemark — Home"
           className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-mark.jpg"
-            alt="Runemark"
-            width={88}
-            height={57}
-            className="h-8 w-auto select-none brightness-110 contrast-[1.2] mix-blend-screen transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
-            draggable={false}
-          />
+      {/* Alpha-transparent logo — no blend modes, renders clean on iOS */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-mark.png"
+        alt="Runemark"
+        width={88}
+        height={57}
+        className="h-8 w-auto select-none transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+        draggable={false}
+      />
         </Link>
 
         {/* Nav rail — numbered, underlines draw on hover */}

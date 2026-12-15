@@ -17,7 +17,10 @@ export default function Home() {
   return (
     <>
       <ScrollFx />
-      <SectionWheel />
+      {/* Section wheel is desktop/tablet only — hidden on phones */}
+      <div className="hidden md:block">
+        <SectionWheel />
+      </div>
       <HeroSection />
       <ShowcaseCarouselSection />
       <OttCatalogSection catalogData={catalog} />
