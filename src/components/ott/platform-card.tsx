@@ -88,13 +88,7 @@ export default function PlatformCard({
         </div>
 
         <span className="inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap border border-[#3A3A46] px-4 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 group-hover:border-[#FF5722] group-hover:bg-[#FF5722] group-hover:text-[#0A0A0D] @[240px]:w-auto">
-          VIEW DETAILS{' '}
-          <span
-            aria-hidden="true"
-            className="inline-block transition-transform duration-150 group-hover:translate-x-1"
-          >
-            →
-          </span>
+          VIEW DETAILS
         </span>
       </div>
     </Link>

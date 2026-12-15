@@ -47,8 +47,8 @@ export default function ShowcaseCarouselSection() {
             &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>
           <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
-            Premium OTT subscriptions, creative software and upcoming gadgets —
-            priced in BDT, funded through a live INR→BDT exchange with no hidden
+            Premium OTT subscriptions, creative software and upcoming gadgets,
+            priced in BDT, funded through a live INR to BDT exchange with no hidden
             spread. Order on-site, get instant delivery, backed by a full-term
             warranty.
           </p>

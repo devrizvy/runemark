@@ -50,20 +50,14 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
               Wanna <span className="text-[#FF5722]">swap cash?</span>
             </h2>
             <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
-              Send INR, receive BDT at the live rate — no hidden spread, and
+              Send INR, receive BDT at the live rate. No hidden spread, and
               the rate locks in the moment your order is confirmed.
             </p>
             <Link
               href="/exchange"
               className="mt-8 inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
-              Check rates{' '}
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-150 hover:translate-x-1"
-              >
-                →
-              </span>
+              Check rates
             </Link>
           </div>
         </div>

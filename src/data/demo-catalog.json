@@ -985,7 +985,7 @@
         {
           "id": "var_adsk_p250_12m_t1",
           "sku": "ADSK-P250-12M-T1",
-          "label": "250 Users Panel (12 Months — Tier 1)",
+          "label": "250 Users Panel (12 Months · Tier 1)",
           "billingType": "subscription",
           "durationMonths": 12,
           "accessType": "admin_panel",
@@ -999,7 +999,7 @@
         {
           "id": "var_adsk_p250_12m_t2",
           "sku": "ADSK-P250-12M-T2",
-          "label": "250 Users Panel (12 Months — Tier 2)",
+          "label": "250 Users Panel (12 Months · Tier 2)",
           "billingType": "subscription",
           "durationMonths": 12,
           "accessType": "admin_panel",

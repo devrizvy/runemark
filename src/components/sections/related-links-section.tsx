@@ -14,7 +14,7 @@ export default function RelatedLinksSection() {
             {
               href: "/exchange",
               title: "Money exchange",
-              body: "Fund your order at the live INR→BDT rate — no hidden spread, locked when you confirm.",
+              body: "Fund your order at the live INR to BDT rate. No hidden spread, locked when you confirm.",
             },
             {
               href: "/combo",
@@ -45,9 +45,7 @@ export default function RelatedLinksSection() {
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform duration-150 group-hover:translate-x-1"
-                >
-                  →
-                </span>
+                >                </span>
               </span>
             </Link>
           ))}

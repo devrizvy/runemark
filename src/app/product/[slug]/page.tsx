@@ -62,7 +62,7 @@ export default async function ProductDetailsPage({
           href="/#catalog"
           className="inline-block py-2 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
-          ← Back to catalog
+          Back to catalog
         </Link>
 
         {/* Brand + name */}
@@ -146,13 +146,7 @@ export default async function ProductDetailsPage({
                         href={`/checkout?product=${product.slug}&variant=${variant.id}`}
                         className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:border-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                       >
-                        Order{' '}
-                        <span
-                          aria-hidden="true"
-                          className="inline-block transition-transform duration-150 group-hover:translate-x-1"
-                        >
-                          →
-                        </span>
+                        Order
                       </Link>
                     )}
                   </div>

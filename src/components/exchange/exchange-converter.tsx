@@ -14,7 +14,7 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
   const valid = inr > 0;
   const bdt = valid ? (inr * rate).toLocaleString('en-IN', {
     maximumFractionDigits: 0,
-  }) : '—';
+  }) : '0';
 
   const formattedDate = new Date(`${rateDate}T00:00:00Z`).toLocaleDateString(
     'en-GB',

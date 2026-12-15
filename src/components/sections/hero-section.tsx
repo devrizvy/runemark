@@ -89,7 +89,7 @@ export default function HeroSection() {
             href="/ott"
             className="inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
           >
-            Explore OTT Vault →
+            Explore OTT Vault
           </Link>
           <Link
             href="/exchange"

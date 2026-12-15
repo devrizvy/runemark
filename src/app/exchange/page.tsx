@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "We convert at the locked rate",
-    body: "No hidden spread — the rate on screen is the rate you get.",
+    body: "No hidden spread. The rate on screen is the rate you get.",
   },
   {
     title: "BDT settles with your order",
@@ -51,8 +51,8 @@ export default function ExchangePage() {
             {/* Copy + money cat */}
             <div className="flex flex-col items-start gap-8 lg:order-1">
               <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
-                Send INR from anywhere and receive BDT at the live rate above —
-                no hidden spread, and the rate locks in the moment your order
+                Send INR from anywhere and receive BDT at the live rate above.
+                No hidden spread, and the rate locks in the moment your order
                 is confirmed.
               </p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,14 +101,14 @@ export default function ExchangePage() {
           {/* Action band */}
           <div className="mt-px flex flex-col items-center justify-between gap-6 border border-[#24242C] bg-[#0A0A0D] p-8 md:flex-row">
             <p className="max-w-md text-center font-mono text-[14px] leading-relaxed text-[#94A3B8] md:text-left">
-              Pick the plan you want funded — we settle the INR→BDT side at the
+              Pick the plan you want funded: we settle the INR to BDT side at the
               locked rate when you confirm.
             </p>
             <Link
               href="/ott"
               className="inline-flex h-12 shrink-0 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
-              Browse the OTT Vault →
+              Browse the OTT Vault
             </Link>
           </div>
         </div>

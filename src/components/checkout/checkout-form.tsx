@@ -93,7 +93,7 @@ export default function CheckoutForm({
             href="/#catalog"
             className="mt-10 inline-flex h-12 items-center border border-[#3A3A46] px-7 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
-            BROWSE CATALOG →
+            BROWSE CATALOG
           </Link>
         </div>
       </section>
@@ -194,13 +194,13 @@ export default function CheckoutForm({
             <div className="border-t border-[#24242C] px-6 py-5">
               <p className="font-inter text-sm leading-relaxed text-[#94A3B8]">
                 Your order details are captured. Payment and delivery
-                confirmation are the next steps — nothing has been charged yet.
+                confirmation are the next steps. Nothing has been charged yet.
               </p>
               <Link
                 href="/#catalog"
                 className="mt-5 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
-                BACK TO CATALOG →
+                BACK TO CATALOG
               </Link>
             </div>
           </div>
@@ -372,7 +372,7 @@ export default function CheckoutForm({
                   type="submit"
                   className="mt-1 inline-flex h-12 w-full items-center justify-center bg-[#FF5722] font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
-                  PLACE ORDER →
+                  PLACE ORDER
                 </button>
                 <p className="font-inter text-xs leading-relaxed text-[#94A3B8]">
                   No payment is taken on this page yet — a confirmation step

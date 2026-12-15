@@ -84,7 +84,7 @@ export default function ComboPresets({
                     : "border-[#3A3A46] text-[#F8FAFC] hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D]",
               )}
             >
-              {isActive ? "LOADED" : "LOAD KIT →"}
+              {isActive ? "LOADED" : "LOAD KIT"}
             </button>
           </div>
         );
