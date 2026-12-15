@@ -16,7 +16,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Runemark — OTT Subscriptions, Exchange & Tech",
   description:
-    "Premium OTT subscriptions, money exchange, and upcoming tech products. Instant delivery over WhatsApp and email.",
+    "Premium OTT subscriptions, money exchange, and upcoming tech products. Order on-site for instant delivery.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
