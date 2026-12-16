@@ -2,35 +2,26 @@
 
 import Link from "next/link";
 
-import OrbitImages from "@/components/OrbitImages";
+import MetaBalls from "@/components/MetaBalls";
 
-/** Orbit ring images — the client's own stills from public/orbit/. */
-const ORBIT_IMAGES = [
-  "/orbit/619d85004ab0dd878bb1f2064e8c6332.jpg",
-  "/orbit/6d6692dcd3a0b5f04bd67f4e67748db9.jpg",
-  "/orbit/b75efab1ffc7fa867edac88d0870f406.jpg",
-  "/orbit/c94b99a54b23ed63cf4f17cadca4f13a.jpg",
-  "/orbit/ea3f0678f20b26c1335ba38cb2d6313d.jpg",
-  "/orbit/ea51b7b61b93ef49c45ff7e731c5b3b6.jpg",
-];
-
-/** 01/Featured Showcase: orbit on the left, pitch + actions on the right. */
+/** Featured Showcase: MetaBalls animation on the left, pitch + actions on the right. */
 export default function ShowcaseCarouselSection() {
   return (
     <section id="showcase" className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[3fr_2fr]">
-        {/* Orbit — left, widened past its column so the ellipse reads large */}
-        <div className="order-2 lg:order-1 lg:-mx-10">
-          <OrbitImages
-            images={ORBIT_IMAGES}
-            shape="ellipse"
-            radiusX={340}
-            radiusY={80}
-            rotation={-8}
-            duration={30}
-            itemSize={80}
-            depth={0.6}
-            showPath
+        {/* MetaBalls — left, full column height */}
+        <div className="relative order-2 h-[420px] lg:order-1 lg:h-[480px]">
+          <MetaBalls
+            color="#ffffff"
+            cursorBallColor="#ffffff"
+            variant="solid"
+            motion="orbit"
+            ballCount={15}
+            animationSize={30}
+            gooeyness={0.5}
+            stretch={0.5}
+            wobble={0.5}
+            enableTransparency
           />
         </div>
         {/* 
