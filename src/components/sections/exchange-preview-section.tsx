@@ -46,10 +46,10 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
 
           {/* Copy + action — right */}
           <div data-reveal>
-            <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
+            <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
               Wanna <span className="text-[#FF5722]">swap cash?</span>
             </h2>
-            <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+            <p className="[text-wrap:pretty] mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
               Send INR, receive BDT at the live rate. No hidden spread, and
               the rate locks in the moment your order is confirmed.
             </p>
@@ -74,7 +74,7 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
                 ₹1 <span className="text-[#FF5722]">=</span> ৳{rate.toFixed(4)}
               </p>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#94A3B8]">
+            <p className="[text-wrap:pretty] max-w-md text-sm leading-relaxed text-[#94A3B8]">
               Send the exact amount in INR and receive BDT at the rate above.
               Rates refresh with every catalog update and are locked in when
               your order is confirmed.

@@ -85,7 +85,7 @@ export default function CheckoutForm({
           <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
             Pick a plan <span className="text-[#FF5722]">first.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="[text-wrap:pretty] mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
             Choose a platform and plan from the digital catalog, then checkout
             opens with that order.
           </p>

@@ -31,7 +31,7 @@ export default async function Footer() {
             <p className="font-display text-lg font-semibold text-[#F8FAFC]">
               RUNEMARK
             </p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#94A3B8]">
+            <p className="[text-wrap:pretty] mt-2 max-w-xs text-sm leading-relaxed text-[#94A3B8]">
               Instant OTT subscriptions, transparent money exchange, and
               upcoming hardware essentials.
             </p>

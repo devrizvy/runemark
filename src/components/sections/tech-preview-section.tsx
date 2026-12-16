@@ -14,7 +14,7 @@ export default function TechPreviewSection() {
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
         {/* ─── Section Header ─── */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
             Hardware essentials,{" "}
             <span className="text-[#FF5722]">dropping soon.</span>
           </h2>

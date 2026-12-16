@@ -76,7 +76,7 @@ export default async function ProductDetailsPage({
             className="h-14 w-14 shrink-0 object-contain"
             draggable={false}
           />
-          <h1 className="font-display text-[clamp(2.25rem,1.6rem+3.4vw,3.75rem)] font-semibold text-[#F8FAFC]">
+          <h1 className="font-display text-[clamp(2.25rem,1.6rem+3.4vw,3.75rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
             {product.name}
           </h1>
         </div>
@@ -103,7 +103,7 @@ export default async function ProductDetailsPage({
             {prose.map((paragraph, i) => (
               <p
                 key={i}
-                className="mt-4 max-w-md font-inter text-sm leading-relaxed text-[#94A3B8]"
+                className="[text-wrap:pretty] mt-4 max-w-md font-inter text-sm leading-relaxed text-[#94A3B8]"
               >
                 {paragraph}
               </p>
@@ -162,7 +162,7 @@ export default async function ProductDetailsPage({
     {siblings.length > 0 && (
       <section className="border-b border-[#24242C] bg-[#0A0A0D]">
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
-          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
             You might{" "}
             <span className="text-[#FF5722]">also want.</span>
           </h2>

@@ -34,7 +34,7 @@ export default function ExchangePage() {
       {/* ─── Header + converter (the page's dealt moment) ─── */}
       <section className="border-b border-[#24242C] bg-[#0A0A0D]">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-16 md:px-6">
-          <h1 className="max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.05] text-[#F8FAFC]">
+          <h1 className="max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
             Money exchange,{" "}
             <span className="text-[#FF5722]">without the queue</span>
           </h1>
@@ -50,7 +50,7 @@ export default function ExchangePage() {
 
             {/* Copy + money cat */}
             <div className="flex flex-col items-start gap-8 lg:order-1">
-              <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+              <p className="[text-wrap:pretty] max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
                 Send INR from anywhere and receive BDT at the live rate above.
                 No hidden spread, and the rate locks in the moment your order
                 is confirmed.
@@ -73,7 +73,7 @@ export default function ExchangePage() {
       {/* ─── How it works ─── */}
       <section className="border-b border-[#24242C] bg-[#0A0A0D]">
         <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
-          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
             Three steps, <span className="text-[#FF5722]">done.</span>
           </h2>
 

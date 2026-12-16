@@ -42,11 +42,11 @@ export default function ShowcaseCarouselSection() {
 
         {/* Copy + actions — right */}
         <div className="order-1 lg:order-2" data-reveal>
-          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC]">
+          <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
             Built for <span className="text-[#FF5722]">creators</span>, streamers
             &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>
-          <p className="mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+          <p className="[text-wrap:pretty] mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
             Premium OTT subscriptions, creative software and upcoming gadgets,
             priced in BDT, funded through a live INR to BDT exchange with no hidden
             spread. Order on-site, get instant delivery, backed by a full-term

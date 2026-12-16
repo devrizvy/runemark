@@ -62,7 +62,7 @@ export default function OttCatalogSection({
     <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
-        <h2 className="font-display text-[clamp(3rem,2rem+2.8vw,3.75rem)] font-semibold text-[#F8FAFC]">
+        <h2 className="font-display text-[clamp(3rem,2rem+2.8vw,3.75rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
           Twenty-two platforms.{" "}
           <span className="text-[#FF5722]">Instant access.</span>
         </h2>

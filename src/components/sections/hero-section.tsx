@@ -78,7 +78,7 @@ export default function HeroSection() {
           </span>
         </Link>
         {/* Subtitle — quiet, so the particle title leads */}
-        <p className="max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+        <p className="[text-wrap:pretty] max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
           Digital products, AI subscriptions, and global money exchange. Your
           single stop for the digital world .
         </p>
