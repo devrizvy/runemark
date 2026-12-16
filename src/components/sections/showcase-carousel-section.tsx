@@ -12,8 +12,8 @@ export default function ShowcaseCarouselSection() {
         {/* MetaBalls — left, full column height */}
         <div className="relative order-2 h-[420px] lg:order-1 lg:h-[480px]">
           <MetaBalls
-            color="#ffffff"
-            cursorBallColor="#ffffff"
+            color="#FF5722"
+            cursorBallColor="#FF5722"
             variant="solid"
             motion="orbit"
             ballCount={15}
