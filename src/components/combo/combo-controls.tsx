@@ -132,7 +132,7 @@ export default function ComboControls({
             </button>
           ))}
         </div>
-        <p className="font-mono text-[10px] uppercase text-[#3A3A46]">
+        <p className="font-mono text-[11px] uppercase text-[#94A3B8]">
           SNAPS SELECTED SUBSCRIPTIONS · ONE-TIME PICKS UNTOUCHED
         </p>
       </div>

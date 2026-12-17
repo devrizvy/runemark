@@ -128,6 +128,31 @@ export function cheapestVariant(
   return inStock.reduce((a, b) => (b.priceBdt < a.priceBdt ? b : a));
 }
 
+/** Snap selected subscription variants to a target duration where an
+ *  in-stock variant exists; everything else (one-time picks, missing
+ *  durations) is returned untouched. */
+export function snapSkusToDuration(
+  skus: string[],
+  products: PublicProduct[],
+  months: number,
+): string[] {
+  return skus.map((sku) => {
+    const product = products.find((p) =>
+      p.variants.some((v) => v.sku === sku),
+    );
+    const variant = product?.variants.find((v) => v.sku === sku);
+    if (!product || !variant || variant.billingType !== "subscription")
+      return sku;
+    const target = product.variants.find(
+      (v) =>
+        v.inStock &&
+        v.billingType === "subscription" &&
+        v.durationMonths === months,
+    );
+    return target ? target.sku : sku;
+  });
+}
+
 /* ─── Preset resolution ─── */
 
 /** Resolve a preset kit: the cheapest in-stock variant of one product per

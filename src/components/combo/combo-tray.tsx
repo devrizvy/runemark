@@ -80,7 +80,7 @@ export function TrayContent({
                 <p className="truncate font-mono text-[14px] text-[#F8FAFC]">
                   {product.name}
                 </p>
-                <p className="truncate font-mono text-[10px] uppercase text-[#94A3B8]">
+                <p className="truncate font-mono text-[11px] uppercase text-[#94A3B8]">
                   {variant.label} ·{" "}
                   <span className="border border-[#24242C] px-1">
                     {billingBadge(variant.billingType)}
@@ -89,7 +89,7 @@ export function TrayContent({
               </div>
               <p className="shrink-0 font-mono text-[14px] tabular-nums text-[#F8FAFC]">
                 {variant.priceBdt.toLocaleString("en-IN")}{" "}
-                <span className="text-[10px] text-[#94A3B8]">BDT</span>
+                <span className="text-[11px] text-[#94A3B8]">BDT</span>
               </p>
               <button
                 type="button"

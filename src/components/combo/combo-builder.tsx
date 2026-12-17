@@ -8,6 +8,7 @@ import {
   COMBO_PRESETS,
   calculateComboPricing,
   resolvePresetSelections,
+  snapSkusToDuration,
   suggestPairing,
 } from "@/data/combo-rules";
 
@@ -86,7 +87,9 @@ export default function ComboBuilder({
     }
   }, [skus, router]);
 
-  /* ─── Selection ops ─── */
+  /* ─── Selection ops ───
+     Every mutation re-applies the duration sync (when a cycle is chosen) so
+     the SYNC control never lies about the bundle. */
 
   /** Clicking the active variant removes it; clicking another variant of the
    *  same product replaces it. One active variant per product. */
@@ -96,7 +99,12 @@ export default function ComboBuilder({
     const sameProductSkus = new Set(product.variants.map((v) => v.sku));
     const activeSku = skus.find((s) => sameProductSkus.has(s));
     const cleaned = skus.filter((s) => !sameProductSkus.has(s));
-    setOverrideSkus(activeSku === sku ? cleaned : [...cleaned, sku]);
+    const next = activeSku === sku ? cleaned : [...cleaned, sku];
+    setOverrideSkus(
+      syncDuration === "off"
+        ? next
+        : snapSkusToDuration(next, products, Number(syncDuration.replace("M", ""))),
+    );
   };
 
   const remove = (sku: string) => {
@@ -118,23 +126,7 @@ export default function ComboBuilder({
     setSyncDuration(value);
     const months = Number(value.replace("M", ""));
     if (!months) return;
-    setOverrideSkus(
-      skus.map((sku) => {
-        const product = products.find((p) =>
-          p.variants.some((v) => v.sku === sku),
-        );
-        const variant = product?.variants.find((v) => v.sku === sku);
-        if (!product || !variant || variant.billingType !== "subscription")
-          return sku;
-        const target = product.variants.find(
-          (v) =>
-            v.inStock &&
-            v.billingType === "subscription" &&
-            v.durationMonths === months,
-        );
-        return target ? target.sku : sku;
-      }),
-    );
+    setOverrideSkus(snapSkusToDuration(skus, products, months));
   };
 
   /* ─── Filters ─── */
@@ -190,11 +182,23 @@ export default function ComboBuilder({
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 md:px-6 lg:pb-24">
+      {/* ─── Page heading ─── */}
+      <h1 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
+        Build <span className="text-[#FF5722]">combo.</span>
+      </h1>
+      <p className="mt-4 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8]">
+        Stack any plans from the catalog — 8% off at two apps, 12% at three,
+        15% at four. The tray does the math.
+      </p>
+
       {/* ─── Preset strip ─── */}
+      <h2 className="mt-10 font-display text-xl font-semibold text-[#F8FAFC]">
+        Starter kits
+      </h2>
       <ComboPresets presets={presets} activeSkus={skus} onLoad={loadKit} />
 
       {/* ─── Tiered progress ─── */}
-      <div className="mt-8">
+      <div className="mt-10">
         <ComboProgress itemCount={selections.length} pricing={pricing} />
       </div>
 

@@ -43,9 +43,9 @@ export default function ComboPresets({
               </p>
             ) : null}
 
-            <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-semibold text-[#F8FAFC]">
               {preset.title}
-            </h3>
+            </h2>
             <p className="mt-2 font-mono text-[13px] leading-relaxed text-[#94A3B8]">
               {preset.blurb}
             </p>
