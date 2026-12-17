@@ -64,7 +64,7 @@ function SheetContent({
         data-side={side}
         className={cn(
           "fixed z-50 flex flex-col bg-[#0A0A0D] text-[#F8FAFC]",
-          "transition duration-200 ease-out",
+          "transition duration-150 ease-out",
           "data-open:animate-in data-open:fade-in-0",
           "data-closed:animate-out data-closed:fade-out-0",
           "data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-full data-[side=right]:border-l data-[side=right]:border-[#24242C] data-[side=right]:data-open:slide-in-from-right",

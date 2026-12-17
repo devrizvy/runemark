@@ -80,7 +80,7 @@ export default function HeroSection() {
         {/* Subtitle — quiet, so the particle title leads */}
         <p className="[text-wrap:pretty] max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
           Digital products, AI subscriptions, and global money exchange. Your
-          single stop for the digital world .
+          single stop for the digital world.
         </p>
 
         {/* CTA row — the hero's actions at full scale, arrows like the catalog */}

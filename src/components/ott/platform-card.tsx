@@ -36,7 +36,7 @@ export default function PlatformCard({
       {/* Top-edge brand hover line */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-x-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-120 group-hover:scale-x-100"
         style={{ backgroundColor: brandColor }}
       />
 

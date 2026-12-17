@@ -25,7 +25,7 @@ export default function MobileNav() {
         <button
           type="button"
           aria-label="Open navigation menu"
-          className="flex size-10 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#24242C] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] xl:hidden"
+          className="flex size-10 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 hover:border-[#24242C] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] xl:hidden"
         >
           <span aria-hidden="true" className="flex flex-col gap-[5px]">
             <span className="block h-px w-5 bg-current" />
@@ -54,7 +54,7 @@ export default function MobileNav() {
                       className={cn(
                         "flex items-center justify-between px-6 py-4",
                         "font-mono text-[14px] font-medium uppercase",
-                        "transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                        "transition-colors duration-150",
                         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                         isActive
                           ? "text-[#F8FAFC]"
@@ -78,7 +78,7 @@ export default function MobileNav() {
             <TrackOrderDialog>
               <button
                 type="button"
-                className="w-full border border-[#24242C] px-5 py-3 font-mono text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="w-full border border-[#24242C] px-5 py-3 font-mono text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 Track order
               </button>
@@ -86,7 +86,7 @@ export default function MobileNav() {
 
             <Link
               href="/ott"
-              className="w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 text-center font-mono text-[14px] font-medium uppercase text-[#0A0A0D] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 text-center font-mono text-[14px] font-medium uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Order now
             </Link>
