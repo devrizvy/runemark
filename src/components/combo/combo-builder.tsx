@@ -194,7 +194,7 @@ export default function ComboBuilder({
       <ComboPresets presets={presets} activeSkus={skus} onLoad={loadKit} />
 
       {/* ─── Tiered progress ─── */}
-      <div className="mt-10">
+      <div className="mt-8">
         <ComboProgress itemCount={selections.length} pricing={pricing} />
       </div>
 
@@ -214,7 +214,7 @@ export default function ComboBuilder({
       </div>
 
       {/* ─── Product grid + tray ─── */}
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_340px]">
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_340px]">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((product) => {
             const selectedVariant = selections.find(

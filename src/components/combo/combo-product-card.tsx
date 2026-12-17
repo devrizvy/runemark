@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { PublicProduct } from "@/types/catalog";
 import { PRODUCT_BRAND_COLORS } from "@/data/brand-colors";
 
-/* ─── Interactive combo product card ─── */
+/* ─── Interactive combo product card — compact, single-line variant rows ─── */
 
 function accessShort(value: string): string {
   return value.replace(/_/g, " ").toUpperCase();
@@ -31,14 +31,14 @@ export default function ComboProductCard({
   return (
     <article
       className={cn(
-        "@container relative flex flex-col bg-[#0A0A0D] p-4 transition-colors duration-150 hover:bg-[#141419] @[280px]:p-6",
+        "@container relative flex flex-col bg-[#0A0A0D] p-3 transition-colors duration-150 hover:bg-[#141419] @[280px]:p-4",
         isSelected ? "outline outline-1 outline-offset-[-1px]" : "",
       )}
       style={isSelected ? { outlineColor: brandColor } : undefined}
     >
       {isSelected ? (
         <p
-          className="absolute right-0 top-0 px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0A0A0D]"
+          className="absolute right-0 top-0 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[#0A0A0D]"
           style={{ backgroundColor: brandColor }}
         >
           IN COMBO
@@ -46,33 +46,33 @@ export default function ComboProductCard({
       ) : null}
 
       {/* Icon + name + category micro-label */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.iconUrl}
           alt=""
           loading="lazy"
-          className="h-10 w-10 shrink-0 object-contain @[280px]:h-12 @[280px]:w-12"
+          className="h-9 w-9 shrink-0 object-contain @[280px]:h-10 @[280px]:w-10"
         />
         <div className="min-w-0">
-          <h3 className="font-display text-lg font-semibold text-[#F8FAFC] @[280px]:text-xl">
+          <h3 className="truncate font-display text-base font-semibold text-[#F8FAFC] @[280px]:text-lg">
             {product.name}
           </h3>
-          <p className="font-mono text-[10px] uppercase text-[#3A3A46]">
+          <p className="font-mono text-[9px] uppercase tracking-wide text-[#3A3A46]">
             {categoryLabel}
           </p>
         </div>
       </div>
 
-      <p className="mt-2.5 text-[13px] leading-snug text-[#94A3B8] @[240px]:text-sm @[240px]:leading-relaxed">
+      <p className="mt-2 line-clamp-1 text-[13px] leading-snug text-[#94A3B8] @[280px]:text-sm">
         {product.tagline}
       </p>
 
-      {/* Variant chips — square, inline, one active per product */}
+      {/* Variant chips — single-line rows, price right, one active per product */}
       <div
         role="group"
         aria-label={`${product.name} plans`}
-        className="mt-4 flex flex-col gap-px border border-[#24242C] bg-[#24242C]"
+        className="mt-3 flex flex-col gap-px border border-[#24242C] bg-[#24242C]"
       >
         {product.variants.map((variant) => {
           const active = variant.sku === selectedSku;
@@ -88,7 +88,7 @@ export default function ComboProductCard({
               aria-pressed={active}
               onClick={() => onSelect(variant.sku)}
               className={cn(
-                "flex items-center justify-between gap-2 px-3 py-2 text-left font-mono text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
+                "flex h-9 items-center justify-between gap-2 px-2.5 text-left font-mono text-[11px] transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                 active
                   ? "bg-[#FF5722] font-bold text-[#0A0A0D]"
                   : variant.inStock
@@ -96,11 +96,11 @@ export default function ComboProductCard({
                     : "cursor-not-allowed bg-[#0A0A0D] text-[#3A3A46]",
               )}
             >
-              <span className="flex min-w-0 flex-col">
+              <span className="flex min-w-0 items-center gap-1.5">
                 <span className="truncate">{variant.label}</span>
                 <span
                   className={cn(
-                    "text-[10px] uppercase",
+                    "shrink-0 text-[9px] uppercase",
                     active
                       ? "text-[#0A0A0D]"
                       : variant.inStock
@@ -116,10 +116,10 @@ export default function ComboProductCard({
                 {variant.inStock ? (
                   <>
                     {variant.priceBdt.toLocaleString("en-IN")}{" "}
-                    <span className="text-[10px]">BDT</span>
+                    <span className="text-[9px]">BDT</span>
                   </>
                 ) : (
-                  <span className="text-[10px] uppercase">N/A</span>
+                  <span className="text-[9px] uppercase">N/A</span>
                 )}
               </span>
             </button>
@@ -132,7 +132,7 @@ export default function ComboProductCard({
         <button
           type="button"
           onClick={() => onSelect(selectedSku)}
-          className="mt-3 inline-flex min-h-[36px] items-center justify-center border border-[#24242C] px-3 font-mono text-xs uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="mt-2 inline-flex h-8 items-center justify-center border border-[#24242C] px-3 font-mono text-[10px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           REMOVE FROM COMBO
         </button>
