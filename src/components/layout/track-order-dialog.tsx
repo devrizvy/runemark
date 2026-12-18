@@ -52,13 +52,13 @@ export default function TrackOrderDialog({
             placeholder="Order ID"
             value={orderId}
             onChange={(event) => setOrderId(event.target.value)}
-            className="w-full border border-[#24242C] bg-[#0A0A0D] px-3 py-2.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
+            className="w-full border border-[#24242C] bg-[#0A0A0D] px-3 py-2.5 font-chrome text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
           />
 
           <DialogFooter>
             <button
               type="submit"
-              className="w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 font-mono text-[14px] font-medium uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 font-chrome text-[14px] font-medium uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Track order
             </button>

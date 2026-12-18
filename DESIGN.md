@@ -46,15 +46,16 @@ Rules:
 | --- | --- | --- |
 | Display / wordmark / dialog headings | Clash Display | `font-semibold` |
 | Body / inputs | Inter | default |
-| Nav links, buttons, badges, toggles | OpenMono | `text-xs font-medium uppercase` |
+| Interface chrome (nav, buttons, badges, meta, prices) | Inter via `font-chrome` | `uppercase`, weights 400–700, `tabular-nums` for prices |
 
 Rules:
 
-- Mono is for **interface chrome** (nav, buttons, badges, meta), never body copy.
-- OpenMono is self-hosted from `public/fonts/openmono/` (OFL 1.1), subset to Latin,
-  currency, and arrows; `--font-mono` in `globals.css` is the only family source.
-- Uppercase + mono applies only to chrome, never to headings. Letter-spacing
-  stays at the font's default; no `tracking-*` utilities.
+- `font-chrome` is for **interface chrome** (nav, buttons, badges, meta, prices), never body copy.
+- Chrome is Inter — the same `--font-inter` next/font instance as the body — with
+  `letter-spacing: 0.03em` built into the `font-chrome` utility (uppercase
+  micro-labels need the tracking mono's uniform widths never required).
+  The mono family was removed by decision; no `ui-monospace` fallback.
+- Uppercase chrome never touches headings.
 - Wordmark is the only Clash Display element in the navbar; it sets the scale for
   dialog headings. Clash Display is self-hosted from `public/fonts/clash-display/`.
 

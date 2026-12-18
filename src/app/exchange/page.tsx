@@ -50,7 +50,7 @@ export default function ExchangePage() {
 
             {/* Copy + money cat */}
             <div className="flex flex-col items-start gap-8 lg:order-1">
-              <p className="[text-wrap:pretty] max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+              <p className="[text-wrap:pretty] max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
                 Send INR from anywhere and receive BDT at the live rate above.
                 No hidden spread, and the rate locks in the moment your order
                 is confirmed.
@@ -83,14 +83,14 @@ export default function ExchangePage() {
                 key={title}
                 className="flex min-h-[200px] flex-col justify-between bg-[#0A0A0D] p-6"
               >
-                <span className="font-mono text-[14px] text-[#FF5722]">
+                <span className="font-chrome text-[14px] text-[#FF5722]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
                     {title}
                   </h3>
-                  <p className="mt-3 font-mono text-[14px] leading-relaxed text-[#94A3B8]">
+                  <p className="mt-3 font-chrome text-[14px] leading-relaxed text-[#94A3B8]">
                     {body}
                   </p>
                 </div>
@@ -100,13 +100,13 @@ export default function ExchangePage() {
 
           {/* Action band */}
           <div className="mt-px flex flex-col items-center justify-between gap-6 border border-[#24242C] bg-[#0A0A0D] p-8 md:flex-row">
-            <p className="max-w-md text-center font-mono text-[14px] leading-relaxed text-[#94A3B8] md:text-left">
+            <p className="max-w-md text-center font-chrome text-[14px] leading-relaxed text-[#94A3B8] md:text-left">
               Pick the plan you want funded: we settle the INR to BDT side at the
               locked rate when you confirm.
             </p>
             <Link
               href="/ott"
-              className="inline-flex h-12 shrink-0 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-12 shrink-0 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Browse the OTT Vault
             </Link>

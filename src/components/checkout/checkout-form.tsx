@@ -79,7 +79,7 @@ export default function CheckoutForm({
     return (
       <section className="border-b border-[#24242C]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-          <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
+          <p className="font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
             CHECKOUT
           </p>
           <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
@@ -91,7 +91,7 @@ export default function CheckoutForm({
           </p>
           <Link
             href="/#catalog"
-            className="mt-10 inline-flex h-12 items-center border border-[#3A3A46] px-7 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="mt-10 inline-flex h-12 items-center border border-[#3A3A46] px-7 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             BROWSE CATALOG
           </Link>
@@ -150,7 +150,7 @@ export default function CheckoutForm({
     <section className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
         {/* Section Header */}
-        <p className="font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
+        <p className="font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
           CHECKOUT
         </p>
         <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
@@ -161,14 +161,14 @@ export default function CheckoutForm({
           /* ─── Confirmation ─── */
           <div className="mt-12 max-w-xl border border-[#24242C]">
             <div className="border-b border-[#24242C] px-6 py-5">
-              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+              <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                 ORDER RECORDED
               </p>
-              <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-[#FF5722]">
+              <p className="mt-2 font-chrome text-xl font-semibold tabular-nums text-[#FF5722]">
                 {reference}
               </p>
             </div>
-            <dl className="font-mono text-[14px]">
+            <dl className="font-chrome text-[14px]">
               {confirmationRows.map(([term, value]) => (
                 <div
                   key={term}
@@ -198,7 +198,7 @@ export default function CheckoutForm({
               </p>
               <Link
                 href="/#catalog"
-                className="mt-5 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="mt-5 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BACK TO CATALOG
               </Link>
@@ -210,11 +210,11 @@ export default function CheckoutForm({
             {/* Order summary */}
             <div className="flex flex-col bg-[#0A0A0D]">
               <div className="border-b border-[#24242C] px-6 py-5">
-                <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+                <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                   ORDER SUMMARY
                 </p>
               </div>
-              <dl className="font-mono text-[14px]">
+              <dl className="font-chrome text-[14px]">
                 {summaryRows.map(([term, value]) => (
                   <div
                     key={term}
@@ -234,7 +234,7 @@ export default function CheckoutForm({
                     {combo!.items.map(({ product, variant }, i) => (
                       <li
                         key={variant.sku}
-                        className="flex items-baseline justify-between gap-3 font-mono text-[14px]"
+                        className="flex items-baseline justify-between gap-3 font-chrome text-[14px]"
                       >
                         <span className="min-w-0">
                           <span className="text-[#FF5722]">
@@ -254,7 +254,7 @@ export default function CheckoutForm({
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 flex flex-col gap-2 border-t border-[#24242C] pt-4 font-mono text-[14px]">
+                  <div className="mt-5 flex flex-col gap-2 border-t border-[#24242C] pt-4 font-chrome text-[14px]">
                     <div className="flex justify-between">
                       <span className="uppercase text-[#94A3B8]">Subtotal</span>
                       <span
@@ -292,10 +292,10 @@ export default function CheckoutForm({
                 </div>
               ) : (
                 <div className="mt-auto px-6 py-5">
-                  <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+                  <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                     TOTAL · BDT
                   </p>
-                  <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-[#F8FAFC]">
+                  <p className="mt-2 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC]">
                     {formatBdt(variant!.priceBdt)}
                   </p>
                 </div>
@@ -313,7 +313,7 @@ export default function CheckoutForm({
                   <div key={id}>
                     <label
                       htmlFor={id}
-                      className="font-mono text-[14px] uppercase text-[#94A3B8]"
+                      className="font-chrome text-[14px] uppercase text-[#94A3B8]"
                     >
                       {label}
                     </label>
@@ -340,7 +340,7 @@ export default function CheckoutForm({
                     {errors[id] ? (
                       <p
                         id={`${id}-error`}
-                        className="mt-1.5 font-mono text-[14px] uppercase text-[#FF5722]"
+                        className="mt-1.5 font-chrome text-[14px] uppercase text-[#FF5722]"
                       >
                         {errors[id]}
                       </p>
@@ -351,7 +351,7 @@ export default function CheckoutForm({
                 <div>
                   <label
                     htmlFor="notes"
-                    className="font-mono text-[14px] uppercase text-[#94A3B8]"
+                    className="font-chrome text-[14px] uppercase text-[#94A3B8]"
                   >
                     Notes (optional)
                   </label>
@@ -370,7 +370,7 @@ export default function CheckoutForm({
 
                 <button
                   type="submit"
-                  className="mt-1 inline-flex h-12 w-full items-center justify-center bg-[#FF5722] font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  className="mt-1 inline-flex h-12 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
                   PLACE ORDER
                 </button>

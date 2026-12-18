@@ -63,7 +63,7 @@ export function TrayContent({
     <div className="flex flex-col">
       {/* Numbered item list */}
       {selections.length === 0 ? (
-        <p className="px-6 py-8 text-center font-mono text-[14px] uppercase text-[#3A3A46]">
+        <p className="px-6 py-8 text-center font-chrome text-[14px] uppercase text-[#3A3A46]">
           No apps in the combo yet.
         </p>
       ) : (
@@ -73,21 +73,21 @@ export function TrayContent({
               key={variant.sku}
               className="flex items-center gap-3 border-b border-[#24242C] px-5 py-3"
             >
-              <span className="font-mono text-[13px] text-[#FF5722]">
+              <span className="font-chrome text-[13px] text-[#FF5722]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-mono text-[14px] text-[#F8FAFC]">
+                <p className="truncate font-chrome text-[14px] text-[#F8FAFC]">
                   {product.name}
                 </p>
-                <p className="truncate font-mono text-[11px] uppercase text-[#94A3B8]">
+                <p className="truncate font-chrome text-[11px] uppercase text-[#94A3B8]">
                   {variant.label} ·{" "}
                   <span className="border border-[#24242C] px-1">
                     {billingBadge(variant.billingType)}
                   </span>
                 </p>
               </div>
-              <p className="shrink-0 font-mono text-[14px] tabular-nums text-[#F8FAFC]">
+              <p className="shrink-0 font-chrome text-[14px] tabular-nums text-[#F8FAFC]">
                 {variant.priceBdt.toLocaleString("en-IN")}{" "}
                 <span className="text-[11px] text-[#94A3B8]">BDT</span>
               </p>
@@ -95,7 +95,7 @@ export function TrayContent({
                 type="button"
                 onClick={() => onRemove(variant.sku)}
                 aria-label={`Remove ${product.name} from combo`}
-                className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center border border-transparent font-mono text-[16px] text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center border border-transparent font-chrome text-[16px] text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 ✕
               </button>
@@ -106,7 +106,7 @@ export function TrayContent({
 
       {/* Split billing summary */}
       {selections.length > 0 ? (
-        <dl className="flex flex-col gap-1 px-5 py-4 font-mono text-[13px]">
+        <dl className="flex flex-col gap-1 px-5 py-4 font-chrome text-[13px]">
           {pricing.subscriptionSubtotalBdt > 0 ? (
             <div className="flex justify-between">
               <dt className="uppercase text-[#94A3B8]">Subscriptions</dt>
@@ -130,17 +130,17 @@ export function TrayContent({
       {suggestion ? (
         <div className="mx-5 mb-4 flex items-center justify-between gap-3 border border-dashed border-[#3A3A46] px-4 py-3">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase text-[#3A3A46]">
+            <p className="font-chrome text-[10px] uppercase text-[#3A3A46]">
               PAIRS WELL
             </p>
-            <p className="truncate font-mono text-[14px] text-[#F8FAFC]">
+            <p className="truncate font-chrome text-[14px] text-[#F8FAFC]">
               {suggestion.product.name}
             </p>
           </div>
           <button
             type="button"
             onClick={onAddSuggestion}
-            className="shrink-0 border border-[#3A3A46] px-3 py-2 font-mono text-xs font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-xs font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             + ADD
           </button>
@@ -148,7 +148,7 @@ export function TrayContent({
       ) : null}
 
       {/* Live math */}
-      <dl className="flex flex-col gap-2 border-t border-[#24242C] px-5 py-4 font-mono text-[14px]">
+      <dl className="flex flex-col gap-2 border-t border-[#24242C] px-5 py-4 font-chrome text-[14px]">
         <div className="flex justify-between">
           <dt className="uppercase text-[#94A3B8]">Subtotal</dt>
           <dd
@@ -186,7 +186,7 @@ export function TrayContent({
           onClick={copyLink}
           disabled={selections.length === 0}
           className={cn(
-            "flex-1 bg-[#0A0A0D] px-3 py-3 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
+            "flex-1 bg-[#0A0A0D] px-3 py-3 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
             selections.length === 0
               ? "cursor-not-allowed text-[#3A3A46]"
               : "text-[#94A3B8] hover:text-[#F8FAFC]",
@@ -199,7 +199,7 @@ export function TrayContent({
           onClick={onClear}
           disabled={selections.length === 0}
           className={cn(
-            "flex-1 bg-[#0A0A0D] px-3 py-3 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
+            "flex-1 bg-[#0A0A0D] px-3 py-3 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
             selections.length === 0
               ? "cursor-not-allowed text-[#3A3A46]"
               : "text-[#94A3B8] hover:text-[#FF5722]",
@@ -216,11 +216,11 @@ export function TrayContent({
             <button
               type="button"
               disabled
-              className="flex h-12 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-mono text-[14px] font-bold uppercase text-[#3A3A46]"
+              className="flex h-12 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-chrome text-[14px] font-bold uppercase text-[#3A3A46]"
             >
               PROCEED TO CHECKOUT
             </button>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase text-[#3A3A46]">
+            <p className="mt-3 text-center font-chrome text-[10px] uppercase text-[#3A3A46]">
               ADD 2 APPS TO UNLOCK 8% OFF
             </p>
           </>
@@ -230,14 +230,14 @@ export function TrayContent({
               href={`/checkout?combo=${selections
                 .map((s) => s.variant.sku)
                 .join(",")}`}
-              className="flex h-12 w-full items-center justify-center bg-[#FF5722] font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="flex h-12 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               {selections.length === 1
                 ? "CHECKOUT SINGLE ITEM"
                 : "PROCEED TO CHECKOUT"}
             </Link>
             {selections.length === 1 ? (
-              <p className="mt-3 text-center font-mono text-[10px] uppercase text-[#3A3A46]">
+              <p className="mt-3 text-center font-chrome text-[10px] uppercase text-[#3A3A46]">
                 ADD 1 MORE APP TO UNLOCK 8% OFF
               </p>
             ) : null}
@@ -266,14 +266,14 @@ export function ComboSummaryBar({
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 md:px-6">
-        <p className="hidden shrink-0 font-mono text-[13px] uppercase text-[#94A3B8] xl:block">
+        <p className="hidden shrink-0 font-chrome text-[13px] uppercase text-[#94A3B8] xl:block">
           Your combo
         </p>
 
         {/* Item pills */}
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {selections.length === 0 ? (
-            <p className="font-mono text-[13px] uppercase text-[#3A3A46]">
+            <p className="font-chrome text-[13px] uppercase text-[#3A3A46]">
               No apps yet — pick 2+ to unlock a discount.
             </p>
           ) : (
@@ -282,17 +282,17 @@ export function ComboSummaryBar({
                 key={variant.sku}
                 className="flex shrink-0 items-center gap-2 border border-[#24242C] bg-[#141419] pl-3 pr-1.5 py-1.5"
               >
-                <span className="max-w-40 truncate font-mono text-[13px] text-[#F8FAFC]">
+                <span className="max-w-40 truncate font-chrome text-[13px] text-[#F8FAFC]">
                   {product.name}
                 </span>
-                <span className="font-mono text-[12px] tabular-nums text-[#94A3B8]">
+                <span className="font-chrome text-[12px] tabular-nums text-[#94A3B8]">
                   {variant.priceBdt.toLocaleString("en-IN")}
                 </span>
                 <button
                   type="button"
                   onClick={() => props.onRemove(variant.sku)}
                   aria-label={`Remove ${product.name} from combo`}
-                  className="flex h-8 w-8 items-center justify-center font-mono text-[13px] text-[#94A3B8] transition-colors duration-150 hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  className="flex h-8 w-8 items-center justify-center font-chrome text-[13px] text-[#94A3B8] transition-colors duration-150 hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
                   ✕
                 </button>
@@ -303,13 +303,13 @@ export function ComboSummaryBar({
 
         {/* Discount badge */}
         {discounted ? (
-          <span className="shrink-0 bg-[#FF5722] px-2 py-1 font-mono text-[12px] font-bold uppercase text-[#0A0A0D]">
+          <span className="shrink-0 bg-[#FF5722] px-2 py-1 font-chrome text-[12px] font-bold uppercase text-[#0A0A0D]">
             −{pricing.discountPercent}%
           </span>
         ) : null}
 
         {/* Total */}
-        <p className="shrink-0 font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
+        <p className="shrink-0 font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]">
           {pricing.totalBdt.toLocaleString("en-IN")}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
@@ -319,7 +319,7 @@ export function ComboSummaryBar({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="shrink-0 border border-[#3A3A46] px-3 py-2 font-mono text-[12px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-[12px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           {open ? "CLOSE BREAKDOWN" : "VIEW BREAKDOWN"}
         </button>
@@ -329,7 +329,7 @@ export function ComboSummaryBar({
           <button
             type="button"
             disabled
-            className="shrink-0 cursor-not-allowed border border-[#24242C] px-4 py-2 font-mono text-[12px] font-bold uppercase text-[#3A3A46]"
+            className="shrink-0 cursor-not-allowed border border-[#24242C] px-4 py-2 font-chrome text-[12px] font-bold uppercase text-[#3A3A46]"
           >
             PROCEED TO CHECKOUT
           </button>
@@ -338,7 +338,7 @@ export function ComboSummaryBar({
             href={`/checkout?combo=${selections
               .map((s) => s.variant.sku)
               .join(",")}`}
-            className="shrink-0 bg-[#FF5722] px-4 py-2 font-mono text-[12px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="shrink-0 bg-[#FF5722] px-4 py-2 font-chrome text-[12px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             {selections.length === 1
               ? "CHECKOUT SINGLE ITEM"
@@ -368,7 +368,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#24242C] bg-[#0A0A0D]/95 backdrop-blur-sm">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
-        <div className="font-mono text-[14px] text-[#F8FAFC]">
+        <div className="font-chrome text-[14px] text-[#F8FAFC]">
           <span className="font-bold">{selections.length}</span>
           <span className="text-[#94A3B8]"> APPS</span>
           {pricing.discountPercent > 0 ? (
@@ -377,7 +377,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
             </span>
           ) : null}
         </div>
-        <p className="font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
+        <p className="font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]">
           {pricing.totalBdt.toLocaleString("en-IN")}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
@@ -385,7 +385,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
           <SheetTrigger asChild>
             <button
               type="button"
-              className="inline-flex h-11 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-4 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-4 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               VIEW COMBO
             </button>
@@ -396,7 +396,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
             className="h-[82dvh] max-h-[82dvh] p-0"
           >
             <SheetHeader className="border-b border-[#24242C] px-5 py-4">
-              <SheetTitle className="font-mono text-[14px] uppercase">
+              <SheetTitle className="font-chrome text-[14px] uppercase">
                 YOUR COMBO
               </SheetTitle>
             </SheetHeader>

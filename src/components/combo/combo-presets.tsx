@@ -38,7 +38,7 @@ export default function ComboPresets({
             )}
           >
             {isActive ? (
-              <p className="absolute right-0 top-0 bg-[#FF5722] px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0A0A0D]">
+              <p className="absolute right-0 top-0 bg-[#FF5722] px-2 py-1 font-chrome text-[10px] font-bold uppercase text-[#0A0A0D]">
                 IN BUILDER
               </p>
             ) : null}
@@ -46,14 +46,14 @@ export default function ComboPresets({
             <h2 className="font-display text-xl font-semibold text-[#F8FAFC]">
               {preset.title}
             </h2>
-            <p className="mt-2 font-mono text-[13px] leading-relaxed text-[#94A3B8]">
+            <p className="mt-2 font-chrome text-[13px] leading-relaxed text-[#94A3B8]">
               {preset.blurb}
             </p>
-            <p className="mt-4 font-mono text-[13px] text-[#F8FAFC]">
+            <p className="mt-4 font-chrome text-[13px] text-[#F8FAFC]">
               {items.map((i) => i.product.name).join(" + ")}
             </p>
 
-            <div className="mt-4 font-mono text-[14px] tabular-nums">
+            <div className="mt-4 font-chrome text-[14px] tabular-nums">
               {discountPercent > 0 ? (
                 <>
                   <span className="text-[#94A3B8] line-through">
@@ -76,7 +76,7 @@ export default function ComboPresets({
               disabled={items.length === 0}
               onClick={() => onLoad(items.map((i) => i.variant.sku))}
               className={cn(
-                "mt-5 inline-flex h-10 items-center justify-center border px-5 font-mono text-[14px] font-bold uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+                "mt-5 inline-flex h-10 items-center justify-center border px-5 font-chrome text-[14px] font-bold uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                 items.length === 0
                   ? "cursor-not-allowed border-[#24242C] text-[#3A3A46]"
                   : isActive

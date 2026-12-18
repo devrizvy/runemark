@@ -49,13 +49,13 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
             <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
               Wanna <span className="text-[#FF5722]">swap cash?</span>
             </h2>
-            <p className="[text-wrap:pretty] mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+            <p className="[text-wrap:pretty] mt-5 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
               Send INR, receive BDT at the live rate. No hidden spread, and
               the rate locks in the moment your order is confirmed.
             </p>
             <Link
               href="/exchange"
-              className="mt-8 inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="mt-8 inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Check rates
             </Link>
@@ -67,10 +67,10 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
           {/* ─── Rate block ─── */}
           <div className="flex flex-col justify-between gap-8 bg-[#0A0A0D] p-6 md:p-8">
             <div>
-              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+              <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                 CURRENT RATE · {rateDate}
               </p>
-              <p className="mt-3 font-mono text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tabular-nums text-[#F8FAFC] md:text-5xl">
+              <p className="mt-3 font-chrome text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tabular-nums text-[#F8FAFC] md:text-5xl">
                 ₹1 <span className="text-[#FF5722]">=</span> ৳{rate.toFixed(4)}
               </p>
             </div>
@@ -83,14 +83,14 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
 
           {/* ─── Conversion table ─── */}
           <div className="bg-[#0A0A0D]">
-            <div className="grid grid-cols-2 divide-x divide-[#24242C] border-b border-[#24242C] font-mono text-[14px] uppercase text-[#94A3B8]">
+            <div className="grid grid-cols-2 divide-x divide-[#24242C] border-b border-[#24242C] font-chrome text-[14px] uppercase text-[#94A3B8]">
               <span className="px-6 py-3">YOU SEND</span>
               <span className="px-6 py-3">YOU RECEIVE</span>
             </div>
             {SAMPLE_AMOUNTS.map((amount) => (
               <div
                 key={amount}
-                className="grid grid-cols-2 divide-x divide-[#24242C] border-b border-[#24242C] font-mono text-base tabular-nums last:border-b-0"
+                className="grid grid-cols-2 divide-x divide-[#24242C] border-b border-[#24242C] font-chrome text-base tabular-nums last:border-b-0"
               >
                 <span className="px-6 py-4 text-[#F8FAFC]">{formatInr(amount)}</span>
                 <span className="px-6 py-4 text-[#F8FAFC]">

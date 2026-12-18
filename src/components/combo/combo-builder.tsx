@@ -200,7 +200,7 @@ export default function ComboBuilder({
         <h1 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
           Build <span className="text-[#FF5722]">combo.</span>
         </h1>
-        <p className="mt-4 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8]">
+        <p className="mt-4 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8]">
           Stack any plans from the catalog — 8% off at two apps, 12% at three,
           15% at four. The summary does the math.
         </p>
@@ -248,7 +248,7 @@ export default function ComboBuilder({
             );
           })}
           {filtered.length === 0 ? (
-            <p className="col-span-full py-12 text-center font-mono text-[14px] uppercase text-[#3A3A46]">
+            <p className="col-span-full py-12 text-center font-chrome text-[14px] uppercase text-[#3A3A46]">
               No products match the filters.
             </p>
           ) : null}

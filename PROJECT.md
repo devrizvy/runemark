@@ -117,7 +117,7 @@ src/
 > - Homepage sections: `#hero → #showcase → #catalog → #exchange → #tech → #footer`
 > - Catalog cards show **FROM ৳<cheapest>**; every plan + price lives in the card's details dialog; direct `ORDER →` buys the cheapest plan
 > - Catalog toolbar: search by platform name + ★ BEST SELLING tag (`bestSelling` flag in the JSON) + category tabs
-> - Fonts: **Clash Display** (display), **Inter** (body), **OpenMono** (mono chrome) — all self-hosted in `public/fonts/`
+> - Fonts: **Clash Display** (display, self-hosted), **Inter** (body + chrome via `font-chrome`) — mono family removed by decision
 > - Palette: canvas `#0A0A0D` · surface `#141419` · hairline `#24242C` · text `#F8FAFC` / `#94A3B8` · accent `#FF5722`
 > - Logos: local files in `public/prod_logos/` — never remote icon hosts
 

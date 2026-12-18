@@ -46,7 +46,7 @@ export default async function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="py-2 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="py-2 font-chrome text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 {label}
               </Link>
@@ -56,7 +56,7 @@ export default async function Footer() {
 
         {/* Bottom rule */}
         <div className="mt-12 border-t border-[#24242C] pt-6">
-          <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+          <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
             © {year} Runemark · Dhaka · All rights
             reserved
           </p>

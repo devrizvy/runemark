@@ -66,7 +66,7 @@ export default function OttCatalogSection({
           Twenty-two platforms.{" "}
           <span className="text-[#FF5722]">Instant access.</span>
         </h2>
-        <p className="mt-4 font-mono text-[14px] uppercase text-[#94A3B8]">
+        <p className="mt-4 font-chrome text-[14px] uppercase text-[#94A3B8]">
           {products.filter((p) => p.isActive).length} platforms ·{" "}
           {products.reduce(
             (n, p) => n + (p.isActive ? p.variants.length : 0),
@@ -86,14 +86,14 @@ export default function OttCatalogSection({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="SEARCH PLATFORM…"
                 aria-label="Search platforms"
-                className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-mono text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
+                className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-chrome text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
               />
             </div>
             <button
               type="button"
               aria-pressed={bestOnly}
               onClick={() => setBestOnly((v) => !v)}
-              className={`h-11 shrink-0 border px-4 font-mono text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`h-11 shrink-0 border px-4 font-chrome text-[14px] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 bestOnly
                   ? "border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -115,7 +115,7 @@ export default function OttCatalogSection({
               role="tab"
               aria-selected={activeCategoryId === "all"}
               onClick={() => setActiveCategoryId("all")}
-              className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+              className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                 activeCategoryId === "all"
                   ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -133,7 +133,7 @@ export default function OttCatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
-                  className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+                  className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                     isActive
                       ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                       : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -156,7 +156,7 @@ export default function OttCatalogSection({
 
           {filtered.length === 0 && (
             <div className="flex flex-col items-center justify-center bg-[#0A0A0D] p-10 text-center lg:col-span-3">
-              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+              <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                 No platforms match “{query}”.
               </p>
               <button
@@ -166,7 +166,7 @@ export default function OttCatalogSection({
                   setBestOnly(false);
                   setActiveCategoryId("all");
                 }}
-                className="mt-4 h-10 border border-[#3A3A46] px-5 font-mono text-[14px] uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="mt-4 h-10 border border-[#3A3A46] px-5 font-chrome text-[14px] uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 CLEAR FILTERS
               </button>
@@ -176,14 +176,14 @@ export default function OttCatalogSection({
           {/* Full-width closing band — clean at 1, 2 and 3 columns alike */}
           {filtered.length > 0 && (
             <div className="col-span-full flex flex-col items-center justify-center gap-1 bg-[#0A0A0D] px-6 py-12 text-center">
-              <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+              <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
                 Need a custom combo
                 <br />
                 or bulk order?
               </p>
               <Link
                 href="/combo"
-                className="mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BUILD COMBO
               </Link>

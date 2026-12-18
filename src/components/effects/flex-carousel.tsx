@@ -634,7 +634,7 @@ export default function FlexCarousel({
                     </p>
                   )}
                   {item.subtitle && (
-                    <p className="mt-0.5 font-mono text-[14px] uppercase text-[#94A3B8]">
+                    <p className="mt-0.5 font-chrome text-[14px] uppercase text-[#94A3B8]">
                       {item.subtitle}
                     </p>
                   )}

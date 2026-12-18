@@ -37,7 +37,7 @@ export default function ShowcaseCarouselSection() {
             Built for <span className="text-[#FF5722]">creators</span>, streamers
             &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>
-          <p className="[text-wrap:pretty] mt-5 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+          <p className="[text-wrap:pretty] mt-5 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
             Premium OTT subscriptions, creative software and upcoming gadgets,
             priced in BDT, funded through a live INR to BDT exchange with no hidden
             spread. Order on-site, get instant delivery, backed by a full-term
@@ -48,19 +48,19 @@ export default function ShowcaseCarouselSection() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/ott"
-              className="inline-flex h-11 items-center gap-2 bg-[#FF5722] px-6 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 items-center gap-2 bg-[#FF5722] px-6 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Explore OTT Vault
             </Link>
             <Link
               href="/tech"
-              className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-6 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-6 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Explore Gadgets
             </Link>
             <Link
               href="/exchange"
-              className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-6 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-6 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Exchange Money
             </Link>

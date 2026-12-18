@@ -39,7 +39,7 @@ export default function ComboProgress({
               key={segment.id}
               aria-current={reached ? "step" : undefined}
               className={cn(
-                "flex flex-col gap-0.5 px-2 py-2 text-center font-mono text-[11px] uppercase leading-tight sm:text-xs",
+                "flex flex-col gap-0.5 px-2 py-2 text-center font-chrome text-[11px] uppercase leading-tight sm:text-xs",
                 reached
                   ? "bg-[#FF5722] font-bold text-[#0A0A0D]"
                   : "border border-[#24242C] text-[#3A3A46]",
@@ -51,7 +51,7 @@ export default function ComboProgress({
           );
         })}
       </div>
-      <p className="mt-3 font-mono text-[14px] uppercase text-[#94A3B8]">
+      <p className="mt-3 font-chrome text-[14px] uppercase text-[#94A3B8]">
         {statusLine(itemCount, pricing)}
       </p>
     </div>

@@ -42,7 +42,7 @@ Dark editorial storefront selling OTT subscriptions, INR→BDT exchange, and upc
 ## UI rules that are easy to break
 
 - Follow `DESIGN.md`: square corners, no shadows, no gradients on surfaces, 1px `#24242C` hairlines, sparse `#FF5722` accent, and only color/background transitions (GSAP effects are the exception).
-- Use the font utilities from `globals.css`: `font-display` (Clash Display), `font-inter` (body), `font-mono` (OpenMono chrome, self-hosted subset in `public/fonts/openmono/`).
+- Use the font utilities from `globals.css`: `font-display` (Clash Display), `font-inter` (body), `font-chrome` (Inter chrome — the mono family was removed by decision).
 - Platform icons use a plain `<img>` with an `onError` brand-color fallback, not `next/image`.
 
 <!-- BEGIN:nextjs-agent-feedback -->

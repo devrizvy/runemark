@@ -60,7 +60,7 @@ export default async function ProductDetailsPage({
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6">
         <Link
           href="/#catalog"
-          className="inline-block py-2 font-mono text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="inline-block py-2 font-chrome text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           Back to catalog
         </Link>
@@ -80,7 +80,7 @@ export default async function ProductDetailsPage({
             {product.name}
           </h1>
         </div>
-        <p className="mt-3 font-mono text-[14px] uppercase text-[#94A3B8]" data-reveal>
+        <p className="mt-3 font-chrome text-[14px] uppercase text-[#94A3B8]" data-reveal>
           {accessLabel} · {product.variants.length} PLANS
         </p>
 
@@ -89,7 +89,7 @@ export default async function ProductDetailsPage({
           {/* Left: features & description */}
           <div data-reveal>
             {features.length > 0 && (
-              <ul className="border border-[#24242C] font-mono text-[14px] text-[#94A3B8]">
+              <ul className="border border-[#24242C] font-chrome text-[14px] text-[#94A3B8]">
                 {features.map((feature, i) => (
                   <li
                     key={`${feature}-${i}`}
@@ -112,7 +112,7 @@ export default async function ProductDetailsPage({
 
           {/* Right: every plan, number first then BDT */}
           <div data-reveal>
-            <p className="font-mono text-[14px] uppercase text-[#94A3B8]">
+            <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
               CHOOSE YOUR PLAN
             </p>
             <ul
@@ -125,7 +125,7 @@ export default async function ProductDetailsPage({
                   className="group flex flex-wrap items-center justify-between gap-3 border-b border-[#24242C] bg-[#0A0A0D] px-5 py-4 transition-colors duration-150 last:border-b-0 hover:bg-[#141419]"
                 >
                   <div className="min-w-0">
-                    <p className="font-mono text-[14px] text-[#F8FAFC]">
+                    <p className="font-chrome text-[14px] text-[#F8FAFC]">
                       {variant.label}
                       {!variant.inStock && (
                         <span className="ml-2 uppercase text-[#FF5722]">
@@ -135,7 +135,7 @@ export default async function ProductDetailsPage({
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-4">
-                    <p className="font-mono text-xl font-semibold tabular-nums text-[#F8FAFC]">
+                    <p className="font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC]">
                       {variant.priceBdt.toLocaleString("en-IN")}{" "}
                       <span className="text-[14px] font-medium text-[#94A3B8]">
                         BDT
@@ -144,7 +144,7 @@ export default async function ProductDetailsPage({
                     {variant.inStock && (
                       <Link
                         href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-                        className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:border-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                        className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:border-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                       >
                         Order
                       </Link>

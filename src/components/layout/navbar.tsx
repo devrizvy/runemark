@@ -49,7 +49,7 @@ export default function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "group relative flex h-full items-center gap-1.5",
-                  "font-mono text-[14px] font-medium uppercase",
+                  "font-chrome text-[14px] font-medium uppercase",
                   "transition-colors duration-150",
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                   isActive
@@ -86,7 +86,7 @@ export default function Navbar() {
             <TrackOrderDialog>
               <button
                 type="button"
-                className="border border-[#24242C] px-5 py-2.5 font-mono text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="border border-[#24242C] px-5 py-2.5 font-chrome text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 Track order
               </button>
@@ -95,7 +95,7 @@ export default function Navbar() {
 
           <Link
             href="/ott"
-            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
+            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
           >
             Order now
           </Link>

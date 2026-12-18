@@ -51,7 +51,7 @@ export default function HeroSection() {
       {/* The alpha-transparent logos carry no blend modes — z-index is safe here. */}
       <div className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-4 py-20 text-center md:px-6">
         {/* Editorial kicker */}
-        {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-mono text-[14px] font-medium uppercase text-[#94A3B8]">
+        {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">00/</span> OTT VAULT · FX EXCHANGE
           · TECH
         </div>*/}
@@ -78,7 +78,7 @@ export default function HeroSection() {
           </span>
         </Link>
         {/* Subtitle — quiet, so the particle title leads */}
-        <p className="[text-wrap:pretty] max-w-md font-mono text-sm leading-relaxed text-[#94A3B8] md:text-base">
+        <p className="[text-wrap:pretty] max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
           Digital products, AI subscriptions, and global money exchange. Your
           single stop for the digital world.
         </p>
@@ -87,20 +87,20 @@ export default function HeroSection() {
         <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/ott"
-            className="inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-mono text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
+            className="inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
           >
             Explore OTT Vault
           </Link>
           <Link
             href="/exchange"
-            className="inline-flex h-12 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-7 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D]"
+            className="inline-flex h-12 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-7 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D]"
           >
             Money Exchange
           </Link>
         </div>
 
         {/* Spec tags — moved up from the old bottom bar */}
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[10px] underline uppercase text-[#94A3B8]">
+        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-chrome text-[10px] underline uppercase text-[#94A3B8]">
           {SPECS.map((spec) => {
             const [, label] = spec.split(" / ");
             return <span key={spec}># {label}</span>;

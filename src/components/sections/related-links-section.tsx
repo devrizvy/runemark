@@ -36,11 +36,11 @@ export default function RelatedLinksSection() {
                 <p className="font-display text-xl font-semibold text-[#F8FAFC]">
                   {title}
                 </p>
-                <p className="mt-3 font-mono text-[14px] leading-relaxed text-[#94A3B8]">
+                <p className="mt-3 font-chrome text-[14px] leading-relaxed text-[#94A3B8]">
                   {body}
                 </p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 self-start font-mono text-[14px] font-bold uppercase text-[#F8FAFC]">
+              <span className="mt-6 inline-flex items-center gap-2 self-start font-chrome text-[14px] font-bold uppercase text-[#F8FAFC]">
                 Open{" "}
                 <span
                   aria-hidden="true"

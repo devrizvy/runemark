@@ -46,7 +46,7 @@ export default function PlatformCard({
           // Icon missing — fall back to the brand initial in a hairline frame.
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#24242C] font-mono text-base font-bold @[240px]:h-12 @[240px]:w-12 @[240px]:text-lg"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#24242C] font-chrome text-base font-bold @[240px]:h-12 @[240px]:w-12 @[240px]:text-lg"
             style={{ color: brandColor }}
           >
             {product.name.charAt(0)}
@@ -70,7 +70,7 @@ export default function PlatformCard({
       </p>
 
       {/* Access — the one spec a buyer needs before opening plans */}
-      <p className="mt-3 font-mono text-xs uppercase text-[#94A3B8] @[240px]:text-[14px]">
+      <p className="mt-3 font-chrome text-xs uppercase text-[#94A3B8] @[240px]:text-[14px]">
         {accessLabel}
         {!fromVariant.inStock && (
           <span className="text-[#FF5722]"> · OUT OF STOCK</span>
@@ -80,14 +80,14 @@ export default function PlatformCard({
       {/* From-price (number first, then BDT) + action */}
       <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-[#24242C] pt-4 @[240px]:mt-6 @[240px]:flex-row @[240px]:items-center @[240px]:justify-between">
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
-          <p className="font-mono text-[10px] uppercase text-[#94A3B8]">START FROM</p>
-          <p className="inline-block w-max border-b border-[#24242C] pb-2 font-mono text-xl font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-2xl">
+          <p className="font-chrome text-[10px] uppercase text-[#94A3B8]">START FROM</p>
+          <p className="inline-block w-max border-b border-[#24242C] pb-2 font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-2xl">
             {fromVariant.priceBdt.toLocaleString('en-IN')}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>
         </div>
 
-        <span className="inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap border border-[#3A3A46] px-4 font-mono text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 group-hover:border-[#FF5722] group-hover:bg-[#FF5722] group-hover:text-[#0A0A0D] @[240px]:w-auto">
+        <span className="inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap border border-[#3A3A46] px-4 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 group-hover:border-[#FF5722] group-hover:bg-[#FF5722] group-hover:text-[#0A0A0D] @[240px]:w-auto">
           VIEW DETAILS
         </span>
       </div>

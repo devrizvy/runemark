@@ -14,7 +14,7 @@ const SYNC_OPTIONS = [
 ] as const;
 
 const chipBase =
-  "shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px]";
+  "shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px]";
 
 /** Category chips + search + the duration-sync segmented control. */
 export default function ComboControls({
@@ -48,7 +48,7 @@ export default function ComboControls({
           onChange={(e) => onQuery(e.target.value)}
           placeholder="SEARCH PRODUCTS…"
           aria-label="Search products"
-          className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-mono text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
+          className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-chrome text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
         />
       </div>
 
@@ -106,7 +106,7 @@ export default function ComboControls({
 
       {/* Duration sync — snaps selected subscription items to one cycle */}
       <div className="flex flex-wrap items-center gap-3">
-        <p className="font-mono text-[10px] uppercase text-[#94A3B8]">
+        <p className="font-chrome text-[10px] uppercase text-[#94A3B8]">
           SYNC DURATION
         </p>
         <div
@@ -121,7 +121,7 @@ export default function ComboControls({
               aria-pressed={syncDuration === option.value}
               onClick={() => onSyncDuration(option.value)}
               className={cn(
-                "border px-3 py-2 font-mono text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+                "border px-3 py-2 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                 i > 0 && "-ml-px",
                 syncDuration === option.value
                   ? "relative z-10 border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]"
@@ -132,7 +132,7 @@ export default function ComboControls({
             </button>
           ))}
         </div>
-        <p className="font-mono text-[11px] uppercase text-[#94A3B8]">
+        <p className="font-chrome text-[11px] uppercase text-[#94A3B8]">
           SNAPS SELECTED SUBSCRIPTIONS · ONE-TIME PICKS UNTOUCHED
         </p>
       </div>

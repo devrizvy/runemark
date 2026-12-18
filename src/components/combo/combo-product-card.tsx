@@ -48,7 +48,7 @@ export default function ComboProductCard({
     >
       {isSelected ? (
         <p
-          className="absolute right-0 top-0 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0A0A0D]"
+          className="absolute right-0 top-0 px-1.5 py-0.5 font-chrome text-[10px] font-bold uppercase text-[#0A0A0D]"
           style={{ backgroundColor: brandColor }}
         >
           IN COMBO
@@ -68,7 +68,7 @@ export default function ComboProductCard({
           <h3 className="truncate font-display text-lg font-semibold text-[#F8FAFC]">
             {product.name}
           </h3>
-          <p className="font-mono text-[10px] uppercase text-[#94A3B8]">
+          <p className="font-chrome text-[10px] uppercase text-[#94A3B8]">
             {categoryLabel}
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function ComboProductCard({
               aria-pressed={active}
               onClick={() => onSelect(variant.sku)}
               className={cn(
-                "flex h-10 items-center justify-between gap-2 px-3 text-left font-mono text-[13px] transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
+                "flex h-10 items-center justify-between gap-2 px-3 text-left font-chrome text-[13px] transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                 active
                   ? "bg-[#FF5722] font-bold text-[#0A0A0D]"
                   : variant.inStock
@@ -142,7 +142,7 @@ export default function ComboProductCard({
             type="button"
             aria-expanded={showAll}
             onClick={() => setExpanded((v) => !v)}
-            className="flex h-9 items-center justify-center bg-[#0A0A0D] font-mono text-[11px] font-bold uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="flex h-9 items-center justify-center bg-[#0A0A0D] font-chrome text-[11px] font-bold uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             {showAll
               ? "SHOW LESS"
@@ -156,7 +156,7 @@ export default function ComboProductCard({
         <button
           type="button"
           onClick={() => onSelect(selectedSku)}
-          className="mt-2.5 inline-flex h-9 items-center justify-center border border-[#24242C] px-3 font-mono text-[11px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="mt-2.5 inline-flex h-9 items-center justify-center border border-[#24242C] px-3 font-chrome text-[11px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           REMOVE FROM COMBO
         </button>
