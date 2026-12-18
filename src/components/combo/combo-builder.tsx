@@ -20,7 +20,7 @@ import ComboControls, {
 import ComboProductCard from "@/components/combo/combo-product-card";
 import {
   ComboMobileBar,
-  ComboTrayRail,
+  ComboSummaryBar,
 } from "@/components/combo/combo-tray";
 
 /** Interactive combo builder: URL-synced SKUs, tiered discounts, sticky tray.
@@ -181,45 +181,58 @@ export default function ComboBuilder({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 md:px-6 lg:pb-24">
-      {/* ─── Page heading ─── */}
-      <h1 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
-        Build <span className="text-[#FF5722]">combo.</span>
-      </h1>
-      <p className="mt-4 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8]">
-        Stack any plans from the catalog — 8% off at two apps, 12% at three,
-        15% at four. The tray does the math.
-      </p>
+    <div className="pb-28 lg:pb-24">
+      {/* ─── Sticky summary bar (desktop) ─── */}
+      <ComboSummaryBar
+        wrapperClass="hidden lg:block"
+        selections={selections}
+        pricing={pricing}
+        suggestion={suggestion}
+        onRemove={remove}
+        onClear={clear}
+        onAddSuggestion={() => {
+          if (suggestion) selectOrToggle(suggestion.variant.sku);
+        }}
+      />
 
-      {/* ─── Preset strip ─── */}
-      <h2 className="mt-10 font-display text-xl font-semibold text-[#F8FAFC]">
-        Starter kits
-      </h2>
-      <ComboPresets presets={presets} activeSkus={skus} onLoad={loadKit} />
+      <div className="mx-auto max-w-7xl px-4 pt-12 md:px-6">
+        {/* ─── Page heading ─── */}
+        <h1 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
+          Build <span className="text-[#FF5722]">combo.</span>
+        </h1>
+        <p className="mt-4 max-w-md font-mono text-sm leading-relaxed text-[#94A3B8]">
+          Stack any plans from the catalog — 8% off at two apps, 12% at three,
+          15% at four. The summary does the math.
+        </p>
 
-      {/* ─── Tiered progress ─── */}
-      <div className="mt-10">
-        <ComboProgress itemCount={selections.length} pricing={pricing} />
-      </div>
+        {/* ─── Preset strip ─── */}
+        <h2 className="mt-10 font-display text-xl font-semibold text-[#F8FAFC]">
+          Starter kits
+        </h2>
+        <ComboPresets presets={presets} activeSkus={skus} onLoad={loadKit} />
 
-      {/* ─── Controls ─── */}
-      <div className="mt-8 border border-[#24242C] p-4 md:p-6">
-        <ComboControls
-          categories={catalog.categories}
-          activeCategory={category}
-          onCategory={setCategory}
-          query={query}
-          onQuery={setQuery}
-          bestOnly={bestOnly}
-          onBestOnly={setBestOnly}
-          syncDuration={syncDuration}
-          onSyncDuration={applySync}
-        />
-      </div>
+        {/* ─── Tiered progress ─── */}
+        <div className="mt-10">
+          <ComboProgress itemCount={selections.length} pricing={pricing} />
+        </div>
 
-      {/* ─── Product grid + tray ─── */}
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_340px]">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {/* ─── Controls ─── */}
+        <div className="mt-8 border border-[#24242C] p-4 md:p-6">
+          <ComboControls
+            categories={catalog.categories}
+            activeCategory={category}
+            onCategory={setCategory}
+            query={query}
+            onQuery={setQuery}
+            bestOnly={bestOnly}
+            onBestOnly={setBestOnly}
+            syncDuration={syncDuration}
+            onSyncDuration={applySync}
+          />
+        </div>
+
+        {/* ─── Product grid (full width) ─── */}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((product) => {
             const selectedVariant = selections.find(
               (s) => s.product.id === product.id,
@@ -239,20 +252,6 @@ export default function ComboBuilder({
               No products match the filters.
             </p>
           ) : null}
-        </div>
-
-        {/* Desktop sticky rail */}
-        <div className="hidden lg:block">
-          <ComboTrayRail
-            selections={selections}
-            pricing={pricing}
-            suggestion={suggestion}
-            onRemove={remove}
-            onClear={clear}
-            onAddSuggestion={() => {
-              if (suggestion) selectOrToggle(suggestion.variant.sku);
-            }}
-          />
         </div>
       </div>
 

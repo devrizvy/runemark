@@ -248,19 +248,114 @@ export function TrayContent({
   );
 }
 
-/* ─── Desktop sticky rail ─── */
+/* ─── Desktop sticky summary bar (under the navbar) ─── */
 
-export function ComboTrayRail(props: ComboTrayProps) {
+export function ComboSummaryBar({
+  wrapperClass,
+  ...props
+}: ComboTrayProps & { wrapperClass?: string }) {
+  const { selections, pricing } = props;
+  const [open, setOpen] = useState(false);
+  const discounted = pricing.discountPercent > 0;
+
   return (
-    <aside
-      aria-label="Combo summary"
-      className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto border border-[#24242C] bg-[#0A0A0D]"
+    <div
+      className={cn(
+        "sticky top-16 z-30 border-b border-[#24242C] bg-[#0A0A0DF2] backdrop-blur-sm",
+        wrapperClass,
+      )}
     >
-      <p className="border-b border-[#24242C] px-5 py-4 font-mono text-[14px] uppercase text-[#F8FAFC]">
-        YOUR COMBO
-      </p>
-      <TrayContent {...props} />
-    </aside>
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 md:px-6">
+        <p className="hidden shrink-0 font-mono text-[13px] uppercase text-[#94A3B8] xl:block">
+          Your combo
+        </p>
+
+        {/* Item pills */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {selections.length === 0 ? (
+            <p className="font-mono text-[13px] uppercase text-[#3A3A46]">
+              No apps yet — pick 2+ to unlock a discount.
+            </p>
+          ) : (
+            selections.map(({ product, variant }) => (
+              <span
+                key={variant.sku}
+                className="flex shrink-0 items-center gap-2 border border-[#24242C] bg-[#141419] pl-3 pr-1.5 py-1.5"
+              >
+                <span className="max-w-40 truncate font-mono text-[13px] text-[#F8FAFC]">
+                  {product.name}
+                </span>
+                <span className="font-mono text-[12px] tabular-nums text-[#94A3B8]">
+                  {variant.priceBdt.toLocaleString("en-IN")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => props.onRemove(variant.sku)}
+                  aria-label={`Remove ${product.name} from combo`}
+                  className="flex h-8 w-8 items-center justify-center font-mono text-[13px] text-[#94A3B8] transition-colors duration-150 hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                >
+                  ✕
+                </button>
+              </span>
+            ))
+          )}
+        </div>
+
+        {/* Discount badge */}
+        {discounted ? (
+          <span className="shrink-0 bg-[#FF5722] px-2 py-1 font-mono text-[12px] font-bold uppercase text-[#0A0A0D]">
+            −{pricing.discountPercent}%
+          </span>
+        ) : null}
+
+        {/* Total */}
+        <p className="shrink-0 font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
+          {pricing.totalBdt.toLocaleString("en-IN")}{" "}
+          <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
+        </p>
+
+        {/* Breakdown toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="shrink-0 border border-[#3A3A46] px-3 py-2 font-mono text-[12px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+        >
+          {open ? "CLOSE BREAKDOWN" : "VIEW BREAKDOWN"}
+        </button>
+
+        {/* Primary CTA */}
+        {selections.length === 0 ? (
+          <button
+            type="button"
+            disabled
+            className="shrink-0 cursor-not-allowed border border-[#24242C] px-4 py-2 font-mono text-[12px] font-bold uppercase text-[#3A3A46]"
+          >
+            PROCEED TO CHECKOUT
+          </button>
+        ) : (
+          <Link
+            href={`/checkout?combo=${selections
+              .map((s) => s.variant.sku)
+              .join(",")}`}
+            className="shrink-0 bg-[#FF5722] px-4 py-2 font-mono text-[12px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          >
+            {selections.length === 1
+              ? "CHECKOUT SINGLE ITEM"
+              : "PROCEED TO CHECKOUT"}
+          </Link>
+        )}
+      </div>
+
+      {/* Expandable breakdown */}
+      {open ? (
+        <div className="border-t border-[#24242C]">
+          <div className="mx-auto max-h-[60dvh] max-w-7xl overflow-y-auto px-4 pb-4 pt-2 md:px-6">
+            <TrayContent {...props} />
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
