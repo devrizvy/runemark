@@ -231,8 +231,8 @@ export default function ComboBuilder({
           />
         </div>
 
-        {/* ─── Product grid (full width) ─── */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {/* ─── Product list (pure vertical) ─── */}
+        <div className="mt-8 flex flex-col divide-y divide-[#24242C]">
           {filtered.map((product) => {
             const selectedVariant = selections.find(
               (s) => s.product.id === product.id,
