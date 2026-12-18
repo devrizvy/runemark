@@ -216,7 +216,7 @@ export function TrayContent({
             <button
               type="button"
               disabled
-              className="flex h-12 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-chrome text-[14px] font-bold uppercase text-[#3A3A46]"
+              className="flex h-11 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-chrome text-[14px] font-bold uppercase text-[#3A3A46]"
             >
               PROCEED TO CHECKOUT
             </button>
@@ -230,7 +230,7 @@ export function TrayContent({
               href={`/checkout?combo=${selections
                 .map((s) => s.variant.sku)
                 .join(",")}`}
-              className="flex h-12 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               {selections.length === 1
                 ? "CHECKOUT SINGLE ITEM"

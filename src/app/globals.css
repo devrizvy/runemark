@@ -152,4 +152,35 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+
+  /* Button micro-motion: step 1px up on hover, press on click.
+     !important keeps the translate/scale transition when utility
+     transition-colors classes would exclude transform-like properties. */
+  button:not(:disabled),
+  a[class*="inline-flex h-"] {
+    transition:
+      translate 120ms cubic-bezier(0.4, 0, 0.2, 1),
+      scale 120ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  button:not(:disabled):hover,
+  a[class*="inline-flex h-"]:hover {
+    translate: 0 -1px;
+  }
+  button:not(:disabled):active,
+  a[class*="inline-flex h-"]:active {
+    translate: 0 0;
+    scale: 0.98;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):hover,
+    a[class*="inline-flex h-"]:hover,
+    button:not(:disabled):active,
+    a[class*="inline-flex h-"]:active {
+      translate: none;
+      scale: none;
+    }
+  }
 }

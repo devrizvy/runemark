@@ -55,7 +55,7 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
             </p>
             <Link
               href="/exchange"
-              className="mt-8 inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="mt-8 inline-flex h-11 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Check rates
             </Link>

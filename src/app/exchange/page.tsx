@@ -106,7 +106,7 @@ export default function ExchangePage() {
             </p>
             <Link
               href="/ott"
-              className="inline-flex h-12 shrink-0 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 shrink-0 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Browse the OTT Vault
             </Link>

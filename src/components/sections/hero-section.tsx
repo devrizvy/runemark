@@ -87,13 +87,13 @@ export default function HeroSection() {
         <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/ott"
-            className="inline-flex h-12 items-center gap-2 bg-[#FF5722] px-7 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
+            className="inline-flex h-11 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
           >
             Explore OTT Vault
           </Link>
           <Link
             href="/exchange"
-            className="inline-flex h-12 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-7 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D]"
+            className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D]"
           >
             Money Exchange
           </Link>
