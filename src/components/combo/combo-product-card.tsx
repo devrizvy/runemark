@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 import type { PublicProduct } from "@/types/catalog";
 import { PRODUCT_BRAND_COLORS } from "@/data/brand-colors";
 
-/* ─── Interactive combo product card — compact card, 2 plans visible,
-       expandable to all ─── */
+/* ─── Interactive combo product card — plans as a clean option list,
+       each row an explicit ADD / ADDED affordance ─── */
 
 const VISIBLE_PLANS = 2;
 
@@ -14,9 +14,10 @@ function accessShort(value: string): string {
   return value.replace(/_/g, " ").toUpperCase();
 }
 
-/** Product card with inline variant chips. Two plans shown by default with an
- *  ALL PLANS expander; one active variant per product — clicking the active
- *  chip removes it. Selected cards highlight with the product's brand color. */
+/** Product card with plan option rows. Two plans shown by default with an
+ *  ALL PLANS expander; one active plan per product — the ADD button becomes
+ *  ADDED and clicking again removes. Selected cards highlight with the
+ *  product's brand color. */
 export default function ComboProductCard({
   product,
   categoryLabel,
@@ -41,8 +42,8 @@ export default function ComboProductCard({
   return (
     <article
       className={cn(
-        "@container relative flex flex-col bg-[#0A0A0D] p-4 transition-colors duration-150 hover:bg-[#141419]",
-        isSelected ? "outline outline-1 outline-offset-[-1px]" : "",
+        "@container relative flex flex-col border bg-[#141419] p-4",
+        isSelected ? "border-transparent outline outline-1 outline-offset-[-1px]" : "border-[#24242C]",
       )}
       style={isSelected ? { outlineColor: brandColor } : undefined}
     >
@@ -78,7 +79,7 @@ export default function ComboProductCard({
         {product.tagline}
       </p>
 
-      {/* Variant chips — single-line rows, price right, one active per product */}
+      {/* Plan options — one active per product, ADD adds / ADDED removes */}
       <div
         role="group"
         aria-label={`${product.name} plans`}
@@ -88,49 +89,72 @@ export default function ComboProductCard({
           const active = variant.sku === selectedSku;
           const duration =
             variant.billingType === "subscription" && variant.durationMonths
-              ? `${variant.durationMonths}M`
-              : "ONE-TIME";
+              ? `${variant.durationMonths} Month${variant.durationMonths > 1 ? "s" : ""}`
+              : "One-time";
           return (
             <button
               key={variant.id}
               type="button"
               disabled={!variant.inStock}
               aria-pressed={active}
+              aria-label={
+                active
+                  ? `Remove ${variant.label} from combo`
+                  : `Add ${variant.label} to combo`
+              }
               onClick={() => onSelect(variant.sku)}
               className={cn(
-                "flex h-10 items-center justify-between gap-2 px-3 text-left font-chrome text-[13px] transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
+                "group flex min-h-[52px] items-center gap-3 py-2 pl-3 pr-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                 active
-                  ? "bg-[#FF5722] font-bold text-[#0A0A0D]"
+                  ? "border-l-2 border-[#FF5722] bg-[#0A0A0D]"
                   : variant.inStock
-                    ? "bg-[#0A0A0D] text-[#94A3B8] hover:text-[#F8FAFC]"
-                    : "cursor-not-allowed bg-[#0A0A0D] text-[#3A3A46]",
+                    ? "border-l-2 border-transparent bg-[#0A0A0D] hover:bg-[#141419]"
+                    : "cursor-not-allowed border-l-2 border-transparent bg-[#0A0A0D]",
               )}
             >
-              <span className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate">{variant.label}</span>
+              <span className="min-w-0 flex-1">
                 <span
                   className={cn(
-                    "shrink-0 text-[10px] uppercase",
-                    active
-                      ? "text-[#0A0A0D]"
-                      : variant.inStock
-                        ? "text-[#94A3B8]"
-                        : "text-[#FF5722]",
+                    "block truncate font-chrome text-[13px] font-medium",
+                    variant.inStock ? "text-[#F8FAFC]" : "text-[#3A3A46]",
+                  )}
+                >
+                  {variant.label}
+                </span>
+                <span
+                  className={cn(
+                    "mt-0.5 block truncate font-chrome text-[10px] uppercase",
+                    variant.inStock ? "text-[#94A3B8]" : "text-[#FF5722]",
                   )}
                 >
                   {accessShort(variant.accessType)} · {duration}
                   {!variant.inStock ? " · OUT OF STOCK" : ""}
                 </span>
               </span>
-              <span className="shrink-0 tabular-nums text-[#F8FAFC]">
-                {variant.inStock ? (
-                  <>
-                    {variant.priceBdt.toLocaleString("en-IN")}{" "}
-                    <span className="text-[10px] text-[#94A3B8]">BDT</span>
-                  </>
-                ) : (
-                  <span className="text-[10px] uppercase">N/A</span>
+
+              {variant.inStock ? (
+                <span className="shrink-0 font-chrome text-[13px] font-semibold tabular-nums text-[#F8FAFC]">
+                  {variant.priceBdt.toLocaleString("en-IN")}{" "}
+                  <span className="text-[10px] font-normal text-[#94A3B8]">
+                    BDT
+                  </span>
+                </span>
+              ) : (
+                <span className="shrink-0 font-chrome text-[11px] uppercase text-[#3A3A46]">
+                  N/A
+                </span>
+              )}
+
+              {/* The explicit add affordance */}
+              <span
+                className={cn(
+                  "flex h-9 shrink-0 items-center justify-center px-3 font-chrome text-[11px] font-bold uppercase transition-colors duration-150",
+                  active
+                    ? "bg-[#FF5722] text-[#0A0A0D] group-hover:bg-[#F8FAFC]"
+                    : "border border-[#3A3A46] text-[#F8FAFC] group-hover:border-[#FF5722] group-hover:text-[#FF5722]",
                 )}
+              >
+                {active ? "✓ ADDED" : "+ ADD"}
               </span>
             </button>
           );
@@ -150,17 +174,6 @@ export default function ComboProductCard({
           </button>
         ) : null}
       </div>
-
-      {/* Remove affordance for the active pick */}
-      {isSelected ? (
-        <button
-          type="button"
-          onClick={() => onSelect(selectedSku)}
-          className="mt-2.5 inline-flex h-9 items-center justify-center border border-[#24242C] px-3 font-chrome text-[11px] uppercase text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
-        >
-          REMOVE FROM COMBO
-        </button>
-      ) : null}
     </article>
   );
 }
