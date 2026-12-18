@@ -45,7 +45,7 @@ export default function ComboProductCard({
           src={product.iconUrl}
           alt=""
           loading="lazy"
-          className="h-11 w-11 shrink-0 object-contain"
+          className="h-16 w-16 shrink-0 object-contain"
         />
         <div className="min-w-0">
           <h3 className="truncate font-display text-2xl font-semibold leading-tight text-[#F8FAFC]">
