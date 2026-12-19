@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import { useCountUp } from '@/lib/use-count-up';
+
 interface ExchangeConverterProps {
   rate: number;
   rateDate: string;
@@ -12,9 +14,8 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
   const [amount, setAmount] = useState('');
   const inr = Number(amount.replace(/[^0-9.]/g, ''));
   const valid = inr > 0;
-  const bdt = valid ? (inr * rate).toLocaleString('en-IN', {
-    maximumFractionDigits: 0,
-  }) : '0';
+  const bdtTarget = valid ? Math.round(inr * rate) : 0;
+  const bdt = useCountUp(bdtTarget);
 
   const formattedDate = new Date(`${rateDate}T00:00:00Z`).toLocaleDateString(
     'en-GB',
@@ -65,7 +66,7 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
             YOU RECEIVE
           </p>
           <p className="mt-3 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC]">
-            <span className={valid ? '' : 'text-[#3A3A46]'}>৳{bdt}</span>
+            <span className={valid ? '' : 'text-[#3A3A46]'}>৳{bdt.toLocaleString('en-IN')}</span>
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import PlatformCard from '@/components/ott/platform-card';
@@ -27,6 +27,29 @@ export default function OttCatalogSection({
   const [activeCategoryId, setActiveCategoryId] = useState<string | "all">(
     "all",
   );
+
+  /* Sliding tab pill — a vermilion block glides under the active tab. */
+  const tabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [pill, setPill] = useState<{
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = tabRefs.current.get(activeCategoryId);
+    if (!el) {
+      setPill(null);
+      return;
+    }
+    setPill({
+      x: el.offsetLeft,
+      y: el.offsetTop,
+      w: el.offsetWidth,
+      h: el.offsetHeight,
+    });
+  }, [activeCategoryId, sortedCategories]);
   const [query, setQuery] = useState("");
   const [bestOnly, setBestOnly] = useState(false);
 
@@ -59,7 +82,7 @@ export default function OttCatalogSection({
 
   /** Grid filler for flush rectangle */
   return (
-    <section id="catalog" className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section id="catalog" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
       {/* ─── Section Header ─── */}
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-6">
         <h2 className="font-display text-[clamp(3rem,2rem+2.8vw,3.75rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
@@ -105,19 +128,37 @@ export default function OttCatalogSection({
 
           {/* Category Filter Tabs — one scrollable row on phones, wrapped from md */}
           <div
-            className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
+            className="relative flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
             role="tablist"
             aria-label="Filter by category"
           >
+            {/* Sliding active pill (behind the tabs) */}
+            {pill ? (
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-0 bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                style={{
+                  transform: `translate(${pill.x}px, ${pill.y}px)`,
+                  width: pill.w,
+                  height: pill.h,
+                }}
+              />
+            ) : null}
             {/* ALL tab */}
             <button
               type="button"
               role="tab"
               aria-selected={activeCategoryId === "all"}
               onClick={() => setActiveCategoryId("all")}
-              className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+              ref={(el) => {
+                if (el) tabRefs.current.set("all", el);
+                else tabRefs.current.delete("all");
+              }}
+              className={`relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                 activeCategoryId === "all"
-                  ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+                  ? pill
+                    ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
+                    : "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
               }`}
             >
@@ -133,9 +174,15 @@ export default function OttCatalogSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
-                  className={`shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+                  ref={(el) => {
+                    if (el) tabRefs.current.set(cat.id, el);
+                    else tabRefs.current.delete(cat.id);
+                  }}
+                  className={`relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                     isActive
-                      ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+                      ? pill
+                        ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
+                        : "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                       : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
                   }`}
                 >

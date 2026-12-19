@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import type { PublicProduct } from "@/types/catalog";
+import { flyToCombo } from "@/lib/fly-to-combo";
 import {
   COMBO_PRESETS,
   calculateComboPricing,
@@ -93,18 +94,22 @@ export default function ComboBuilder({
 
   /** Clicking the active variant removes it; clicking another variant of the
    *  same product replaces it. One active variant per product. */
-  const selectOrToggle = (sku: string) => {
+  const selectOrToggle = (sku: string, source?: Element | null) => {
     const product = products.find((p) => p.variants.some((v) => v.sku === sku));
     if (!product) return;
     const sameProductSkus = new Set(product.variants.map((v) => v.sku));
     const activeSku = skus.find((s) => sameProductSkus.has(s));
     const cleaned = skus.filter((s) => !sameProductSkus.has(s));
-    const next = activeSku === sku ? cleaned : [...cleaned, sku];
+    const adding = activeSku !== sku;
+    const next = adding ? [...cleaned, sku] : cleaned;
     setOverrideSkus(
       syncDuration === "off"
         ? next
         : snapSkusToDuration(next, products, Number(syncDuration.replace("M", ""))),
     );
+    // Basket fly: only on a genuine add (sync may swallow the pick when the
+    // chosen cycle is unavailable, so guard on selection delta).
+    if (adding) flyToCombo(source ?? null);
   };
 
   const remove = (sku: string) => {

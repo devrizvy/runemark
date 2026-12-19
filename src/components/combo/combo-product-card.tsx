@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { PublicProduct } from "@/types/catalog";
 
@@ -25,10 +25,44 @@ export default function ComboProductCard({
   product: PublicProduct;
   categoryLabel: string;
   selectedSku: string | null;
-  /** Pass the SKU to select, or the currently selected SKU to remove. */
-  onSelect: (sku: string) => void;
+  /** Pass the SKU to select (plus the clicked row for the basket-fly
+   *  animation), or the currently selected SKU to remove. */
+  onSelect: (sku: string, source?: Element | null) => void;
 }) {
   const isSelected = selectedSku !== null;
+
+  /* Filling heart — favorites persist in localStorage. */
+  const [fav, setFav] = useState(false);
+  useEffect(() => {
+    // One frame later: keeps the effect free of synchronous setState and
+    // lets hydration paint the server-neutral heart first.
+    const id = requestAnimationFrame(() => {
+      try {
+        const favs: string[] = JSON.parse(
+          localStorage.getItem("rm:favs") ?? "[]",
+        );
+        setFav(favs.includes(product.id));
+      } catch {
+        /* private mode etc. — heart simply resets */
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, [product.id]);
+  const toggleFav = () => {
+    let favs: string[] = [];
+    try {
+      favs = JSON.parse(localStorage.getItem("rm:favs") ?? "[]");
+    } catch {
+      favs = [];
+    }
+    const next = fav ? favs.filter((id) => id !== product.id) : [...favs, product.id];
+    try {
+      localStorage.setItem("rm:favs", JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+    setFav(!fav);
+  };
 
   const [expanded, setExpanded] = useState(false);
   const hasMore = product.variants.length > VISIBLE_PLANS;
@@ -60,6 +94,29 @@ export default function ComboProductCard({
             ) : null}
           </p>
         </div>
+
+        {/* Filling heart — fill + pop on save */}
+        <button
+          type="button"
+          aria-pressed={fav}
+          aria-label={fav ? `Remove ${product.name} from favorites` : `Save ${product.name} to favorites`}
+          onClick={toggleFav}
+          className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 hover:border-[#24242C] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+        >
+          <svg
+            key={String(fav)}
+            viewBox="0 0 24 24"
+            className={fav ? "rm-heart-pop h-5 w-5" : "h-5 w-5"}
+            fill={fav ? "#FF5722" : "none"}
+            stroke={fav ? "#FF5722" : "currentColor"}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 21s-7.5-4.6-10-9.3C.6 8.6 2.4 4.9 6 4.5c2-.2 3.9.9 6 3.2 2.1-2.3 4-3.4 6-3.2 3.6.4 5.4 4.1 4 7.2C19.5 16.4 12 21 12 21z" />
+          </svg>
+        </button>
       </div>
 
       {/* Description */}
@@ -90,7 +147,7 @@ export default function ComboProductCard({
                   ? `Remove ${variant.label} from combo`
                   : `Add ${variant.label} to combo`
               }
-              onClick={() => onSelect(variant.sku)}
+              onClick={(event) => onSelect(variant.sku, event.currentTarget)}
               className={cn(
                 "group flex min-h-[60px] items-center gap-4 px-4 py-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                 active

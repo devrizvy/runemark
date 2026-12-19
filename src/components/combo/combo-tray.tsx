@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
+import { useCountUp } from "@/lib/use-count-up";
 import type { ComboPricing, ComboSelection } from "@/data/combo-rules";
 import {
   Sheet,
@@ -58,6 +59,7 @@ export function TrayContent({
   };
 
   const discounted = pricing.discountPercent > 0;
+  const countedTotal = useCountUp(pricing.totalBdt);
 
   return (
     <div className="flex flex-col">
@@ -172,8 +174,11 @@ export function TrayContent({
         ) : null}
         <div className="mt-1 flex justify-between border-t border-[#24242C] pt-3">
           <dt className="uppercase text-[#F8FAFC]">Total</dt>
-          <dd className="text-xl font-semibold tabular-nums text-[#F8FAFC]">
-            {pricing.totalBdt.toLocaleString("en-IN")}{" "}
+          <dd
+            id="combo-tray-total"
+            className="text-xl font-semibold tabular-nums text-[#F8FAFC]"
+          >
+            {countedTotal.toLocaleString("en-IN")}{" "}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </dd>
         </div>
@@ -257,6 +262,7 @@ export function ComboSummaryBar({
   const { selections, pricing } = props;
   const [open, setOpen] = useState(false);
   const discounted = pricing.discountPercent > 0;
+  const countedTotal = useCountUp(pricing.totalBdt);
 
   return (
     <div
@@ -309,8 +315,11 @@ export function ComboSummaryBar({
         ) : null}
 
         {/* Total */}
-        <p className="shrink-0 font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]">
-          {pricing.totalBdt.toLocaleString("en-IN")}{" "}
+        <p
+          id="combo-bar-total"
+          className="shrink-0 font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]"
+        >
+          {countedTotal.toLocaleString("en-IN")}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
 
@@ -364,6 +373,7 @@ export function ComboSummaryBar({
 export function ComboMobileBar(props: ComboTrayProps) {
   const { selections, pricing } = props;
   const [open, setOpen] = useState(false);
+  const countedTotal = useCountUp(pricing.totalBdt);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#24242C] bg-[#0A0A0D]/95 backdrop-blur-sm">
@@ -377,8 +387,11 @@ export function ComboMobileBar(props: ComboTrayProps) {
             </span>
           ) : null}
         </div>
-        <p className="font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]">
-          {pricing.totalBdt.toLocaleString("en-IN")}{" "}
+        <p
+          id="combo-mobile-total"
+          className="font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]"
+        >
+          {countedTotal.toLocaleString("en-IN")}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
         <Sheet open={open} onOpenChange={setOpen}>

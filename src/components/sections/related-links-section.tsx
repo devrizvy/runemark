@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Cross-links band under the OTT catalog: the other things Runemark does. */
 export default function RelatedLinksSection() {
   return (
-    <section id="related" className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section id="related" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
         <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
           Beyond <span className="text-[#FF5722]">subscriptions.</span>

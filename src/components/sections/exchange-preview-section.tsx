@@ -26,7 +26,7 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
   );
 
   return (
-    <section id="exchange" className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section id="exchange" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
         {/* ─── Split: money cat on the left, pitch on the right ─── */}
         <div className="grid items-center gap-12 lg:grid-cols-2">

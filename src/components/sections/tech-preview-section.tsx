@@ -10,7 +10,7 @@ const TECH_TEASERS = [
 /** Flat "Tech Soon" teaser section — placeholder until the catalogue launches. */
 export default function TechPreviewSection() {
   return (
-    <section id="tech" className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section id="tech" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div data-reveal className="mx-auto max-w-7xl px-4 pb-20 pt-20 md:px-6">
         {/* ─── Section Header ─── */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

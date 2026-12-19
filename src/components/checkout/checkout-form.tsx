@@ -72,6 +72,7 @@ export default function CheckoutForm({
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [reference, setReference] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   const comboMode = Boolean(combo && combo.items.length > 0);
 
@@ -109,10 +110,13 @@ export default function CheckoutForm({
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+    // Demo processing beat — shimmer sweeps the CTA before the reference.
     // Demo reference until order storage exists; not a payment confirmation.
-    setReference(
-      `RM-${Date.now().toString(36).toUpperCase()}`,
-    );
+    setPending(true);
+    window.setTimeout(() => {
+      setPending(false);
+      setReference(`RM-${Date.now().toString(36).toUpperCase()}`);
+    }, 900);
   };
 
   /* ─── Order rows: single product or itemized combo ─── */
@@ -370,9 +374,13 @@ export default function CheckoutForm({
 
                 <button
                   type="submit"
-                  className="mt-1 inline-flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  disabled={pending}
+                  className={cn(
+                    "mt-1 inline-flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+                    pending && "rm-shimmer cursor-wait",
+                  )}
                 >
-                  PLACE ORDER
+                  {pending ? "PLACING ORDER…" : "PLACE ORDER"}
                 </button>
                 <p className="font-inter text-xs leading-relaxed text-[#94A3B8]">
                   No payment is taken on this page yet — a confirmation step

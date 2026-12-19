@@ -14,13 +14,10 @@ export function useCountUp(target: number, durationMs = 450): number {
   useEffect(() => {
     const from = fromRef.current;
     if (from === target) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const id = requestAnimationFrame(() => setDisplay(target));
       fromRef.current = target;
-      setDisplay(target);
-      return;
+      return () => cancelAnimationFrame(id);
     }
 
     const start = performance.now();

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 /* ─── Filter + duration-sync controls ─── */
@@ -38,6 +40,29 @@ export default function ComboControls({
   syncDuration: SyncDuration;
   onSyncDuration: (value: SyncDuration) => void;
 }) {
+  /* Sliding tab pill — a vermilion block glides under the active tab. */
+  const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [pill, setPill] = useState<{
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = chipRefs.current.get(activeCategory);
+    if (!el) {
+      setPill(null);
+      return;
+    }
+    setPill({
+      x: el.offsetLeft,
+      y: el.offsetTop,
+      w: el.offsetWidth,
+      h: el.offsetHeight,
+    });
+  }, [activeCategory, categories]);
+
   return (
     <div className="flex flex-col gap-4">
       {/* Search */}
@@ -56,16 +81,36 @@ export default function ComboControls({
       <div
         role="group"
         aria-label="Filter products"
-        className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
+        className="relative flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible"
       >
+        {/* Sliding active pill (behind the chips) */}
+        {pill ? (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
+            style={{
+              transform: `translate(${pill.x}px, ${pill.y}px)`,
+              width: pill.w,
+              height: pill.h,
+            }}
+          />
+        ) : null}
+
         <button
           type="button"
           aria-pressed={activeCategory === "all"}
           onClick={() => onCategory("all")}
+          ref={(el) => {
+            if (el) chipRefs.current.set("all", el);
+            else chipRefs.current.delete("all");
+          }}
           className={cn(
             chipBase,
+            "relative z-10",
             activeCategory === "all"
-              ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+              ? pill
+                ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
+                : "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
               : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]",
           )}
         >
@@ -78,10 +123,17 @@ export default function ComboControls({
             type="button"
             aria-pressed={activeCategory === category.id}
             onClick={() => onCategory(category.id)}
+            ref={(el) => {
+              if (el) chipRefs.current.set(category.id, el);
+              else chipRefs.current.delete(category.id);
+            }}
             className={cn(
               chipBase,
+              "relative z-10",
               activeCategory === category.id
-                ? "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
+                ? pill
+                  ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
+                  : "border-[#F8FAFC] bg-[#F8FAFC] font-bold text-[#0A0A0D]"
                 : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]",
             )}
           >

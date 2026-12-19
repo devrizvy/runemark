@@ -7,7 +7,7 @@ import MetaBalls from "@/components/MetaBalls";
 /** Featured Showcase: MetaBalls animation on the left, pitch + actions on the right. */
 export default function ShowcaseCarouselSection() {
   return (
-    <section id="showcase" className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section id="showcase" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[3fr_2fr]">
         {/* MetaBalls — left, full column height */}
         <div className="relative order-2 h-[420px] lg:order-1 lg:h-[480px]">
