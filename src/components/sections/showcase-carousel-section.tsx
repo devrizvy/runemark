@@ -9,7 +9,7 @@ import MetaBalls from "@/components/MetaBalls";
 export default function ShowcaseCarouselSection() {
   return (
     <section id="showcase" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
-      <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-8 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[3fr_2fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-2 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[3fr_2fr]">
         {/* MetaBalls — left column on desktop, after the title on mobile */}
         <div className="relative order-2 h-[420px] lg:order-1 lg:col-start-1 lg:row-start-1 lg:h-[480px]">
           <MetaBalls
@@ -32,10 +32,10 @@ export default function ShowcaseCarouselSection() {
             Built for <span className="text-[#FF5722]">creators</span>, streamers
             &amp; <span className="text-[#FF5722]">teams</span>.
           </h2>
-          <p className="[text-wrap:pretty] mt-5 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
+          <p className="[text-wrap:pretty] mt-5 max-w-ms font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
             Premium OTT subscriptions, creative software and upcoming gadgets,
             priced in BDT, funded through a live INR to BDT exchange with no hidden
-            spread. Order on-site, get instant delivery, backed by a full-term
+            spread. Order on site, get instant delivery, backed by a full term
             warranty.
           </p>
         </div>

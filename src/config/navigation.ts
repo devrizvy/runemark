@@ -11,7 +11,7 @@ export type NavItem = {
 
 /** Primary desktop/mobile navigation. */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "OTT Vault", href: "/ott", badge: null },
+  { label: "Vault", href: "/ott", badge: null },
   { label: "Exchange", href: "/exchange", badge: null },
   { label: "Build Combo", href: "/combo", badge: null },
   { label: "Mega Deals", href: "/deals", badge: null },
