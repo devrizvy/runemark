@@ -58,7 +58,7 @@ export default function HeroSection() {
           Runemark<span className="text-[#FF5722]">.</span>
         </h1>
         {/* Subtitle — quiet, so the particle title leads */}
-        <p className="[text-wrap:pretty] max-w-md font-semibold font-chrome  text-sm leading-relaxed text-white md:text-base">
+        <p className="[text-wrap:pretty] mt-4 max-w-md font-semibold font-chrome  text-sm leading-relaxed text-white md:text-base">
           Digital products, AI subscriptions, and global money exchange. Your
           single stop for the digital world.
         </p>
