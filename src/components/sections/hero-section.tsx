@@ -4,13 +4,6 @@ import Link from 'next/link';
 
 import AcidSquares from '@/components/AcidSquares';
 
-/** Bottom spec-bar cells. */
-const SPECS = [
-  '01 / INSTANT DELIVERY',
-  '02 / FULL-TERM WARRANTY',
-  '03 / LIVE FX RATES',
-  '04 / TECH DROPPING SOON',
-] as const;
 
 /** Animated hero with GradientBlinds background and ParticleText brand title. */
 export default function HeroSection() {
@@ -18,7 +11,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Runemark"
-      className="relative flex w-full min-h-[100dvh] flex-col justify-end overflow-hidden border-b border-[#24242C] bg-[#0A0A0D] lg:min-h-[calc(100dvh-4rem)] lg:justify-between"
+      className="relative flex w-full min-h-[dvh] flex-col justify-end overflow-hidden border-b border-[#24242C] bg-[#0A0A0D] lg:min-h-[calc(100dvh-4rem)] lg:justify-between"
     >
       {/* ─── Background: AcidSquares ─── */}
       <div className="absolute inset-0 z-0">
@@ -97,21 +90,6 @@ export default function HeroSection() {
           >
             Money Exchange
           </Link>
-        </div>
-
-        {/* Spec tags — moved up from the old bottom bar */}
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 font-chrome text-[10px] underline uppercase text-[#94A3B8] lg:justify-center">
-          {SPECS.map((spec) => {
-            const [, label] = spec.split(" / ");
-            return (
-              <span key={spec}>
-                <span aria-hidden="true" className="hidden lg:inline">
-                  #{" "}
-                </span>
-                {label}
-              </span>
-            );
-          })}
         </div>
       </div>
     </section>
