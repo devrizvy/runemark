@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import FxBoard from "@/components/exchange/fx-board";
+import FxTicker from "@/components/exchange/fx-ticker";
 import { FX_COMPLIANCE } from "@/config/fx";
 
 export const metadata: Metadata = {
@@ -31,7 +32,8 @@ export default function ExchangePage() {
   return (
     <main>
       {/* ─── Header + FX board (the page's dealt surface) ─── */}
-      <section className="border-b border-[#24242C] bg-[#0A0A0D]">
+      <section className="relative border-b border-[#24242C] bg-[#0A0A0D]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_40%_at_50%_0%,rgba(255,87,34,0.05),transparent)]" />
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-16 md:px-6">
           <h1 className="max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
             Money exchange,{" "}
@@ -45,7 +47,8 @@ export default function ExchangePage() {
             featured.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-10 border border-[#24242C]">
+            <FxTicker />
             <FxBoard />
           </div>
 

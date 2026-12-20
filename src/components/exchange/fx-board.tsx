@@ -177,15 +177,16 @@ export default function FxBoard() {
 
   return (
     <div className={cn("border border-[#24242C] bg-[#141419]", boardFont(lang))}>
-      {/* ─── Header row: title, language toggle, badges, stamp ─── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#24242C] px-6 py-5">
-        <div>
-          <h2 className="font-display text-xl font-semibold text-[#F8FAFC]">
+      {/* ─── Terminal masthead: live pulse, title, stamp, badge, lang ─── */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#24242C] px-6 py-5 md:px-8">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5722] opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF5722]" />
+          </span>
+          <h2 className="font-display text-2xl font-semibold text-[#F8FAFC]">
             {t.title}
           </h2>
-          <p className="mt-1 font-chrome text-[12px] text-[#94A3B8]">
-            {t.updated}: {updatedAtLabel || "…"}
-          </p>
         </div>
         <div className="flex items-center gap-3">
           {/* Corridor badge */}
@@ -241,7 +242,7 @@ export default function FxBoard() {
       {/* ─── Calculator ─── */}
       <div className="grid gap-px border-b border-[#24242C] bg-[#24242C] sm:grid-cols-2">
         {/* You send */}
-        <div className="bg-[#141419] p-6">
+        <div className="bg-[#141419] px-6 py-8 md:px-10">
           <label
             htmlFor="fx-amount"
             className="font-chrome text-[13px] text-[#94A3B8]"
@@ -256,7 +257,7 @@ export default function FxBoard() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0"
-              className="w-full border-b border-[#24242C] bg-transparent pb-2 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC] placeholder:text-[#3A3A46] transition-colors duration-150 focus:border-[#FF5722] focus:outline-none"
+              className="w-full border-b border-[#24242C] bg-transparent pb-2 font-chrome text-[clamp(2rem,1.6rem+1.6vw,3.25rem)] font-semibold tabular-nums text-[#F8FAFC] placeholder:text-[#3A3A46] transition-colors duration-150 focus:border-[#FF5722] focus:outline-none"
             />
             <CurrencySelect
               value={source}
@@ -270,13 +271,13 @@ export default function FxBoard() {
           </div>
         </div>
         {/* You receive */}
-        <div className="bg-[#141419] p-6">
+        <div className="bg-[#141419] px-6 py-8 md:px-10">
           <p className="font-chrome text-[13px] text-[#94A3B8]">{t.receive}</p>
           <div className="mt-3 flex items-center gap-3">
             <p
               aria-live="polite"
               className={cn(
-                "w-full truncate border-b border-[#24242C] pb-2 font-chrome text-3xl font-semibold tabular-nums",
+                "w-full truncate border-b border-[#24242C] pb-2 font-chrome text-[clamp(2rem,1.6rem+1.6vw,3.25rem)] font-semibold tabular-nums",
                 valid ? "text-[#F8FAFC]" : "text-[#3A3A46]",
               )}
             >
@@ -299,9 +300,9 @@ export default function FxBoard() {
         </div>
       </div>
 
-      {/* ─── Rate line + disclaimer ─── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24242C] px-6 py-4">
-        <p className="font-chrome text-[13px] tabular-nums text-[#F8FAFC]">
+      {/* ─── Rate feature line ─── */}
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-5 md:px-10">
+        <p className="font-chrome text-2xl font-semibold tabular-nums text-[#F8FAFC]">
           {valid && rates ? (
             <>
               1 {source} <span className="text-[#FF5722]">=</span>{" "}
@@ -357,11 +358,6 @@ export default function FxBoard() {
         </div>
       </div>
 
-      {/* ─── Compliance note ─── */}
-      <p className="border-b border-[#24242C] px-6 py-4 text-sm leading-relaxed text-[#94A3B8]">
-        {t.complianceNote}
-      </p>
-
       {/* ─── Terms gate ─── */}
       <div className="border-b border-[#24242C] px-6 py-5">
         <h3 className="font-display text-lg font-semibold text-[#F8FAFC]">
@@ -369,9 +365,11 @@ export default function FxBoard() {
         </h3>
         <p className="mt-1 text-sm text-[#94A3B8]">{t.gateIntro}</p>
         <ul className="mt-4 space-y-2">
-          {t.gateRules.map((rule) => (
-            <li key={rule} className="flex gap-2.5 text-sm leading-relaxed text-[#94A3B8]">
-              <span className="mt-1 h-1 w-3 shrink-0 bg-[#FF5722]" aria-hidden="true" />
+          {t.gateRules.map((rule, i) => (
+            <li key={rule} className="flex gap-3 text-sm leading-relaxed text-[#94A3B8]">
+              <span className="font-chrome text-[12px] font-bold text-[#FF5722]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               {rule}
             </li>
           ))}
@@ -407,13 +405,54 @@ export default function FxBoard() {
         ) : null}
       </div>
 
-      {/* ─── Reference + social handoff ─── */}
+      {/* ─── Trade ticket + social handoff ─── */}
       {reference ? (
-        <div className="px-6 py-5">
-          <p className="font-chrome text-[12px] text-[#94A3B8]">{t.reference}</p>
-          <p className="mt-2 inline-block border border-[#FF5722] px-4 py-2 font-chrome text-xl font-bold tabular-nums text-[#FF5722]">
-            {reference}
-          </p>
+        <div className="px-6 py-6 md:px-8">
+          <div className="border border-[#3A3A46] bg-[#0A0A0D]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24242C] px-5 py-4">
+              <div>
+                <p className="font-chrome text-[11px] text-[#94A3B8]">
+                  {t.reference}
+                </p>
+                <p className="mt-1 font-chrome text-2xl font-bold tabular-nums text-[#FF5722]">
+                  {reference}
+                </p>
+              </div>
+              <span className="border border-[#FF5722] px-2 py-1 font-chrome text-[11px] font-bold text-[#FF5722]">
+                {badge}
+              </span>
+            </div>
+
+            <dl className="font-chrome text-[13px]">
+              {(
+                [
+                  ["Pair", `${numericAmount.toLocaleString("en-IN")} ${source} → ${target}`],
+                  [
+                    "Indicative rate",
+                    rates
+                      ? `1 ${source} = ${convert(1, source, target, rates).toFixed(4)} ${target}`
+                      : "—",
+                  ],
+                  [
+                    "Est. receive",
+                    converted.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " " + target,
+                  ],
+                  ["Security tier", tier],
+                ] as [string, string][]
+              ).map(([term, value], i, arr) => (
+                <div
+                  key={term}
+                  className={cn(
+                    "flex items-center justify-between gap-4 px-5 py-3",
+                    i < arr.length - 1 && "border-b border-[#24242C]",
+                  )}
+                >
+                  <dt className="text-[#94A3B8]">{term}</dt>
+                  <dd className="tabular-nums text-[#F8FAFC]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
             {[
