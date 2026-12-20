@@ -25,7 +25,7 @@ export default function MobileNav() {
         <button
           type="button"
           aria-label="Open navigation menu"
-          className="flex size-10 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 hover:border-[#24242C] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] xl:hidden"
+          className="flex size-11 items-center justify-center rounded-full border border-[#F8FAFC]/15 bg-[#F8FAFC]/10 text-[#F8FAFC] backdrop-blur-sm transition-colors duration-150 hover:bg-[#F8FAFC]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] xl:hidden"
         >
           <span aria-hidden="true" className="flex flex-col gap-[5px]">
             <span className="block h-px w-5 bg-current" />

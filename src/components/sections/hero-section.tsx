@@ -18,7 +18,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Runemark"
-      className="relative flex w-full min-h-[calc(100dvh-4rem)] flex-col justify-between overflow-hidden border-b border-[#24242C] bg-[#0A0A0D]"
+      className="relative flex w-full min-h-[100dvh] flex-col justify-end overflow-hidden border-b border-[#24242C] bg-[#0A0A0D] lg:min-h-[calc(100dvh-4rem)] lg:justify-between"
     >
       {/* ─── Background: AcidSquares ─── */}
       <div className="absolute inset-0 z-0">
@@ -47,9 +47,9 @@ export default function HeroSection() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_center,rgba(10,10,13,0.88)_0%,rgba(10,10,13,0.5)_55%,rgba(10,10,13,0)_100%)]" />
       </div>
 
-      {/* ─── Foreground Content ─── */}
+      {/* ─── Foreground Content — bottom-left on mobile, centred from lg ─── */}
       {/* The alpha-transparent logos carry no blend modes — z-index is safe here. */}
-      <div className="pointer-events-none relative flex flex-1 flex-col items-center justify-center px-4 py-20 text-center md:px-6">
+      <div className="pointer-events-none relative mt-auto flex flex-col items-start px-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-20 text-left md:px-6 lg:mt-0 lg:flex-1 lg:items-center lg:justify-center lg:py-20 lg:text-center">
         {/* Editorial kicker */}
         {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
           <span className="text-[#FF5722]">00/</span> OTT VAULT · FX EXCHANGE
@@ -83,24 +83,24 @@ export default function HeroSection() {
           single stop for the digital world.
         </p>
 
-        {/* CTA row — the hero's actions at full scale, arrows like the catalog */}
-        <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
+        {/* CTA row — full-width stacked buttons on mobile, row from lg */}
+        <div className="pointer-events-auto mt-8 flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:justify-center">
           <Link
             href="/ott"
-            className="inline-flex h-11 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] lg:w-auto"
           >
             Explore OTT Vault
           </Link>
           <Link
             href="/exchange"
-            className="inline-flex h-11 items-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] lg:w-auto"
           >
             Money Exchange
           </Link>
         </div>
 
         {/* Spec tags — moved up from the old bottom bar */}
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-chrome text-[10px] underline uppercase text-[#94A3B8]">
+        <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 font-chrome text-[10px] underline uppercase text-[#94A3B8] lg:justify-center">
           {SPECS.map((spec) => {
             const [, label] = spec.split(" / ");
             return <span key={spec}># {label}</span>;
