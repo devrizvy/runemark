@@ -87,7 +87,7 @@ export default function ComboControls({
         {pill ? (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-0 bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
+            className="absolute left-0 top-0 rounded-full bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
             style={{
               transform: `translate(${pill.x}px, ${pill.y}px)`,
               width: pill.w,

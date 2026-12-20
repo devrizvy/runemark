@@ -199,7 +199,7 @@ export default function ComboProductCard({
               {/* The explicit add affordance */}
               <span
                 className={cn(
-                  "flex h-9 shrink-0 items-center justify-center px-3.5 font-chrome text-[11px] font-bold  transition-colors duration-150",
+                  "rounded-full flex h-9 shrink-0 items-center justify-center px-3.5 font-chrome text-[11px] font-bold  transition-colors duration-150",
                   active
                     ? "bg-[#FF5722] text-white group-hover:bg-[#E4501C] group-hover:text-white"
                     : "border border-[#3A3A46] text-[#F8FAFC] group-hover:border-[#FF5722] group-hover:text-[#FF5722]",
