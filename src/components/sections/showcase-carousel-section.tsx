@@ -43,19 +43,13 @@ export default function ShowcaseCarouselSection() {
         {/* Actions — after the MetaBalls on mobile, under the copy on desktop */}
         <div className="order-3 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-start-2 lg:row-start-2 lg:w-auto">
           <Link
-            href="/ott"
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] sm:w-auto"
-          >
-            Explore OTT Vault
-          </Link>
-          <Link
             href="/combo"
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] sm:w-auto"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] sm:w-auto"
           >
             Build Combo
           </Link>
           <Link
-            href="/deals"
+             href="/deals"
             className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] sm:w-auto"
           >
             Mega Deals

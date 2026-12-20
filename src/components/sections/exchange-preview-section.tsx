@@ -26,11 +26,32 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
   );
 
   return (
-    <section id="exchange" data-reveal className="border-b border-[#24242C] bg-[#0A0A0D]">
+    <section
+      id="exchange"
+      data-reveal
+      className="border-b border-[#24242C] bg-[#0A0A0D]"
+    >
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-20 md:px-6">
         {/* ─── Split: money cat on the left, pitch on the right ─── */}
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Cat — left on desktop, stacks first on mobile */}
+
+          {/* Copy + action — right */}
+          <div data-reveal>
+            <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
+              <span className="text-[#FF5722]"> Wanna</span> swap cash?
+            </h2>
+            <p className="[text-wrap:pretty] mt-5 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
+              Send INR, receive BDT at the live rate. No hidden spread, and the
+              rate locks in the moment your order is confirmed.
+            </p>
+            <Link
+              href="/exchange"
+              className="rounded-[4px] mt-8 inline-flex h-11 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            >
+              Check rates
+            </Link>
+          </div>
           <div className="flex justify-center lg:order-1" data-reveal>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -42,23 +63,6 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
               className="w-56 select-none md:w-72 lg:w-80"
               draggable={false}
             />
-          </div>
-
-          {/* Copy + action — right */}
-          <div data-reveal>
-            <h2 className="font-display text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.1] [text-wrap:balance] text-[#F8FAFC]">
-              Wanna <span className="text-[#FF5722]">swap cash?</span>
-            </h2>
-            <p className="[text-wrap:pretty] mt-5 max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
-              Send INR, receive BDT at the live rate. No hidden spread, and
-              the rate locks in the moment your order is confirmed.
-            </p>
-            <Link
-              href="/exchange"
-              className="rounded-[4px] mt-8 inline-flex h-11 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
-            >
-              Check rates
-            </Link>
           </div>
         </div>
 
@@ -92,7 +96,9 @@ export default function ExchangePreviewSection({ meta }: ExchangePreviewSectionP
                 key={amount}
                 className="grid grid-cols-2 divide-x divide-[#24242C] border-b border-[#24242C] font-chrome text-base tabular-nums last:border-b-0"
               >
-                <span className="px-6 py-4 text-[#F8FAFC]">{formatInr(amount)}</span>
+                <span className="px-6 py-4 text-[#F8FAFC]">
+                  {formatInr(amount)}
+                </span>
                 <span className="px-6 py-4 text-[#F8FAFC]">
                   {formatBdt(amount * rate)}
                 </span>
