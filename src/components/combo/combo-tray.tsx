@@ -97,7 +97,7 @@ export function TrayContent({
                 type="button"
                 onClick={() => onRemove(variant.sku)}
                 aria-label={`Remove ${product.name} from combo`}
-                className="rounded flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center border border-transparent font-chrome text-[16px] text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded-[4px] flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center border border-transparent font-chrome text-[16px] text-[#94A3B8] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 ✕
               </button>
@@ -142,7 +142,7 @@ export function TrayContent({
           <button
             type="button"
             onClick={onAddSuggestion}
-            className="rounded shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-xs font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-[4px] shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-xs font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             + Add
           </button>
@@ -190,7 +190,7 @@ export function TrayContent({
           type="button"
           onClick={copyLink}
           disabled={selections.length === 0}
-          className={cn("rounded ", 
+          className={cn("rounded-[4px] ", 
             "flex-1 bg-[#0A0A0D] px-3 py-3 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
             selections.length === 0
               ? "cursor-not-allowed text-[#3A3A46]"
@@ -203,7 +203,7 @@ export function TrayContent({
           type="button"
           onClick={onClear}
           disabled={selections.length === 0}
-          className={cn("rounded ", 
+          className={cn("rounded-[4px] ", 
             "flex-1 bg-[#0A0A0D] px-3 py-3 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
             selections.length === 0
               ? "cursor-not-allowed text-[#3A3A46]"
@@ -221,7 +221,7 @@ export function TrayContent({
             <button
               type="button"
               disabled
-              className="rounded flex h-11 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-chrome text-[14px] font-bold  text-[#3A3A46]"
+              className="rounded-[4px] flex h-11 w-full cursor-not-allowed items-center justify-center border border-[#24242C] font-chrome text-[14px] font-bold  text-[#3A3A46]"
             >
               Proceed to Checkout
             </button>
@@ -235,7 +235,7 @@ export function TrayContent({
               href={`/checkout?combo=${selections
                 .map((s) => s.variant.sku)
                 .join(",")}`}
-              className="rounded flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="rounded-[4px] flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               {selections.length === 1
                 ? "Checkout Single Item"
@@ -298,7 +298,7 @@ export function ComboSummaryBar({
                   type="button"
                   onClick={() => props.onRemove(variant.sku)}
                   aria-label={`Remove ${product.name} from combo`}
-                  className="rounded flex h-8 w-8 items-center justify-center font-chrome text-[13px] text-[#94A3B8] transition-colors duration-150 hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                  className="rounded-[4px] flex h-8 w-8 items-center justify-center font-chrome text-[13px] text-[#94A3B8] transition-colors duration-150 hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                 >
                   ✕
                 </button>
@@ -328,7 +328,7 @@ export function ComboSummaryBar({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="rounded shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-[12px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="rounded-[4px] shrink-0 border border-[#3A3A46] px-3 py-2 font-chrome text-[12px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           {open ? "Close Breakdown" : "View Breakdown"}
         </button>
@@ -338,7 +338,7 @@ export function ComboSummaryBar({
           <button
             type="button"
             disabled
-            className="rounded shrink-0 cursor-not-allowed border border-[#24242C] px-4 py-2 font-chrome text-[12px] font-bold  text-[#3A3A46]"
+            className="rounded-[4px] shrink-0 cursor-not-allowed border border-[#24242C] px-4 py-2 font-chrome text-[12px] font-bold  text-[#3A3A46]"
           >
             Proceed to Checkout
           </button>
@@ -347,7 +347,7 @@ export function ComboSummaryBar({
             href={`/checkout?combo=${selections
               .map((s) => s.variant.sku)
               .join(",")}`}
-            className="rounded shrink-0 bg-[#FF5722] px-4 py-2 font-chrome text-[12px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-[4px] shrink-0 bg-[#FF5722] px-4 py-2 font-chrome text-[12px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             {selections.length === 1
               ? "Checkout Single Item"
@@ -398,7 +398,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
           <SheetTrigger asChild>
             <button
               type="button"
-              className="rounded inline-flex h-11 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-4 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="rounded-[4px] inline-flex h-11 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-4 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               View Combo
             </button>

@@ -30,7 +30,7 @@ export default function RelatedLinksSection() {
             <Link
               key={href}
               href={href}
-              className="rounded group relative flex min-h-[180px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="rounded-[4px] group relative flex min-h-[180px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               <div>
                 <p className="font-display text-xl font-semibold text-[#F8FAFC]">

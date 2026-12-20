@@ -102,7 +102,7 @@ export default function ComboProductCard({
           aria-pressed={fav}
           aria-label={fav ? `Remove ${product.name} from favorites` : `Save ${product.name} to favorites`}
           onClick={toggleFav}
-          className="rounded ml-auto flex h-10 w-10 shrink-0 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 hover:border-[#24242C] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="rounded-[4px] ml-auto flex h-10 w-10 shrink-0 items-center justify-center border border-transparent text-[#94A3B8] transition-colors duration-150 hover:border-[#24242C] hover:text-[#FF5722] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           <svg
             key={String(fav)}
@@ -149,7 +149,7 @@ export default function ComboProductCard({
                   : `Add ${variant.label} to combo`
               }
               onClick={(event) => onSelect(variant.sku, event.currentTarget)}
-              className={cn("rounded ", 
+              className={cn("rounded-[4px] ", 
                 "group flex min-h-[60px] items-center gap-4 px-4 py-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                 active
                   ? "bg-[#0A0A0D]"
@@ -199,7 +199,7 @@ export default function ComboProductCard({
               {/* The explicit add affordance */}
               <span
                 className={cn(
-                  "rounded flex h-9 shrink-0 items-center justify-center px-3.5 font-chrome text-[11px] font-bold  transition-colors duration-150",
+                  "rounded-[4px] flex h-9 shrink-0 items-center justify-center px-3.5 font-chrome text-[11px] font-bold  transition-colors duration-150",
                   active
                     ? "bg-[#FF5722] text-white group-hover:bg-[#E4501C] group-hover:text-white"
                     : "border border-[#3A3A46] text-[#F8FAFC] group-hover:border-[#FF5722] group-hover:text-[#FF5722]",
@@ -217,7 +217,7 @@ export default function ComboProductCard({
             type="button"
             aria-expanded={showAll}
             onClick={() => setExpanded((v) => !v)}
-            className="rounded flex h-10 items-center justify-center font-chrome text-[11px] font-bold  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-[4px] flex h-10 items-center justify-center font-chrome text-[11px] font-bold  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             {showAll
               ? "Show Less"

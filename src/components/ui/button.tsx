@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export type ButtonVariant = "primary" | "outline" | "ghost";
 
 const base =
-  "inline-flex items-center justify-center rounded font-chrome font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center rounded-[4px] font-chrome font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "h-11 bg-[#FF5722] px-6 text-white hover:bg-[#E4501C]",
@@ -28,7 +28,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn("rounded ", base, variants[variant], className)}
+      className={cn("rounded-[4px] ", base, variants[variant], className)}
       {...props}
     />
   );
@@ -39,5 +39,5 @@ export function ButtonLink({
   className,
   ...props
 }: React.ComponentProps<typeof Link> & { variant?: ButtonVariant }) {
-  return <Link className={cn("rounded ", base, variants[variant], className)} {...props} />;
+  return <Link className={cn("rounded-[4px] ", base, variants[variant], className)} {...props} />;
 }

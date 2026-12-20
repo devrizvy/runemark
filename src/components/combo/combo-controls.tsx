@@ -87,7 +87,7 @@ export default function ComboControls({
         {pill ? (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-0 rounded bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
+            className="absolute left-0 top-0 rounded-[4px] bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
             style={{
               transform: `translate(${pill.x}px, ${pill.y}px)`,
               width: pill.w,
@@ -104,7 +104,7 @@ export default function ComboControls({
             if (el) chipRefs.current.set("all", el);
             else chipRefs.current.delete("all");
           }}
-          className={cn("rounded ", 
+          className={cn("rounded-[4px] ", 
             chipBase,
             "relative z-10",
             activeCategory === "all"
@@ -127,7 +127,7 @@ export default function ComboControls({
               if (el) chipRefs.current.set(category.id, el);
               else chipRefs.current.delete(category.id);
             }}
-            className={cn("rounded ", 
+            className={cn("rounded-[4px] ", 
               chipBase,
               "relative z-10",
               activeCategory === category.id
@@ -145,7 +145,7 @@ export default function ComboControls({
           type="button"
           aria-pressed={bestOnly}
           onClick={() => onBestOnly(!bestOnly)}
-          className={cn("rounded ", 
+          className={cn("rounded-[4px] ", 
             chipBase,
             bestOnly
               ? "border-[#FF5722] bg-[#FF5722] font-bold text-white"
@@ -172,7 +172,7 @@ export default function ComboControls({
               type="button"
               aria-pressed={syncDuration === option.value}
               onClick={() => onSyncDuration(option.value)}
-              className={cn("rounded ", 
+              className={cn("rounded-[4px] ", 
                 "border px-3 py-2 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                 i > 0 && "ml-1",
                 syncDuration === option.value

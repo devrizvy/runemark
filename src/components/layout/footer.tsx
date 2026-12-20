@@ -46,7 +46,7 @@ export default async function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="rounded py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded-[4px] py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 {label}
               </Link>

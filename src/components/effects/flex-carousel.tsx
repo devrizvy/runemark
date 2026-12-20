@@ -584,7 +584,7 @@ export default function FlexCarousel({
   return (
     <div
       ref={containerRef}
-      className={`rounded relative h-full w-full overflow-hidden bg-[#0A0A0D] ${className}`}
+      className={`rounded-[4px] relative h-full w-full overflow-hidden bg-[#0A0A0D] ${className}`}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       role="region"
@@ -611,7 +611,7 @@ export default function FlexCarousel({
               onClick={() => handleCardClick(i)}
               aria-label={item.title || `Slide ${i + 1}`}
               aria-pressed={isFocused}
-              className="rounded absolute left-0 top-0 cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F8FAFC]"
+              className="rounded-[4px] absolute left-0 top-0 cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F8FAFC]"
               style={{ width: `${cardSize.w}px`, height: `${cardSize.h}px`, opacity: 0 }}
             >
               {!webgl && (
@@ -657,7 +657,7 @@ export default function FlexCarousel({
               targetRef.current = i;
               setFocus(-1);
             }}
-            className={`rounded h-1 border-0 p-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8FAFC] ${
+            className={`rounded-[4px] h-1 border-0 p-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8FAFC] ${
               dotIndex === i ? 'w-6 bg-[#FF5722]' : 'w-3 bg-[#3A3A46] hover:bg-[#94A3B8]'
             }`}
           />

@@ -92,7 +92,7 @@ export default function CheckoutForm({
           </p>
           <Link
             href="/#catalog"
-            className="rounded mt-10 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-[4px] mt-10 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             BROWSE CATALOG
           </Link>
@@ -202,7 +202,7 @@ export default function CheckoutForm({
               </p>
               <Link
                 href="/#catalog"
-                className="rounded mt-5 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded-[4px] mt-5 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BACK TO CATALOG
               </Link>
@@ -375,7 +375,7 @@ export default function CheckoutForm({
                 <button
                   type="submit"
                   disabled={pending}
-                  className={cn("rounded ", 
+                  className={cn("rounded-[4px] ", 
                     "mt-1 inline-flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                     pending && "rm-shimmer cursor-wait",
                   )}
