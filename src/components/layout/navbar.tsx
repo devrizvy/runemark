@@ -40,7 +40,7 @@ export default function Navbar() {
             alt="Runemark"
             width={512}
             height={288}
-            className="h-10 w-auto select-none lg:hidden"
+            className="h-14 w-auto select-none lg:hidden"
             draggable={false}
           />
           {/* Alpha-transparent mark for the desktop bar */}
