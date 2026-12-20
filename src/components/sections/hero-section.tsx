@@ -103,7 +103,14 @@ export default function HeroSection() {
         <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 font-chrome text-[10px] underline uppercase text-[#94A3B8] lg:justify-center">
           {SPECS.map((spec) => {
             const [, label] = spec.split(" / ");
-            return <span key={spec}># {label}</span>;
+            return (
+              <span key={spec}>
+                <span aria-hidden="true" className="hidden lg:inline">
+                  #{" "}
+                </span>
+                {label}
+              </span>
+            );
           })}
         </div>
       </div>
