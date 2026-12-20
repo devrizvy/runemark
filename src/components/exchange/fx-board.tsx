@@ -13,6 +13,7 @@ import {
   type FxRatesPayload,
   type SecurityTier,
 } from "@/lib/fx";
+import CurrencySelect from "@/components/exchange/currency-select";
 import { FX_COMPLIANCE, FX_HANDOFF } from "@/config/fx";
 import { cn } from "@/lib/utils";
 
@@ -255,7 +256,7 @@ export default function FxBoard() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0"
-              className="w-full border-b border-[#24242C] bg-transparent pb-2 font-chrome text-2xl font-semibold tabular-nums text-[#F8FAFC] placeholder:text-[#3A3A46] transition-colors duration-150 focus:border-[#FF5722] focus:outline-none"
+              className="w-full border-b border-[#24242C] bg-transparent pb-2 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC] placeholder:text-[#3A3A46] transition-colors duration-150 focus:border-[#FF5722] focus:outline-none"
             />
             <CurrencySelect
               value={source}
@@ -264,6 +265,7 @@ export default function FxBoard() {
                 setSource(v);
                 if (v === target) setTarget(source);
               }}
+              label="Source currency"
             />
           </div>
         </div>
@@ -274,7 +276,7 @@ export default function FxBoard() {
             <p
               aria-live="polite"
               className={cn(
-                "w-full truncate border-b border-[#24242C] pb-2 font-chrome text-2xl font-semibold tabular-nums",
+                "w-full truncate border-b border-[#24242C] pb-2 font-chrome text-3xl font-semibold tabular-nums",
                 valid ? "text-[#F8FAFC]" : "text-[#3A3A46]",
               )}
             >
@@ -291,6 +293,7 @@ export default function FxBoard() {
                 setTarget(v);
                 if (v === source) setSource(target);
               }}
+              label="Target currency"
             />
           </div>
         </div>
@@ -314,13 +317,43 @@ export default function FxBoard() {
       {/* ─── Security tier preview ─── */}
       <div className="border-b border-[#24242C] px-6 py-5">
         <p className="font-chrome text-[12px] text-[#94A3B8]">{t.securityTier}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-4">
-          <span className="border border-[#FF5722] px-3 py-1.5 font-chrome text-[13px] font-bold text-[#FF5722]">
-            {tier}
-          </span>
-          <p className={cn("text-sm text-[#94A3B8]", boardFont(lang))}>
-            {t.tierNotes[tier]}
-          </p>
+        <div className="mt-3 grid gap-px border border-[#24242C] bg-[#24242C] md:grid-cols-3">
+          {(["Standard", "Enhanced", "High-Value"] as const).map((tierName) => (
+            <div
+              key={tierName}
+              className={cn(
+                "bg-[#141419] px-4 py-3.5",
+                tierName === tier && "bg-[#0A0A0D]",
+              )}
+              style={
+                tierName === tier
+                  ? { outline: "1px solid #FF5722", outlineOffset: "-1px" }
+                  : undefined
+              }
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={cn(
+                    "font-chrome text-[13px] font-bold",
+                    tierName === tier ? "text-[#FF5722]" : "text-[#94A3B8]",
+                  )}
+                >
+                  {tierName}
+                </span>
+                {tierName === tier ? (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#FF5722]" />
+                ) : null}
+              </div>
+              <p
+                className={cn(
+                  "mt-1.5 text-[13px] leading-relaxed text-[#94A3B8]",
+                  boardFont(lang),
+                )}
+              >
+                {t.tierNotes[tierName]}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -416,33 +449,6 @@ export default function FxBoard() {
         </div>
       ) : null}
     </div>
-  );
-}
-
-/* ─── Currency dropdown ─── */
-function CurrencySelect({
-  value,
-  options,
-  onChange,
-}: {
-  value: string;
-  options: string[];
-  onChange: (value: string) => void;
-}) {
-  return (
-    <select
-      aria-label="Currency"
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="shrink-0 border border-[#3A3A46] bg-[#0A0A0D] px-2 py-2 font-chrome text-[14px] font-bold text-[#F8FAFC] focus:border-[#FF5722] focus:outline-none"
-    >
-      {options.length === 0 ? <option value={value}>{value}</option> : null}
-      {options.map((code) => (
-        <option key={code} value={code}>
-          {code} · {currencyName(code)}
-        </option>
-      ))}
-    </select>
   );
 }
 
