@@ -11,7 +11,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Runemark"
-      className="relative flex w-full min-h-[dvh] flex-col justify-end overflow-hidden border-b border-[#24242C] bg-[#0A0A0D] lg:min-h-[calc(100dvh-4rem)] lg:justify-between"
+      className="relative flex w-full min-h-[100dvh] flex-col justify-end overflow-hidden border-b border-[#24242C] bg-[#0A0A0D] lg:min-h-[calc(100dvh-4rem)] lg:justify-between"
     >
       {/* ─── Background: AcidSquares ─── */}
       <div className="absolute inset-0 z-0">
@@ -53,42 +53,29 @@ export default function HeroSection() {
         {/* <h1 className="pointer-events-auto w-full max-w-xl text-8xl mb-4 font-semibold font-display text-[#F8FAFC]">
           Runemark
         </h1> */}
-        <Link
-          href="/"
-          aria-label="Runemark — Home"
-          className="group flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
-        >
-          <span className="flex items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/rm2.webp"
-              alt="Runemark"
-              width={512}
-              height={288}
-              className="w-76 max-w-2xl shrink-0 select-none md:w-2xl"
-              draggable={false}
-            />
-          </span>
-        </Link>
+        {/* Brand heading — text-led, two-tone like the site's other h1s */}
+        <h1 className="pointer-events-auto font-display text-[clamp(2.5rem,1.8rem+3.2vw,4.5rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
+          Runemark<span className="text-[#FF5722]">.</span>
+        </h1>
         {/* Subtitle — quiet, so the particle title leads */}
-        <p className="[text-wrap:pretty] max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base">
+        <p className="[text-wrap:pretty] max-w-md font-semibold font-chrome  text-sm leading-relaxed text-white md:text-base">
           Digital products, AI subscriptions, and global money exchange. Your
           single stop for the digital world.
         </p>
 
         {/* CTA row — full-width stacked buttons on mobile, row from lg */}
-        <div className="pointer-events-auto mt-8 flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:justify-center">
+        <div className="pointer-events-auto mt-4 flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:justify-center">
           <Link
             href="/ott"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] lg:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#F8FAFC] lg:w-auto"
           >
-            Explore OTT Vault
+            Explore Vault
           </Link>
           <Link
             href="/exchange"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] lg:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] lg:w-auto"
           >
-            Money Exchange
+            Exchange Money
           </Link>
         </div>
       </div>

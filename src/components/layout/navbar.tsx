@@ -33,14 +33,24 @@ export default function Navbar() {
           aria-label="Runemark — Home"
           className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
-          {/* Alpha-transparent logo — no blend modes, renders clean on iOS */}
+          {/* Mobile — animated wordmark; desktop — compact mark */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/rm2.webp"
+            alt="Runemark"
+            width={512}
+            height={288}
+            className="h-10 w-auto select-none lg:hidden"
+            draggable={false}
+          />
+          {/* Alpha-transparent mark for the desktop bar */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-mark.png"
             alt="Runemark"
             width={88}
             height={57}
-            className="h-8 w-auto select-none transition-transform duration-120 hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+            className="hidden h-8 w-auto select-none transition-transform duration-120 hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46] lg:block"
             draggable={false}
           />
         </Link>
