@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import ExchangeConverter from "@/components/exchange/exchange-converter";
-import { getCatalogForClient } from "@/data/catalog";
+import FxBoard from "@/components/exchange/fx-board";
+import { FX_COMPLIANCE } from "@/config/fx";
 
 export const metadata: Metadata = {
-  title: "Money Exchange — Runemark",
+  title: "Global Money Exchange — Runemark",
+  description:
+    "Live indicative INR to BDT and worldwide FX rates. Quote board and chat handoff only — no funds are settled on-site.",
 };
 
 /** How-it-works steps — a real sequence, so numbered markers are earned. */
 const STEPS = [
   {
     title: "Send the INR",
-    body: "Transfer the exact amount shown in the converter above.",
+    body: "Transfer the exact amount agreed in chat, with your RM-FX reference.",
   },
   {
     title: "We convert at the locked rate",
-    body: "No hidden spread. The rate on screen is the rate you get.",
+    body: "No hidden spread. The rate confirmed in chat is the rate you get.",
   },
   {
     title: "BDT settles with your order",
@@ -24,49 +26,34 @@ const STEPS = [
   },
 ] as const;
 
-/** Money exchange — live rate, converter, how it works. */
+/** Money exchange — indicative quote board, terms gate, chat handoff. */
 export default function ExchangePage() {
-  const { meta } = getCatalogForClient();
-  const rate = meta.exchangeRateInrToBdt;
-
   return (
     <main>
-      {/* ─── Header + converter (the page's dealt moment) ─── */}
+      {/* ─── Header + FX board (the page's dealt surface) ─── */}
       <section className="border-b border-[#24242C] bg-[#0A0A0D]">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-16 md:px-6">
-          <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
-            {/* Cat — leads the page on mobile, sits under the copy on desktop */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/money_cat.png"
-              alt=""
-              width={400}
-              height={480}
-              loading="lazy"
-              className="order-1 w-56 select-none self-center justify-self-center md:w-72 lg:order-3 lg:col-start-1 lg:row-start-3 lg:w-80"
-              draggable={false}
-            />
+          <h1 className="max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC]">
+            Money exchange,{" "}
+            <span className="text-[#FF5722]">without the queue</span>
+          </h1>
 
-            <h1 className="order-2 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold leading-[1.05] [text-wrap:balance] text-[#F8FAFC] lg:order-1 lg:col-span-2">
-              Money exchange,{" "}
-              <span className="text-[#FF5722]">without the queue</span>
-            </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#94A3B8]">
+            Pick your currencies, see an indicative rate, learn which
+            verification tier your deal size triggers — then continue in chat
+            with a trade reference. Worldwide ISO-4217 corridors, INR → BDT
+            featured.
+          </p>
 
-            {/* Copy — after the title on mobile, left column on desktop */}
-            <p className="order-3 [text-wrap:pretty] max-w-md font-chrome text-sm leading-relaxed text-[#94A3B8] md:text-base lg:order-2 lg:col-start-1 lg:row-start-2">
-              Send INR from anywhere and receive BDT at the live rate above.
-              No hidden spread, and the rate locks in the moment your order
-              is confirmed.
-            </p>
-
-            {/* Converter — right column on desktop, last on mobile */}
-            <div className="order-4 lg:col-start-2 lg:row-span-2 lg:row-start-2">
-              <ExchangeConverter
-                rate={rate}
-                rateDate={meta.rateDate}
-              />
-            </div>
+          <div className="mt-10">
+            <FxBoard />
           </div>
+
+          {/* Compliance separation note */}
+          <p className="mt-6 border-l-2 border-[#FF5722] bg-[#141419] px-5 py-4 text-sm leading-relaxed text-[#94A3B8]">
+            {FX_COMPLIANCE.note} The storefront checkout remains a separate,
+            separately-vetted flow.
+          </p>
         </div>
       </section>
 
@@ -106,7 +93,7 @@ export default function ExchangePage() {
             </p>
             <Link
               href="/ott"
-              className="rounded-[4px] inline-flex h-11 shrink-0 items-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[4px] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Browse the OTT Vault
             </Link>
