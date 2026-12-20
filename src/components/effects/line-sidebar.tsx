@@ -174,7 +174,7 @@ export default function LineSidebar({
   return (
     <nav
       aria-label="Page sections"
-      className={`rounded-full relative flex justify-start${showMarker ? " [padding-left:calc(var(--marker-length)+var(--marker-gap))]" : ""}${className ? ` ${className}` : ""}`}
+      className={`rounded relative flex justify-start${showMarker ? " [padding-left:calc(var(--marker-length)+var(--marker-gap))]" : ""}${className ? ` ${className}` : ""}`}
       style={
         {
           "--accent-color": accentColor,
@@ -204,7 +204,7 @@ export default function LineSidebar({
             }}
             aria-current={activeIdx === index ? "true" : undefined}
             onClick={() => handleClick(index, label)}
-            className={`rounded-full relative cursor-pointer before:absolute before:-inset-x-12 before:-inset-y-[6px] before:content-[''] ${tickClass}`}
+            className={`rounded relative cursor-pointer before:absolute before:-inset-x-12 before:-inset-y-[6px] before:content-[''] ${tickClass}`}
           >
             {showMarker && (
               <span

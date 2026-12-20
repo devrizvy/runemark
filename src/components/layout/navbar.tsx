@@ -32,7 +32,7 @@ export default function Navbar() {
         <Link
           href="/"
           aria-label="Runemark — Home"
-          className="rounded-full flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+          className="rounded flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
           {/* Mobile — animated wordmark; desktop — compact mark */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,7 +69,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={cn("rounded-full ", 
+                className={cn("rounded ", 
                   "group relative flex h-full items-center gap-1.5",
                   "font-chrome text-[14px] font-medium ",
                   "transition-colors duration-150",

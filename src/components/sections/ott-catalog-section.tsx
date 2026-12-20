@@ -116,7 +116,7 @@ export default function OttCatalogSection({
               type="button"
               aria-pressed={bestOnly}
               onClick={() => setBestOnly((v) => !v)}
-              className={`rounded-full h-11 shrink-0 border px-4 font-chrome text-[14px]  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
+              className={`rounded h-11 shrink-0 border px-4 font-chrome text-[14px]  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] ${
                 bestOnly
                   ? "border-[#FF5722] bg-[#FF5722] font-bold text-white"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]"
@@ -136,7 +136,7 @@ export default function OttCatalogSection({
             {pill ? (
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-0 rounded-full bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                className="absolute left-0 top-0 rounded bg-[#FF5722] transition-[transform,width,height] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]"
                 style={{
                   transform: `translate(${pill.x}px, ${pill.y}px)`,
                   width: pill.w,
@@ -154,7 +154,7 @@ export default function OttCatalogSection({
                 if (el) tabRefs.current.set("all", el);
                 else tabRefs.current.delete("all");
               }}
-              className={`rounded-full relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+              className={`rounded relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                 activeCategoryId === "all"
                   ? pill
                     ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
@@ -178,7 +178,7 @@ export default function OttCatalogSection({
                     if (el) tabRefs.current.set(cat.id, el);
                     else tabRefs.current.delete(cat.id);
                   }}
-                  className={`rounded-full relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
+                  className={`rounded relative z-10 shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px] ${
                     isActive
                       ? pill
                         ? "border-transparent bg-transparent font-bold text-[#0A0A0D]"
@@ -213,7 +213,7 @@ export default function OttCatalogSection({
                   setBestOnly(false);
                   setActiveCategoryId("all");
                 }}
-                className="rounded-full mt-4 h-10 border border-[#3A3A46] px-5 font-chrome text-[14px]  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded mt-4 h-10 border border-[#3A3A46] px-5 font-chrome text-[14px]  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 CLEAR FILTERS
               </button>
@@ -230,7 +230,7 @@ export default function OttCatalogSection({
               </p>
               <Link
                 href="/combo"
-                className="rounded-full mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded mt-4 inline-flex h-10 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BUILD COMBO
               </Link>

@@ -75,7 +75,7 @@ export default function ComboPresets({
               type="button"
               disabled={items.length === 0}
               onClick={() => onLoad(items.map((i) => i.variant.sku))}
-              className={cn("rounded-full ", 
+              className={cn("rounded ", 
                 "mt-5 inline-flex h-10 items-center justify-center border px-5 font-chrome text-[14px] font-bold  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                 items.length === 0
                   ? "cursor-not-allowed border-[#24242C] text-[#3A3A46]"

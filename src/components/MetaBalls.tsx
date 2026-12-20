@@ -668,7 +668,7 @@ const MetaBalls = ({
   });
 
   return (
-    <div ref={containerRef} className={`rounded-full relative h-full w-full ${className}`.trim()} style={style}>
+    <div ref={containerRef} className={`rounded relative h-full w-full ${className}`.trim()} style={style}>
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   );

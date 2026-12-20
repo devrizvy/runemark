@@ -61,7 +61,7 @@ export default async function ProductDetailsPage({
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6">
         <Link
           href="/#catalog"
-          className="rounded-full inline-block py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="rounded inline-block py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           Back to catalog
         </Link>
@@ -145,7 +145,7 @@ export default async function ProductDetailsPage({
                     {variant.inStock && (
                       <Link
                         href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-                        className="rounded-full inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] hover:border-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                        className="rounded inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] hover:border-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                       >
                         Order
                       </Link>

@@ -88,7 +88,7 @@ export default function PlatformCard({
           </p>
         </div>
 
-        <span className="rounded-full inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap border border-[#3A3A46] px-4 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 group-hover:border-[#FF5722] group-hover:bg-[#FF5722] group-hover:text-white @[240px]:w-auto">
+        <span className="rounded inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap border border-[#3A3A46] px-4 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 group-hover:border-[#FF5722] group-hover:bg-[#FF5722] group-hover:text-white @[240px]:w-auto">
           View Details
         </span>
       </div>

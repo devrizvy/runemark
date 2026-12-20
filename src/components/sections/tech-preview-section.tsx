@@ -20,7 +20,7 @@ export default function TechPreviewSection() {
           </h2>
           <Link
             href="/tech"
-            className="rounded-full inline-flex h-10 shrink-0 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded inline-flex h-10 shrink-0 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             GET NOTIFIED
           </Link>

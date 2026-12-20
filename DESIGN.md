@@ -86,7 +86,7 @@ Rules:
 
 ## 6. Component Rules
 
-- Buttons: `rounded-full`, white text (`text-white` on primary), normal case —
+- Buttons: `rounded` (subtle 4px — near-square), white text (`text-white` on primary), normal case —
   use the global `Button`/`ButtonLink` (`src/components/ui/button.tsx`).
   - Primary: `bg-[#FF5722] text-[#0A0A0D]`, hover `bg-[#F8FAFC]`.
   - Outline: `border border-[#24242C]`, hover `border-[#3A3A46]`.
