@@ -1,4 +1,4 @@
-export type NavBadge = "SOON" | null;
+export type NavBadge = "Soon" | null;
 
 export type NavItem = {
   /** Uppercase label rendered in the nav rail. */
@@ -15,7 +15,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Exchange", href: "/exchange", badge: null },
   { label: "Build Combo", href: "/combo", badge: null },
   { label: "Mega Deals", href: "/deals", badge: null },
-  { label: "Tech", href: "/tech", badge: "SOON" },
+  { label: "Tech", href: "/tech", badge: "Soon" },
 ] as const;
 
 /** Routes rendered as lightweight placeholder pages. */

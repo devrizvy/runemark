@@ -7,6 +7,7 @@ import MobileNav from "@/components/layout/mobile-nav";
 import TrackOrderDialog from "@/components/layout/track-order-dialog";
 import { NAV_ITEMS } from "@/config/navigation";
 import { cn } from "@/lib/utils";
+import { Button, ButtonLink } from "@/components/ui/button";
 
 /** Sticky ArtCraft navbar: brand, numbered nav rail, utilities.
  *  On the homepage's mobile layout the bar floats transparently over the
@@ -25,13 +26,13 @@ export default function Navbar() {
         "lg:sticky lg:top-0 lg:z-50 lg:border-b lg:border-[#24242C] lg:bg-[#0A0A0DF2] lg:backdrop-blur-sm lg:pt-0",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-6">
         {/* Brand — cropped mark, black canvas blends away on the navbar */}
         {/* Brand — alpha-transparent mark, renders clean on every engine */}
         <Link
           href="/"
           aria-label="Runemark — Home"
-          className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
+          className="rounded-full flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A3A46]"
         >
           {/* Mobile — animated wordmark; desktop — compact mark */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,7 +41,7 @@ export default function Navbar() {
             alt="Runemark"
             width={512}
             height={288}
-            className="h-14 w-auto select-none lg:hidden"
+            className="h-22 w-auto select-none lg:hidden"
             draggable={false}
           />
           {/* Alpha-transparent mark for the desktop bar */}
@@ -68,9 +69,9 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={cn(
+                className={cn("rounded-full ", 
                   "group relative flex h-full items-center gap-1.5",
-                  "font-chrome text-[14px] font-medium uppercase",
+                  "font-chrome text-[14px] font-medium ",
                   "transition-colors duration-150",
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]",
                   isActive
@@ -105,21 +106,22 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
             <TrackOrderDialog>
-              <button
-                type="button"
-                className="border border-[#24242C] px-5 py-2.5 font-chrome text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              <Button
+                variant="outline"
+                className="h-10 px-5 font-medium"
               >
                 Track order
-              </button>
+              </Button>
             </TrackOrderDialog>
           </div>
 
-          <Link
+          <ButtonLink
             href="/ott"
-            className="hidden h-10 items-center whitespace-nowrap border border-[#FF5722] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] lg:inline-flex"
+            variant="primary"
+            className="hidden h-10 px-5 whitespace-nowrap lg:inline-flex"
           >
             Order now
-          </Link>
+          </ButtonLink>
 
           <MobileNav />
         </div>

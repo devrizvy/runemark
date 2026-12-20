@@ -96,7 +96,7 @@ export default function PageScrollSidebar() {
     <div className="pointer-events-auto fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 xl:flex">
       {/* ─── Live scroll HUD ─── */}
       <div className="border border-[#24242C] bg-[#0A0A0D]/90 px-2.5 py-1.5">
-        <p className="font-chrome text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+        <p className="font-chrome text-[10px]  tracking-[0.15em] text-[#94A3B8]">
           <span className="tabular-nums text-[#FF5722]">{pctStr}%</span>
           <span className="mx-1">·</span>
           {activeLabel}

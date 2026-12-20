@@ -24,17 +24,17 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
 
   return (
     <div className="border border-[#24242C] bg-[#0A0A0D]">
-      <div className="border-b border-[#24242C] px-6 py-4 font-chrome text-[14px] uppercase text-[#94A3B8]">
-        CURRENT RATE · {formattedDate}
+      <div className="border-b border-[#24242C] px-6 py-4 font-chrome text-[14px]  text-[#94A3B8]">
+        Current Rate · {formattedDate}
       </div>
       <div className="grid sm:grid-cols-[1fr_auto_1fr] sm:items-center">
         {/* You send */}
         <div className="border-b border-[#24242C] p-6 sm:border-b-0 sm:border-r">
           <label
             htmlFor="inr-amount"
-            className="font-chrome text-[14px] uppercase text-[#94A3B8]"
+            className="font-chrome text-[14px]  text-[#94A3B8]"
           >
-            YOU SEND
+            You Send
           </label>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="font-chrome text-2xl font-semibold text-[#94A3B8]">
@@ -54,7 +54,7 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
         </div>
 
         {/* Rate */}
-        <div className="flex items-center justify-center gap-3 border-b border-[#24242C] px-6 py-4 font-chrome text-sm uppercase text-[#94A3B8] sm:border-b-0 sm:border-r sm:flex-col sm:gap-1 sm:py-0">
+        <div className="flex items-center justify-center gap-3 border-b border-[#24242C] px-6 py-4 font-chrome text-sm  text-[#94A3B8] sm:border-b-0 sm:border-r sm:flex-col sm:gap-1 sm:py-0">
           <span>₹1</span>
           <span className="text-[#FF5722] text-2xl font-semibold">=</span>
           <span>৳{rate.toFixed(4)}</span>
@@ -62,8 +62,8 @@ export default function ExchangeConverter({ rate, rateDate }: ExchangeConverterP
 
         {/* You receive */}
         <div aria-live="polite" className="p-6">
-          <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
-            YOU RECEIVE
+          <p className="font-chrome text-[14px]  text-[#94A3B8]">
+            You Receive
           </p>
           <p className="mt-3 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC]">
             <span className={valid ? '' : 'text-[#3A3A46]'}>৳{bdt.toLocaleString('en-IN')}</span>

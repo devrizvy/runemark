@@ -25,7 +25,7 @@ export default function SectionPlaceholder({
         </p>
         <Link
           href="/"
-          className="mt-10 inline-block border border-[#24242C] px-6 py-3 font-chrome text-[14px] font-medium uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46]"
+          className="rounded-full mt-10 inline-block border border-[#24242C] px-6 py-3 font-chrome text-[14px] font-medium  text-[#F8FAFC] transition-colors duration-150 hover:border-[#3A3A46]"
         >
           Back to home
         </Link>

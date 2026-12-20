@@ -1,11 +1,11 @@
 import Link from 'next/link';
 const FOOTER_LINKS = [
-  { href: '/ott', label: 'OTT VAULT' },
-  { href: '/exchange', label: 'EXCHANGE' },
-  { href: '/combo', label: 'BUILD COMBO' },
-  { href: '/deals', label: 'MEGA DEALS' },
-  { href: '/tech', label: 'TECH' },
-  { href: '/track', label: 'TRACK ORDER' },
+  { href: '/ott', label: 'OTT Vault' },
+  { href: '/exchange', label: 'Exchange' },
+  { href: '/combo', label: 'Build Combo' },
+  { href: '/deals', label: 'Mega Deals' },
+  { href: '/tech', label: 'Tech' },
+  { href: '/track', label: 'Track Order' },
 ] as const;
 
 /** Cached so the prerendered page has a stable copyright year. */
@@ -29,7 +29,7 @@ export default async function Footer() {
           {/* Brand */}
           <div>
             <p className="font-display text-lg font-semibold text-[#F8FAFC]">
-              RUNEMARK
+              Runemark
             </p>
             <p className="[text-wrap:pretty] mt-2 max-w-xs text-sm leading-relaxed text-[#94A3B8]">
               Instant OTT subscriptions, transparent money exchange, and
@@ -46,7 +46,7 @@ export default async function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="py-2 font-chrome text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded-full py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 {label}
               </Link>
@@ -56,7 +56,7 @@ export default async function Footer() {
 
         {/* Bottom rule */}
         <div className="mt-12 border-t border-[#24242C] pt-6">
-          <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
+          <p className="font-chrome text-[14px]  text-[#94A3B8]">
             © {year} Runemark · Dhaka · All rights
             reserved
           </p>

@@ -20,7 +20,7 @@ export default function TechPreviewSection() {
           </h2>
           <Link
             href="/tech"
-            className="inline-flex h-10 shrink-0 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-full inline-flex h-10 shrink-0 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             GET NOTIFIED
           </Link>
@@ -34,15 +34,15 @@ export default function TechPreviewSection() {
               className="group flex min-h-[200px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419]"
             >
               <div className="flex items-start justify-end gap-4">
-                <span className="border border-[#24242C] px-2 py-0.5 font-chrome text-[14px] uppercase text-[#94A3B8]">
-                  COMING SOON
+                <span className="border border-[#24242C] px-2 py-0.5 font-chrome text-[14px]  text-[#94A3B8]">
+                  Coming Soon
                 </span>
               </div>
               <div>
                 <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
                   {name}
                 </h3>
-                <p className="mt-2 font-chrome text-[14px] uppercase text-[#94A3B8]">
+                <p className="mt-2 font-chrome text-[14px]  text-[#94A3B8]">
                   {note}
                 </p>
               </div>

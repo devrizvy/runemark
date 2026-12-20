@@ -6,17 +6,17 @@ import type { ComboPricing } from "@/data/combo-rules";
 /* ─── Segmented tiered progress bar ─── */
 
 const SEGMENTS = [
-  { id: "items", marker: "01", label: "PICK ITEMS", min: 1 },
-  { id: "tier-8", marker: "02", label: "8% OFF", min: 2 },
-  { id: "tier-12", marker: "03", label: "12% OFF", min: 3 },
-  { id: "tier-15", marker: "04+", label: "15% OFF", min: 4 },
+  { id: "items", marker: "01", label: "Pick Items", min: 1 },
+  { id: "tier-8", marker: "02", label: "8% Off", min: 2 },
+  { id: "tier-12", marker: "03", label: "12% Off", min: 3 },
+  { id: "tier-15", marker: "04+", label: "15% Off", min: 4 },
 ] as const;
 
 function statusLine(itemCount: number, pricing: ComboPricing): string {
-  if (itemCount === 0) return "ADD 2 APPS TO UNLOCK 8% OFF";
+  if (itemCount === 0) return "Add 2 apps to unlock 8% off";
   if (pricing.nextTier) {
     const n = pricing.itemsToNextTier ?? 1;
-    return `ADD ${n} MORE APP${n === 1 ? "" : "S"} TO UNLOCK ${pricing.nextTier.discountPercent}% OFF`;
+    return `Add ${n} more app${n === 1 ? "" : "s"} to unlock ${pricing.nextTier.discountPercent}% off`;
   }
   return `${pricing.discountPercent}% COMBO UNLOCKED · SAVING ${pricing.discountBdt} BDT`;
 }
@@ -39,9 +39,9 @@ export default function ComboProgress({
               key={segment.id}
               aria-current={reached ? "step" : undefined}
               className={cn(
-                "flex flex-col gap-0.5 px-2 py-2 text-center font-chrome text-[11px] uppercase leading-tight sm:text-xs",
+                "flex flex-col gap-0.5 px-2 py-2 text-center font-chrome text-[11px]  leading-tight sm:text-xs",
                 reached
-                  ? "bg-[#FF5722] font-bold text-[#0A0A0D]"
+                  ? "bg-[#FF5722] font-bold text-white"
                   : "border border-[#24242C] text-[#3A3A46]",
               )}
             >
@@ -51,7 +51,7 @@ export default function ComboProgress({
           );
         })}
       </div>
-      <p className="mt-3 font-chrome text-[14px] uppercase text-[#94A3B8]">
+      <p className="mt-3 font-chrome text-[14px]  text-[#94A3B8]">
         {statusLine(itemCount, pricing)}
       </p>
     </div>

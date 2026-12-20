@@ -58,7 +58,7 @@ export default function TrackOrderDialog({
           <DialogFooter>
             <button
               type="submit"
-              className="w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 font-chrome text-[14px] font-medium uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="rounded-full w-full border border-[#FF5722] bg-[#FF5722] px-5 py-3 font-chrome text-[14px] font-medium  text-white transition-colors duration-150 hover:bg-[#E4501C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               Track order
             </button>

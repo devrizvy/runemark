@@ -36,7 +36,8 @@ export default async function ProductDetailsPage({
   const fromVariant = product.variants.reduce((a, b) =>
     b.priceBdt < a.priceBdt ? b : a,
   );
-  const accessLabel = fromVariant.accessType.replace(/_/g, " ").toUpperCase();
+  const spaced = fromVariant.accessType.replace(/_/g, " ");
+  const accessLabel = spaced.charAt(0).toUpperCase() + spaced.slice(1);
   const [featureBlock, ...prose] = fromVariant.description.split(/\n{2,}/);
   const features = featureBlock
     .split("\n")
@@ -60,7 +61,7 @@ export default async function ProductDetailsPage({
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 md:px-6">
         <Link
           href="/#catalog"
-          className="inline-block py-2 font-chrome text-[14px] uppercase text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+          className="rounded-full inline-block py-2 font-chrome text-[14px]  text-[#94A3B8] transition-colors duration-150 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
         >
           Back to catalog
         </Link>
@@ -80,8 +81,8 @@ export default async function ProductDetailsPage({
             {product.name}
           </h1>
         </div>
-        <p className="mt-3 font-chrome text-[14px] uppercase text-[#94A3B8]" data-reveal>
-          {accessLabel} · {product.variants.length} PLANS
+        <p className="mt-3 font-chrome text-[14px]  text-[#94A3B8]" data-reveal>
+          {accessLabel} · {product.variants.length} Plans
         </p>
 
         {/* Features + plans */}
@@ -112,8 +113,8 @@ export default async function ProductDetailsPage({
 
           {/* Right: every plan, number first then BDT */}
           <div data-reveal>
-            <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
-              CHOOSE YOUR PLAN
+            <p className="font-chrome text-[14px]  text-[#94A3B8]">
+              Choose your plan
             </p>
             <ul
               className="mt-4 border border-[#24242C]"
@@ -128,8 +129,8 @@ export default async function ProductDetailsPage({
                     <p className="font-chrome text-[14px] text-[#F8FAFC]">
                       {variant.label}
                       {!variant.inStock && (
-                        <span className="ml-2 uppercase text-[#FF5722]">
-                          OUT OF STOCK
+                        <span className="ml-2  text-[#FF5722]">
+                          Out of Stock
                         </span>
                       )}
                     </p>
@@ -144,7 +145,7 @@ export default async function ProductDetailsPage({
                     {variant.inStock && (
                       <Link
                         href={`/checkout?product=${product.slug}&variant=${variant.id}`}
-                        className="inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] hover:border-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                        className="rounded-full inline-flex h-10 items-center whitespace-nowrap border border-[#3A3A46] bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] hover:border-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
                       >
                         Order
                       </Link>

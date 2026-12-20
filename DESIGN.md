@@ -46,14 +46,14 @@ Rules:
 | --- | --- | --- |
 | Display / wordmark / dialog headings | Clash Display | `font-semibold` |
 | Body / inputs | Inter | default |
-| Interface chrome (nav, buttons, badges, meta, prices) | Inter via `font-chrome` | `uppercase`, weights 400–700, `tabular-nums` for prices |
+| Interface chrome (nav, buttons, badges, meta, prices) | Inter via `font-chrome` | normal case (project decision: no uppercase), weights 400–700, `tabular-nums` for prices |
 
 Rules:
 
 - `font-chrome` is for **interface chrome** (nav, buttons, badges, meta, prices), never body copy.
 - Chrome is Inter — the same `--font-inter` next/font instance as the body — with
-  `letter-spacing: 0.03em` built into the `font-chrome` utility (uppercase
-  micro-labels need the tracking mono's uniform widths never required).
+  `letter-spacing: 0.03em` built into the `font-chrome` utility (labels keep
+  light tracking after the mono removal).
   The mono family was removed by decision; no `ui-monospace` fallback.
 - Uppercase chrome never touches headings.
 - Wordmark is the only Clash Display element in the navbar; it sets the scale for
@@ -86,10 +86,11 @@ Rules:
 
 ## 6. Component Rules
 
-- Buttons: `rounded-none`, `text-[11px] font-medium uppercase`.
+- Buttons: `rounded-full`, white text (`text-white` on primary), normal case —
+  use the global `Button`/`ButtonLink` (`src/components/ui/button.tsx`).
   - Primary: `bg-[#FF5722] text-[#0A0A0D]`, hover `bg-[#F8FAFC]`.
   - Outline: `border border-[#24242C]`, hover `border-[#3A3A46]`.
-- Badges: `text-[9px] uppercase`, 1px hairline border.
+- Badges: `text-[9px]`, 1px hairline border.
 - Inputs: `bg-[#0A0A0D] border border-[#24242C]`, focus `border-[#3A3A46]`.
 - Overlays (Sheet/Dialog): `bg-[#141419] border border-[#24242C] rounded-none
   shadow-none`.

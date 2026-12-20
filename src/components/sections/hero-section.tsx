@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 
+import { ButtonLink } from '@/components/ui/button';
+
 import AcidSquares from '@/components/AcidSquares';
 
 
@@ -44,7 +46,7 @@ export default function HeroSection() {
       {/* The alpha-transparent logos carry no blend modes — z-index is safe here. */}
       <div className="pointer-events-none relative mt-auto flex flex-col items-start px-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-20 text-left md:px-6 lg:mt-0 lg:flex-1 lg:items-center lg:justify-center lg:py-20 lg:text-center">
         {/* Editorial kicker */}
-        {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
+        {/*<div className="pointer-events-auto mb-6 border border-[#24242C] bg-[#0A0A0D]/90 px-3 py-1.5 font-chrome text-[14px] font-medium  text-[#94A3B8]">
           <span className="text-[#FF5722]">00/</span> OTT VAULT · FX EXCHANGE
           · TECH
         </div>*/}
@@ -65,18 +67,20 @@ export default function HeroSection() {
 
         {/* CTA row — full-width stacked buttons on mobile, row from lg */}
         <div className="pointer-events-auto mt-4 flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:justify-center">
-          <Link
+          <ButtonLink
             href="/ott"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#FF5722] px-5 font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#F8FAFC] lg:w-auto"
+            variant="primary"
+            className="w-full hover:bg-[#E4501C] lg:w-auto"
           >
             Explore Vault
-          </Link>
-          <Link
+          </ButtonLink>
+          <ButtonLink
             href="/exchange"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 border border-[#3A3A46] bg-[#0A0A0D]/80 px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] lg:w-auto"
+            variant="outline"
+            className="h-11 w-full bg-[#0A0A0D]/80 hover:bg-[#F8FAFC] hover:text-[#0A0A0D] lg:w-auto"
           >
             Exchange Money
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </section>

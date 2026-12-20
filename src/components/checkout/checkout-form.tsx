@@ -80,8 +80,8 @@ export default function CheckoutForm({
     return (
       <section className="border-b border-[#24242C]">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
-          <p className="font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
-            CHECKOUT
+          <p className="font-chrome text-[14px] font-medium  text-[#94A3B8]">
+            Checkout
           </p>
           <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
             Pick a plan <span className="text-[#FF5722]">first.</span>
@@ -92,7 +92,7 @@ export default function CheckoutForm({
           </p>
           <Link
             href="/#catalog"
-            className="mt-10 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+            className="rounded-full mt-10 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
           >
             BROWSE CATALOG
           </Link>
@@ -103,7 +103,7 @@ export default function CheckoutForm({
 
   const accessLabel = comboMode
     ? ""
-    : variant!.accessType.replace(/_/g, " ").toUpperCase();
+    : variant!.accessType.replace(/_/g, " ").toLowerCase();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -124,38 +124,38 @@ export default function CheckoutForm({
     ? [
         ...combo!.items.map(
           ({ product, variant }) =>
-            [product.name.toUpperCase(), `${variant.label} · ${variant.sku}`] as [
+            [product.name, `${variant.label} · ${variant.sku}`] as [
               string,
               string,
             ],
         ),
-        ["TOTAL", `${combo!.pricing.totalBdt.toLocaleString("en-IN")} BDT`],
+        ["Total", `${combo!.pricing.totalBdt.toLocaleString("en-IN")} BDT`],
       ]
     : [
-        ["PLATFORM", product!.name],
-        ["PLAN", variant!.label],
-        ["SKU", variant!.sku],
-        ["TOTAL", `${variant!.priceBdt.toLocaleString("en-IN")} BDT`],
+        ["Platform", product!.name],
+        ["Plan", variant!.label],
+        ["Sku", variant!.sku],
+        ["Total", `${variant!.priceBdt.toLocaleString("en-IN")} BDT`],
       ];
 
   const summaryRows: [string, string][] = comboMode
     ? [
-        ["ITEMS", `${combo!.pricing.itemCount}`],
-        ["ACCESS", "MIXED · SEE ITEMS"],
+        ["Items", `${combo!.pricing.itemCount}`],
+        ["Access", "Mixed · See Items"],
       ]
     : [
-        ["PLATFORM", product!.name],
-        ["PLAN", variant!.label],
-        ["SKU", variant!.sku],
-        ["ACCESS", accessLabel],
+        ["Platform", product!.name],
+        ["Plan", variant!.label],
+        ["Sku", variant!.sku],
+        ["Access", accessLabel],
       ];
 
   return (
     <section className="border-b border-[#24242C] bg-[#0A0A0D]">
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
         {/* Section Header */}
-        <p className="font-chrome text-[14px] font-medium uppercase text-[#94A3B8]">
-          CHECKOUT
+        <p className="font-chrome text-[14px] font-medium  text-[#94A3B8]">
+          Checkout
         </p>
         <h1 className="mt-6 max-w-2xl font-heading text-[clamp(2.25rem,1.6rem+2vw,3rem)] font-semibold text-[#F8FAFC] md:leading-[1.05]">
           Confirm <span className="text-[#FF5722]">your order.</span>
@@ -165,7 +165,7 @@ export default function CheckoutForm({
           /* ─── Confirmation ─── */
           <div className="mt-12 max-w-xl border border-[#24242C]">
             <div className="border-b border-[#24242C] px-6 py-5">
-              <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
+              <p className="font-chrome text-[14px]  text-[#94A3B8]">
                 ORDER RECORDED
               </p>
               <p className="mt-2 font-chrome text-xl font-semibold tabular-nums text-[#FF5722]">
@@ -178,16 +178,16 @@ export default function CheckoutForm({
                   key={term}
                   className={cn(
                     "flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5",
-                    term === "TOTAL" && "border-b-0",
+                    term === "Total" && "border-b-0",
                   )}
                 >
-                  <dt className={cn("uppercase", term === "TOTAL" ? "text-[#F8FAFC]" : "text-[#94A3B8]")}>
+                  <dt className={cn("", term === "Total" ? "text-[#F8FAFC]" : "text-[#94A3B8]")}>
                     {term}
                   </dt>
                   <dd
                     className={cn(
                       "text-right text-[#F8FAFC]",
-                      term === "TOTAL" && "font-semibold",
+                      term === "Total" && "font-semibold",
                     )}
                   >
                     {value}
@@ -202,7 +202,7 @@ export default function CheckoutForm({
               </p>
               <Link
                 href="/#catalog"
-                className="mt-5 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold uppercase text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
+                className="rounded-full mt-5 inline-flex h-11 items-center border border-[#3A3A46] px-5 font-chrome text-[14px] font-bold  text-[#F8FAFC] transition-colors duration-150 hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]"
               >
                 BACK TO CATALOG
               </Link>
@@ -214,8 +214,8 @@ export default function CheckoutForm({
             {/* Order summary */}
             <div className="flex flex-col bg-[#0A0A0D]">
               <div className="border-b border-[#24242C] px-6 py-5">
-                <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
-                  ORDER SUMMARY
+                <p className="font-chrome text-[14px]  text-[#94A3B8]">
+                  Order Summary
                 </p>
               </div>
               <dl className="font-chrome text-[14px]">
@@ -224,7 +224,7 @@ export default function CheckoutForm({
                     key={term}
                     className="flex items-baseline justify-between gap-3 border-b border-[#24242C] px-6 py-2.5"
                   >
-                    <dt className="uppercase text-[#94A3B8]">
+                    <dt className=" text-[#94A3B8]">
                       {term}
                     </dt>
                     <dd className="text-right text-[#F8FAFC]">{value}</dd>
@@ -260,7 +260,7 @@ export default function CheckoutForm({
                   </ul>
                   <div className="mt-5 flex flex-col gap-2 border-t border-[#24242C] pt-4 font-chrome text-[14px]">
                     <div className="flex justify-between">
-                      <span className="uppercase text-[#94A3B8]">Subtotal</span>
+                      <span className=" text-[#94A3B8]">Subtotal</span>
                       <span
                         className={cn(
                           "tabular-nums",
@@ -274,7 +274,7 @@ export default function CheckoutForm({
                     </div>
                     {combo!.pricing.discountPercent > 0 ? (
                       <div className="flex justify-between">
-                        <span className="uppercase text-[#FF5722]">
+                        <span className=" text-[#FF5722]">
                           COMBO · −{combo!.pricing.discountPercent}%
                         </span>
                         <span className="tabular-nums text-[#FF5722]">
@@ -284,7 +284,7 @@ export default function CheckoutForm({
                       </div>
                     ) : null}
                     <div className="mt-1 flex justify-between border-t border-[#24242C] pt-3">
-                      <span className="uppercase text-[#F8FAFC]">TOTAL</span>
+                      <span className=" text-[#F8FAFC]">Total</span>
                       <span className="text-xl font-semibold tabular-nums text-[#F8FAFC]">
                         {combo!.pricing.totalBdt.toLocaleString("en-IN")}{" "}
                         <span className="text-xs font-medium text-[#94A3B8]">
@@ -296,7 +296,7 @@ export default function CheckoutForm({
                 </div>
               ) : (
                 <div className="mt-auto px-6 py-5">
-                  <p className="font-chrome text-[14px] uppercase text-[#94A3B8]">
+                  <p className="font-chrome text-[14px]  text-[#94A3B8]">
                     TOTAL · BDT
                   </p>
                   <p className="mt-2 font-chrome text-3xl font-semibold tabular-nums text-[#F8FAFC]">
@@ -317,7 +317,7 @@ export default function CheckoutForm({
                   <div key={id}>
                     <label
                       htmlFor={id}
-                      className="font-chrome text-[14px] uppercase text-[#94A3B8]"
+                      className="font-chrome text-[14px]  text-[#94A3B8]"
                     >
                       {label}
                     </label>
@@ -344,7 +344,7 @@ export default function CheckoutForm({
                     {errors[id] ? (
                       <p
                         id={`${id}-error`}
-                        className="mt-1.5 font-chrome text-[14px] uppercase text-[#FF5722]"
+                        className="mt-1.5 font-chrome text-[14px]  text-[#FF5722]"
                       >
                         {errors[id]}
                       </p>
@@ -355,7 +355,7 @@ export default function CheckoutForm({
                 <div>
                   <label
                     htmlFor="notes"
-                    className="font-chrome text-[14px] uppercase text-[#94A3B8]"
+                    className="font-chrome text-[14px]  text-[#94A3B8]"
                   >
                     Notes (optional)
                   </label>
@@ -375,12 +375,12 @@ export default function CheckoutForm({
                 <button
                   type="submit"
                   disabled={pending}
-                  className={cn(
-                    "mt-1 inline-flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold uppercase text-[#0A0A0D] transition-colors duration-150 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+                  className={cn("rounded-full ", 
+                    "mt-1 inline-flex h-11 w-full items-center justify-center bg-[#FF5722] font-chrome text-[14px] font-bold  text-white transition-colors duration-150 hover:bg-[#E4501C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                     pending && "rm-shimmer cursor-wait",
                   )}
                 >
-                  {pending ? "PLACING ORDER…" : "PLACE ORDER"}
+                  {pending ? "Placing Order…" : "Place Order"}
                 </button>
                 <p className="font-inter text-xs leading-relaxed text-[#94A3B8]">
                   No payment is taken on this page yet — a confirmation step

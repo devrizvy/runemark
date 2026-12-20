@@ -13,7 +13,7 @@ export interface ResolvedPreset {
   discountPercent: number;
 }
 
-/** 3-card preset strip. LOAD KIT replaces the builder selection. */
+/** 3-card preset strip. Load Kit replaces the builder selection. */
 export default function ComboPresets({
   presets,
   activeSkus,
@@ -38,8 +38,8 @@ export default function ComboPresets({
             )}
           >
             {isActive ? (
-              <p className="absolute right-0 top-0 bg-[#FF5722] px-2 py-1 font-chrome text-[10px] font-bold uppercase text-[#0A0A0D]">
-                IN BUILDER
+              <p className="absolute right-0 top-0 bg-[#FF5722] px-2 py-1 font-chrome text-[10px] font-bold  text-white">
+                In Builder
               </p>
             ) : null}
 
@@ -75,16 +75,16 @@ export default function ComboPresets({
               type="button"
               disabled={items.length === 0}
               onClick={() => onLoad(items.map((i) => i.variant.sku))}
-              className={cn(
-                "mt-5 inline-flex h-10 items-center justify-center border px-5 font-chrome text-[14px] font-bold uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+              className={cn("rounded-full ", 
+                "mt-5 inline-flex h-10 items-center justify-center border px-5 font-chrome text-[14px] font-bold  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
                 items.length === 0
                   ? "cursor-not-allowed border-[#24242C] text-[#3A3A46]"
                   : isActive
-                    ? "border-[#FF5722] text-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D]"
-                    : "border-[#3A3A46] text-[#F8FAFC] hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-[#0A0A0D]",
+                    ? "border-[#FF5722] text-[#FF5722] hover:bg-[#FF5722] hover:text-white"
+                    : "border-[#3A3A46] text-[#F8FAFC] hover:border-[#FF5722] hover:bg-[#FF5722] hover:text-white",
               )}
             >
-              {isActive ? "LOADED" : "LOAD KIT"}
+              {isActive ? "Loaded" : "Load Kit"}
             </button>
           </div>
         );

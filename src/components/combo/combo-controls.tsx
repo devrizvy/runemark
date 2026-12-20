@@ -9,14 +9,14 @@ import { cn } from "@/lib/utils";
 export type SyncDuration = "off" | "1M" | "6M" | "12M";
 
 const SYNC_OPTIONS = [
-  { value: "off", label: "OFF" },
+  { value: "off", label: "Off" },
   { value: "1M", label: "1M" },
   { value: "6M", label: "6M" },
   { value: "12M", label: "12M" },
 ] as const;
 
 const chipBase =
-  "shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px]";
+  "shrink-0 whitespace-nowrap border px-2.5 py-1.5 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46] md:px-3 md:py-2 md:text-[14px]";
 
 /** Category chips + search + the duration-sync segmented control. */
 export default function ComboControls({
@@ -71,9 +71,9 @@ export default function ComboControls({
           type="search"
           value={query}
           onChange={(e) => onQuery(e.target.value)}
-          placeholder="SEARCH PRODUCTS…"
+          placeholder="Search products…"
           aria-label="Search products"
-          className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-chrome text-[14px] uppercase text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
+          className="h-11 w-full border border-[#24242C] bg-[#0A0A0D] px-4 font-chrome text-[14px]  text-[#F8FAFC] placeholder:text-[#94A3B8] transition-colors duration-150 focus:border-[#3A3A46] focus:outline-none"
         />
       </div>
 
@@ -104,7 +104,7 @@ export default function ComboControls({
             if (el) chipRefs.current.set("all", el);
             else chipRefs.current.delete("all");
           }}
-          className={cn(
+          className={cn("rounded-full ", 
             chipBase,
             "relative z-10",
             activeCategory === "all"
@@ -127,7 +127,7 @@ export default function ComboControls({
               if (el) chipRefs.current.set(category.id, el);
               else chipRefs.current.delete(category.id);
             }}
-            className={cn(
+            className={cn("rounded-full ", 
               chipBase,
               "relative z-10",
               activeCategory === category.id
@@ -145,21 +145,21 @@ export default function ComboControls({
           type="button"
           aria-pressed={bestOnly}
           onClick={() => onBestOnly(!bestOnly)}
-          className={cn(
+          className={cn("rounded-full ", 
             chipBase,
             bestOnly
-              ? "border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]"
+              ? "border-[#FF5722] bg-[#FF5722] font-bold text-white"
               : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]",
           )}
         >
-          ★ BEST SELLING
+          ★ Best Selling
         </button>
       </div>
 
       {/* Duration sync — snaps selected subscription items to one cycle */}
       <div className="flex flex-wrap items-center gap-3">
-        <p className="font-chrome text-[10px] uppercase text-[#94A3B8]">
-          SYNC DURATION
+        <p className="font-chrome text-[10px]  text-[#94A3B8]">
+          Sync Duration
         </p>
         <div
           role="group"
@@ -172,11 +172,11 @@ export default function ComboControls({
               type="button"
               aria-pressed={syncDuration === option.value}
               onClick={() => onSyncDuration(option.value)}
-              className={cn(
-                "border px-3 py-2 font-chrome text-xs uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
-                i > 0 && "-ml-px",
+              className={cn("rounded-full ", 
+                "border px-3 py-2 font-chrome text-xs  transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A3A46]",
+                i > 0 && "ml-1",
                 syncDuration === option.value
-                  ? "relative z-10 border-[#FF5722] bg-[#FF5722] font-bold text-[#0A0A0D]"
+                  ? "relative z-10 border-[#FF5722] bg-[#FF5722] font-bold text-white"
                   : "border-[#24242C] bg-[#0A0A0D] text-[#94A3B8] hover:border-[#3A3A46] hover:text-[#F8FAFC]",
               )}
             >
@@ -184,8 +184,8 @@ export default function ComboControls({
             </button>
           ))}
         </div>
-        <p className="font-chrome text-[11px] uppercase text-[#94A3B8]">
-          SNAPS SELECTED SUBSCRIPTIONS · ONE-TIME PICKS UNTOUCHED
+        <p className="font-chrome text-[11px]  text-[#94A3B8]">
+          Snaps selected subscriptions · One-time picks untouched
         </p>
       </div>
     </div>

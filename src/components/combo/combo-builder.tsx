@@ -253,7 +253,7 @@ export default function ComboBuilder({
             );
           })}
           {filtered.length === 0 ? (
-            <p className="col-span-full py-12 text-center font-chrome text-[14px] uppercase text-[#3A3A46]">
+            <p className="col-span-full py-12 text-center font-chrome text-[14px]  text-[#3A3A46]">
               No products match the filters.
             </p>
           ) : null}

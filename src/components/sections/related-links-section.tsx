@@ -30,7 +30,7 @@ export default function RelatedLinksSection() {
             <Link
               key={href}
               href={href}
-              className="group relative flex min-h-[180px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
+              className="rounded-full group relative flex min-h-[180px] flex-col justify-between bg-[#0A0A0D] p-6 transition-colors duration-150 hover:bg-[#141419] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3A3A46]"
             >
               <div>
                 <p className="font-display text-xl font-semibold text-[#F8FAFC]">
@@ -40,7 +40,7 @@ export default function RelatedLinksSection() {
                   {body}
                 </p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 self-start font-chrome text-[14px] font-bold uppercase text-[#F8FAFC]">
+              <span className="mt-6 inline-flex items-center gap-2 self-start font-chrome text-[14px] font-bold  text-[#F8FAFC]">
                 Open{" "}
                 <span
                   aria-hidden="true"

@@ -25,7 +25,7 @@ export default function SectionWheel() {
   const [isPhone, setIsPhone] = useState(false);
 
   // Phones get a smaller wheel so the fixed widget stops covering the
-  // bottom-right of a 390px screen (it sat on the catalog's VIEW DETAILS buttons).
+  // bottom-right of a 390px screen (it sat on the catalog's View Details buttons).
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
     const sync = () => setIsPhone(mq.matches);

@@ -822,7 +822,7 @@ export default function Shuffle({
     [textAlign, userHasFont, color, styleProp]
   );
 
-  const classes = `inline-block whitespace-normal break-words will-change-transform uppercase text-[4rem] leading-none ${ready ? 'visible' : 'invisible'} ${className}`;
+  const classes = `inline-block whitespace-normal break-words will-change-transform  text-[4rem] leading-none ${ready ? 'visible' : 'invisible'} ${className}`;
 
   const Tag = (tag || 'p') as keyof React.JSX.IntrinsicElements;
   return React.createElement(
