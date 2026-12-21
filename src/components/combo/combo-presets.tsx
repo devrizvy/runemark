@@ -57,16 +57,16 @@ export default function ComboPresets({
               {discountPercent > 0 ? (
                 <>
                   <span className="text-[#94A3B8] line-through">
-                    {subtotalBdt.toLocaleString("en-IN")} BDT
+                    {subtotalBdt.toLocaleString("en-US")} BDT
                   </span>
                   <span className="ml-2 font-bold text-[#F8FAFC]">
-                    {totalBdt.toLocaleString("en-IN")} BDT
+                    {totalBdt.toLocaleString("en-US")} BDT
                   </span>
                   <span className="ml-2 text-[#FF5722]">-{discountPercent}%</span>
                 </>
               ) : (
                 <span className="font-bold text-[#F8FAFC]">
-                  {totalBdt.toLocaleString("en-IN")} BDT
+                  {totalBdt.toLocaleString("en-US")} BDT
                 </span>
               )}
             </div>

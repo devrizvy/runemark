@@ -80,9 +80,9 @@ export function buildTradeSummary(opts: {
   const { reference, amount, source, target, indicativeRate, receiveAmount, tier, updatedAt } = opts;
   return [
     `Runemark FX — ${reference}`,
-    `Pair: ${amount.toLocaleString("en-IN")} ${source} → ${target}`,
+    `Pair: ${amount.toLocaleString("en-US")} ${source} → ${target}`,
     `Indicative rate: ${indicativeRate.toFixed(4)} (updated ${updatedAt} UTC)`,
-    `Est. receive: ${target === "BDT" ? "৳" : ""}${receiveAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${target}`,
+    `Est. receive: ${target === "BDT" ? "৳" : ""}${receiveAmount.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${target}`,
     `Security tier: ${tier}`,
     "Indicative only — final rate confirmed in chat.",
   ].join("\n");

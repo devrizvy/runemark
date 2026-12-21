@@ -18,7 +18,7 @@ function statusLine(itemCount: number, pricing: ComboPricing): string {
     const n = pricing.itemsToNextTier ?? 1;
     return `Add ${n} more app${n === 1 ? "" : "s"} to unlock ${pricing.nextTier.discountPercent}% off`;
   }
-  return `${pricing.discountPercent}% COMBO UNLOCKED · SAVING ${pricing.discountBdt} BDT`;
+  return `${pricing.discountPercent}% COMBO UNLOCKED · SAVING ${pricing.discountBdt.toLocaleString("en-US")} BDT`;
 }
 
 /** Segmented tiered progress: reached segments fill in vermilion. */

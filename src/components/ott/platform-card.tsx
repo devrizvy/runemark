@@ -83,7 +83,7 @@ export default function PlatformCard({
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
           <p className="font-chrome text-[10px]  text-[#94A3B8]">Start From</p>
           <p className="inline-block w-max border-b border-[#24242C] pb-2 font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-2xl">
-            {fromVariant.priceBdt.toLocaleString('en-IN')}{' '}
+            {fromVariant.priceBdt.toLocaleString('en-US')}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>
         </div>

@@ -137,7 +137,7 @@ export default async function ProductDetailsPage({
                   </div>
                   <div className="flex shrink-0 items-center gap-4">
                     <p className="font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC]">
-                      {variant.priceBdt.toLocaleString("en-IN")}{" "}
+                      {variant.priceBdt.toLocaleString("en-US")}{" "}
                       <span className="text-[14px] font-medium text-[#94A3B8]">
                         BDT
                       </span>

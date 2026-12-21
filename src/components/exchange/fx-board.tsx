@@ -282,7 +282,7 @@ export default function FxBoard() {
               )}
             >
               {valid
-                ? converted.toLocaleString("en-IN", {
+                ? converted.toLocaleString("en-US", {
                     maximumFractionDigits: 2,
                   })
                 : "0"}
@@ -426,7 +426,7 @@ export default function FxBoard() {
             <dl className="font-chrome text-[13px]">
               {(
                 [
-                  ["Pair", `${numericAmount.toLocaleString("en-IN")} ${source} → ${target}`],
+                  ["Pair", `${numericAmount.toLocaleString("en-US")} ${source} → ${target}`],
                   [
                     "Indicative rate",
                     rates
@@ -435,7 +435,7 @@ export default function FxBoard() {
                   ],
                   [
                     "Est. receive",
-                    converted.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " " + target,
+                    converted.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + target,
                   ],
                   ["Security tier", tier],
                 ] as [string, string][]

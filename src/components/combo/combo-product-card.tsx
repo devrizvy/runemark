@@ -185,7 +185,7 @@ export default function ComboProductCard({
                     active ? "text-[#FF5722]" : "text-[#F8FAFC]",
                   )}
                 >
-                  {variant.priceBdt.toLocaleString("en-IN")}{" "}
+                  {variant.priceBdt.toLocaleString("en-US")}{" "}
                   <span className="text-[11px] font-normal text-[#94A3B8]">
                     BDT
                   </span>

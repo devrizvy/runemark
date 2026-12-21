@@ -43,7 +43,7 @@ const FIELDS = [
 /* ─── Helpers ─── */
 
 function formatBdt(amount: number): string {
-  return `৳${amount.toLocaleString("en-IN")}`;
+  return `৳${amount.toLocaleString("en-US")}`;
 }
 
 function validate(values: Record<string, string>): Record<string, string> {
@@ -129,13 +129,13 @@ export default function CheckoutForm({
               string,
             ],
         ),
-        ["Total", `${combo!.pricing.totalBdt.toLocaleString("en-IN")} BDT`],
+        ["Total", `${combo!.pricing.totalBdt.toLocaleString("en-US")} BDT`],
       ]
     : [
         ["Platform", product!.name],
         ["Plan", variant!.label],
         ["Sku", variant!.sku],
-        ["Total", `${variant!.priceBdt.toLocaleString("en-IN")} BDT`],
+        ["Total", `${variant!.priceBdt.toLocaleString("en-US")} BDT`],
       ];
 
   const summaryRows: [string, string][] = comboMode
@@ -252,7 +252,7 @@ export default function CheckoutForm({
                           </span>
                         </span>
                         <span className="shrink-0 tabular-nums text-[#F8FAFC]">
-                          {variant.priceBdt.toLocaleString("en-IN")}{" "}
+                          {variant.priceBdt.toLocaleString("en-US")}{" "}
                           <span className="text-[10px] text-[#94A3B8]">BDT</span>
                         </span>
                       </li>
@@ -269,7 +269,7 @@ export default function CheckoutForm({
                             : "text-[#F8FAFC]",
                         )}
                       >
-                        {combo!.pricing.subtotalBdt.toLocaleString("en-IN")} BDT
+                        {combo!.pricing.subtotalBdt.toLocaleString("en-US")} BDT
                       </span>
                     </div>
                     {combo!.pricing.discountPercent > 0 ? (
@@ -278,7 +278,7 @@ export default function CheckoutForm({
                           COMBO · −{combo!.pricing.discountPercent}%
                         </span>
                         <span className="tabular-nums text-[#FF5722]">
-                          −{combo!.pricing.discountBdt.toLocaleString("en-IN")}{" "}
+                          −{combo!.pricing.discountBdt.toLocaleString("en-US")}{" "}
                           BDT
                         </span>
                       </div>
@@ -286,7 +286,7 @@ export default function CheckoutForm({
                     <div className="mt-1 flex justify-between border-t border-[#24242C] pt-3">
                       <span className=" text-[#F8FAFC]">Total</span>
                       <span className="text-xl font-semibold tabular-nums text-[#F8FAFC]">
-                        {combo!.pricing.totalBdt.toLocaleString("en-IN")}{" "}
+                        {combo!.pricing.totalBdt.toLocaleString("en-US")}{" "}
                         <span className="text-xs font-medium text-[#94A3B8]">
                           BDT
                         </span>

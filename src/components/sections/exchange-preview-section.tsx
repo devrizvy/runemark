@@ -10,11 +10,11 @@ interface ExchangePreviewSectionProps {
 }
 
 function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`;
+  return `₹${amount.toLocaleString('en-US')}`;
 }
 
 function formatBdt(amount: number): string {
-  return `৳${amount.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
+  return `৳${amount.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 }
 
 /** Flat exchange section: money-cat split on top, live rates below. */
