@@ -16,7 +16,7 @@ export default function ShowcaseCarouselSection() {
         {/* Visual — framed metaballs panel; second on mobile, left from lg */}
         <div
           aria-hidden="true"
-          className="order-2 aspect-[5/4] w-full overflow-hidden border border-[#24242C] bg-[#141419] md:aspect-[16/9] lg:order-none lg:col-start-1 lg:row-start-1 lg:aspect-square"
+          className="order-2 aspect-[5/4] w-full overflow-hidden md:aspect-[16/9] lg:order-none lg:col-start-1 lg:row-start-1 lg:aspect-square"
         >
           <MetaBalls
             color="#FF5722"
