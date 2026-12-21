@@ -83,7 +83,7 @@ export default function PlatformCard({
       <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-[#24242C] pt-4 @[240px]:mt-6 @[240px]:flex-row @[240px]:items-center @[240px]:justify-between">
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
           <p className="font-chrome text-[10px]  text-[#94A3B8]">Start From</p>
-          <p className="inline-block w-max border-b border-[#24242C] pb-2 font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-2xl">
+          <p className="inline-block w-max border-b border-[#24242C] pb-2 font-chrome text-xs font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-xl">
             {formatPrice(fromVariant.priceBdt)}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>
