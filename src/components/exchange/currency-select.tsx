@@ -35,11 +35,6 @@ export default function CurrencySelect({
     );
   }, [options, query]);
 
-  // Keep the active option aligned with the filtered list + selection.
-  useEffect(() => {
-    setActiveIdx(Math.max(0, filtered.indexOf(value)));
-  }, [query, filtered, value]);
-
   // Close on outside pointer.
   useEffect(() => {
     if (!open) return;
@@ -54,6 +49,7 @@ export default function CurrencySelect({
 
   const openPanel = () => {
     setQuery("");
+    setActiveIdx(Math.max(0, options.indexOf(value)));
     setOpen(true);
   };
 
@@ -126,7 +122,10 @@ export default function CurrencySelect({
             aria-controls="fx-currency-list"
             aria-activedescendant={filtered[activeIdx] ? `fx-opt-${filtered[activeIdx]}` : undefined}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIdx(0);
+            }}
             placeholder="Filter currencies…"
             autoFocus
             className="w-full border-b border-[#24242C] bg-[#141419] px-3 py-2.5 font-chrome text-[13px] text-[#F8FAFC] placeholder:text-[#3A3A46] focus:outline-none"

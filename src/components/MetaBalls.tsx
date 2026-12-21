@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Variant = 'solid' | 'outline' | 'contour';
 type Motion = 'orbit' | 'drift' | 'lava';
@@ -223,6 +223,7 @@ const MetaBalls = ({
 }: MetaBallsProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [failed, setFailed] = useState(false);
   const introRef = useRef(intro);
   const settings = {
     color,
@@ -261,14 +262,20 @@ const MetaBalls = ({
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
-    if (!gl) return;
+    if (!gl) {
+      setFailed(true);
+      return;
+    }
 
     const program = gl.createProgram() as WebGLProgram;
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
     gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
     gl.bindAttribLocation(program, 0, 'position');
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      setFailed(true);
+      return;
+    }
     gl.useProgram(program);
 
     const buffer = gl.createBuffer();
@@ -586,7 +593,7 @@ const MetaBalls = ({
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
       last = now;
       const s = settingsRef.current;
-      if (!s.paused && dt > 1e-4) {
+      if (!s.paused && !reduced && dt > 1e-4) {
         clock += dt;
         const count = clamp(Math.round(s.ballCount), 0, MAX_BALLS);
         const look = presence();
@@ -599,7 +606,7 @@ const MetaBalls = ({
         dirty = true;
       }
       if (dirty) draw();
-      raf = requestAnimationFrame(frame);
+      if (!reduced) raf = requestAnimationFrame(frame);
     };
 
     const start = () => {
@@ -640,6 +647,15 @@ const MetaBalls = ({
     window.addEventListener('pointerup', onLift);
     window.addEventListener('pointercancel', onLift);
 
+    // Reduced motion: settle the field into a composed still frame.
+    if (reduced) {
+      const s = settingsRef.current;
+      const count = clamp(Math.round(s.ballCount), 0, MAX_BALLS);
+      const look: Look = { size: 1, time: Infinity };
+      moveCursor(1 / 60, s, look);
+      for (let i = 0; i < 120; i++) step(1 / 60, s, count, look);
+    }
+
     resize();
     start();
     engineRef.current = {
@@ -668,8 +684,19 @@ const MetaBalls = ({
   });
 
   return (
-    <div ref={containerRef} className={`rounded-[4px] relative h-full w-full ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="block h-full w-full" />
+    <div ref={containerRef} className={`relative h-full w-full ${className}`.trim()} style={style}>
+      {failed ? (
+        <div className="grid h-full w-full place-items-center">
+          <svg viewBox="0 0 200 200" className="h-[72%] w-[72%]" fill="#FF5722" aria-hidden="true">
+            <circle cx="68" cy="62" r="24" />
+            <circle cx="116" cy="84" r="36" />
+            <circle cx="84" cy="130" r="30" />
+            <circle cx="142" cy="144" r="14" />
+          </svg>
+        </div>
+      ) : (
+        <canvas ref={canvasRef} className="block h-full w-full" />
+      )}
     </div>
   );
 };
