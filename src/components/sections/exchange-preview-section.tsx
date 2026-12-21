@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { CatalogMeta } from '@/types/catalog';
+import { formatPrice } from '@/lib/utils';
 
 /** Sample INR amounts shown in the conversion table. */
 const SAMPLE_AMOUNTS = [500, 1000, 5000, 10000] as const;
@@ -14,7 +15,7 @@ function formatInr(amount: number): string {
 }
 
 function formatBdt(amount: number): string {
-  return `৳${amount.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  return `৳${formatPrice(amount)}`;
 }
 
 /** Flat exchange section: money-cat split on top, live rates below. */

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import PlatformCard from "@/components/ott/platform-card";
 import RelatedLinksSection from "@/components/sections/related-links-section";
 import { getCatalogForClient } from "@/data/catalog";
+import { formatPrice } from "@/lib/utils";
 
 /** Pre-render one details page per active catalog product. */
 export function generateStaticParams() {
@@ -137,7 +138,7 @@ export default async function ProductDetailsPage({
                   </div>
                   <div className="flex shrink-0 items-center gap-4">
                     <p className="font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC]">
-                      {variant.priceBdt.toLocaleString("en-US")}{" "}
+                      {formatPrice(variant.priceBdt)}{" "}
                       <span className="text-[14px] font-medium text-[#94A3B8]">
                         BDT
                       </span>

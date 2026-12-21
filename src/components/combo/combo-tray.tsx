@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { useCountUp } from "@/lib/use-count-up";
 import type { ComboPricing, ComboSelection } from "@/data/combo-rules";
 import {
@@ -90,7 +90,7 @@ export function TrayContent({
                 </p>
               </div>
               <p className="shrink-0 font-chrome text-[14px] tabular-nums text-[#F8FAFC]">
-                {variant.priceBdt.toLocaleString("en-US")}{" "}
+                {formatPrice(variant.priceBdt)}{" "}
                 <span className="text-[11px] text-[#94A3B8]">BDT</span>
               </p>
               <button
@@ -113,7 +113,7 @@ export function TrayContent({
             <div className="flex justify-between">
               <dt className=" text-[#94A3B8]">Subscriptions</dt>
               <dd className="tabular-nums text-[#F8FAFC]">
-                {pricing.subscriptionSubtotalBdt.toLocaleString("en-US")} BDT
+                {formatPrice(pricing.subscriptionSubtotalBdt)} BDT
               </dd>
             </div>
           ) : null}
@@ -121,7 +121,7 @@ export function TrayContent({
             <div className="flex justify-between">
               <dt className=" text-[#94A3B8]">One-time licenses</dt>
               <dd className="tabular-nums text-[#F8FAFC]">
-                {pricing.oneTimeSubtotalBdt.toLocaleString("en-US")} BDT
+                {formatPrice(pricing.oneTimeSubtotalBdt)} BDT
               </dd>
             </div>
           ) : null}
@@ -159,7 +159,7 @@ export function TrayContent({
               discounted ? "text-[#94A3B8] line-through" : "text-[#F8FAFC]",
             )}
           >
-            {pricing.subtotalBdt.toLocaleString("en-US")} BDT
+            {formatPrice(pricing.subtotalBdt)} BDT
           </dd>
         </div>
         {discounted ? (
@@ -168,7 +168,7 @@ export function TrayContent({
               COMBO · −{pricing.discountPercent}%
             </dt>
             <dd className="tabular-nums text-[#FF5722]">
-              −{pricing.discountBdt.toLocaleString("en-US")} BDT
+              −{formatPrice(pricing.discountBdt)} BDT
             </dd>
           </div>
         ) : null}
@@ -178,7 +178,7 @@ export function TrayContent({
             id="combo-tray-total"
             className="text-xl font-semibold tabular-nums text-[#F8FAFC]"
           >
-            {countedTotal.toLocaleString("en-US")}{" "}
+            {formatPrice(countedTotal)}{" "}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </dd>
         </div>
@@ -292,7 +292,7 @@ export function ComboSummaryBar({
                   {product.name}
                 </span>
                 <span className="font-chrome text-[12px] tabular-nums text-[#94A3B8]">
-                  {variant.priceBdt.toLocaleString("en-US")}
+                  {formatPrice(variant.priceBdt)}
                 </span>
                 <button
                   type="button"
@@ -319,7 +319,7 @@ export function ComboSummaryBar({
           id="combo-bar-total"
           className="shrink-0 font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]"
         >
-          {countedTotal.toLocaleString("en-US")}{" "}
+          {formatPrice(countedTotal)}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
 
@@ -391,7 +391,7 @@ export function ComboMobileBar(props: ComboTrayProps) {
           id="combo-mobile-total"
           className="font-chrome text-lg font-semibold tabular-nums text-[#F8FAFC]"
         >
-          {countedTotal.toLocaleString("en-US")}{" "}
+          {formatPrice(countedTotal)}{" "}
           <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
         </p>
         <Sheet open={open} onOpenChange={setOpen}>

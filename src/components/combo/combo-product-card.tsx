@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { PublicProduct } from "@/types/catalog";
 
 /* ─── Combo product list item — name, tag, description, then the
@@ -185,7 +185,7 @@ export default function ComboProductCard({
                     active ? "text-[#FF5722]" : "text-[#F8FAFC]",
                   )}
                 >
-                  {variant.priceBdt.toLocaleString("en-US")}{" "}
+                  {formatPrice(variant.priceBdt)}{" "}
                   <span className="text-[11px] font-normal text-[#94A3B8]">
                     BDT
                   </span>

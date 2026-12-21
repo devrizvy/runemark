@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { ComboPricing } from "@/data/combo-rules";
 
 /* ─── Segmented tiered progress bar ─── */
@@ -18,7 +18,7 @@ function statusLine(itemCount: number, pricing: ComboPricing): string {
     const n = pricing.itemsToNextTier ?? 1;
     return `Add ${n} more app${n === 1 ? "" : "s"} to unlock ${pricing.nextTier.discountPercent}% off`;
   }
-  return `${pricing.discountPercent}% COMBO UNLOCKED · SAVING ${pricing.discountBdt.toLocaleString("en-US")} BDT`;
+  return `${pricing.discountPercent}% COMBO UNLOCKED · SAVING ${formatPrice(pricing.discountBdt)} BDT`;
 }
 
 /** Segmented tiered progress: reached segments fill in vermilion. */
@@ -51,7 +51,7 @@ export default function ComboProgress({
           );
         })}
       </div>
-      <p className="mt-3 font-chrome text-[14px]  text-[#94A3B8]">
+      <p className="mt-3 font-chrome text-[14px] tabular-nums text-[#94A3B8]">
         {statusLine(itemCount, pricing)}
       </p>
     </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import type { PublicProduct } from '@/types/catalog';
 import { PRODUCT_BRAND_COLORS } from '@/data/brand-colors';
+import { formatPrice } from '@/lib/utils';
 
 /* ─── Props ─── */
 
@@ -83,7 +84,7 @@ export default function PlatformCard({
         <div aria-live="polite" aria-atomic="true" className="min-w-0">
           <p className="font-chrome text-[10px]  text-[#94A3B8]">Start From</p>
           <p className="inline-block w-max border-b border-[#24242C] pb-2 font-chrome text-xl font-semibold tabular-nums text-[#F8FAFC] @[240px]:text-2xl">
-            {fromVariant.priceBdt.toLocaleString('en-US')}{' '}
+            {formatPrice(fromVariant.priceBdt)}{' '}
             <span className="text-xs font-medium text-[#94A3B8]">BDT</span>
           </p>
         </div>
